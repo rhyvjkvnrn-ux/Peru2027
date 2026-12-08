@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perú 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a trip two people will open on the road
+   IDEA an Andean woven strip: four phases as four coloured bands, coast to jungle
+   PICTURE altitude profile of every night, sea level up to the altiplano and down to the selva
+   COLOUR white ground, deep ink; sand-orange coast, lake blue, Andean magenta, jungle green
+   TYPE Outfit for titles and day numbers, Inter for text
+   LAYOUT title and key figures on top, profile full width, then day cards by phase; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15101a);--ink:light-dark(#1b1420,#f3eef6);--soft:light-dark(#5e5566,#b9afc2);--line:light-dark(#e8e2ec,#342b3c);--card:light-dark(#faf8fb,#1e1726);--f1:light-dark(#d9661a,#f08a3c);--f2:light-dark(#1f5fa8,#5b9be0);--f3:light-dark(#b0124f,#e8508a);--f4:light-dark(#2b7a4b,#5cc28a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Outfit,Inter,sans-serif}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.weave{display:flex;height:14px}
+.weave span{flex:var(--d)}
+.weave span:nth-child(1){background:var(--f1)}
+.weave span:nth-child(2){background:var(--f2)}
+.weave span:nth-child(3){background:var(--f3)}
+.weave span:nth-child(4){background:var(--f4)}
+header .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lead{margin:10px 0 0;color:var(--soft);font-size:17px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:12px}
+.facts div{border-top:1px solid var(--line);padding-top:8px}
+.facts b{display:block;font:700 clamp(26px,3vw,34px)/1.1 Outfit,sans-serif;white-space:nowrap}
+.facts span{color:var(--soft);font-size:14px}
+.fig{position:relative;height:clamp(260px,34vw,360px);margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig .ax{fill:var(--soft);font-size:12px}
+.cap{color:var(--soft);font-size:14px;margin:8px 0 0;max-width:75ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
+nav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:2px solid var(--line)}
+nav i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media(max-width:899px){nav{position:static}}
+.phase{border-top:1px solid var(--line)}
+.ph-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:20px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.ph-head p{margin:0;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-left:8px;vertical-align:middle}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.num{font-size:44px;font-weight:800;line-height:.9;color:var(--c);grid-row:span 2;min-width:1.3em;text-align:right}
+.day h3{font-size:20px;line-height:1.2;margin:0}
+.date{color:var(--soft);font-size:14px;white-space:nowrap}
+.day ul{grid-column:1/-1;margin:10px 0 0;padding-left:20px}
+.day li{margin:3px 0}
+.day li b{white-space:nowrap}
+.sleep{grid-column:1/-1;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--soft)}
+.sleep strong{color:var(--ink)}
+.rd{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card)}
+.rd summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none}
+.rd summary::-webkit-details-marker{display:none}
+.rd summary::after{content:'+';font:700 22px Outfit,sans-serif;color:var(--c,var(--f1));grid-column:4}
+.rd[open] summary::after{content:'–'}
+.rn{font:800 26px Outfit,sans-serif;color:var(--c,var(--f1));min-width:1.2em;text-align:right}
+.rt{font-weight:600}
+.rt small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.rc{color:var(--soft);font-size:14px;white-space:nowrap}
+.rd ul,.rd p{margin:0;padding:4px 16px 14px 58px;list-style:none}
+.rd li{padding:6px 0;border-top:1px dashed var(--line)}
+.rd li:first-child{border-top:0}
+.rd summary:focus-visible{outline:3px solid var(--c,var(--f1));outline-offset:2px;border-radius:12px}
+.empty{color:var(--soft);font-style:italic}
+.day{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:border-color .15s,transform .15s}
+.day:hover{border-color:var(--c)}
+.day:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.more{grid-column:1/-1;margin-top:10px;font-weight:600;font-size:15px;color:var(--c)}
+dialog{width:min(860px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(15 8 20/.55)}
+.dh{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 22px 16px;background:var(--bg);border-bottom:4px solid var(--c)}
+.dh .num{font-size:54px;grid-row:span 2}
+.dh h2{font-size:clamp(24px,3.4vw,34px)}
+.dh .date{grid-column:2}
+.x{grid-row:1/3;grid-column:3;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.db{padding:20px 22px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
+.db section{min-width:0}
+.db .wide{grid-column:1/-1}
+.db h4{font:700 17px Outfit,sans-serif;margin:0 0 8px;color:var(--c)}
+.db ul{margin:0;padding-left:20px}
+.db li{margin:4px 0}
+.stays{display:grid;gap:8px}
+.gal{grid-column:1/-1;position:relative;container-type:inline-size}
+.gtrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;border-radius:14px}
+.gtrack figure{flex:0 0 100%;margin:0;scroll-snap-align:start;min-width:0}
+.gtrack img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:var(--card)}
+.gtrack figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.gbtn{position:absolute;top:calc(100cqw * 5 / 16 - 22px);width:44px;height:44px;border-radius:22px;border:0;background:rgb(0 0 0/.5);color:#fff;font-size:22px;cursor:pointer}
+.gbtn.prev{left:8px}.gbtn.next{right:8px}
+.gcount{position:absolute;top:10px;right:10px;background:rgb(0 0 0/.55);color:#fff;font-size:13px;padding:3px 10px;border-radius:12px}
+.pics{color:var(--soft);font-weight:500}
+.stay{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.stay b{display:block}
+.stay .pr{float:right;font-weight:700;white-space:nowrap;margin-left:8px}
+.stay span{color:var(--soft);font-size:14px}
+.cost{font:700 22px Outfit,sans-serif}
+.df{display:flex;justify-content:space-between;gap:12px;padding:14px 22px 20px;border-top:1px solid var(--line);margin-top:12px}
+.df button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.df button:disabled{opacity:.35;cursor:default}
+@media(max-width:600px){.db{grid-template-columns:minmax(0,1fr);padding:16px}.dh{padding:16px}.dh .num{font-size:42px}dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
+.todo{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:760px}
+.todo ul{list-style:none;padding:0;margin:0}
+.todo li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo li b{flex:none;width:7.5em;font-family:Outfit,sans-serif}
+.todo h2{margin-bottom:14px}
+.rph{font:700 18px Outfit,sans-serif;margin:22px 0 10px}
+.rph:first-of-type{margin-top:4px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:760px){header .top,.todo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.num{font-size:36px}.day{padding:14px}}
+@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+
+.hero{height:clamp(220px,38vw,460px);background:url('fondo.jpg?v=2') center 65%/cover no-repeat;display:flex;align-items:flex-end;padding:0 max(5vw,16px) 24px}
+.hero span{color:#fff;font:800 clamp(30px,5vw,56px)/1.05 Outfit,sans-serif;text-shadow:0 2px 16px rgb(0 0 0/.6)}
+</style>
+</head>
+<body>
+<div class="weave" aria-hidden="true"><span style="--d:1"></span><span style="--d:1"></span><span style="--d:1"></span><span style="--d:1"></span></div>
+<div class="hero"><span>Perú 2027</span></div>   
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>31 días por Perú</h1>
+        <p class="lead">¡HOLA! ¡Importante! hay que revisar la página, y moldear la organización, los días en Cusco, para comprar la entrada a Machupichu, son cupos ilimitados, la págiina es esta; https://tuboleto.cultura.pe/llaqta_machupicchu 
+        Hay que estar pendiente, y a la que salgan reservar los boletos para poder ingresar. Voy a ir lo más rapido en gestionar todos los días, asi sabemos cuando podria ser nuestro ingreso a Machupichu TQ!!! Pd. te doy pista, revisa hasta el dia 18 (: </p>
+        <p class="lead" style="font-size:15px">Pulsa cualquier día para abrir su ficha.</p>
+      </div>
+      <div class="facts">
+        <div><b>31</b><span>días</span></div>
+        <div><b>4</b><span>fases</span></div>
+        <div><b>3.830 m</b><span>noche más alta (Puno)</span></div>
+      </div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="Perfil de altitud de cada noche"><svg id="prof"></svg></div>
+    <p class="cap">Altitud de cada noche: de la costa al altiplano, Cusco y bajada a la selva.</p>
+  </div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap">
+  <a href="#fase-1"><i style="background:var(--f1)"></i>Fase 1 · Costa sur</a>
+  <a href="#fase-2"><i style="background:var(--f2)"></i>Fase 2 · Arequipa y Titicaca</a>
+  <a href="#fase-3"><i style="background:var(--f3)"></i>Fase 3 · Cusco y Machu Picchu</a>
+  <a href="#fase-4"><i style="background:var(--f4)"></i>Fase 4 · Selva y vuelta</a>
+  <a href="#reservar">Qué reservar</a>
+</div></nav>
+
+<main id="phases"></main>
+
+<section class="band" id="reservar">
+  <div class="wrap todo">
+    <div>
+      <h2>Qué reservar</h2>
+      <p class="cap" style="margin:-6px 0 14px">Pulsa un día para ver qué hay que reservar.</p>
+      <div id="res"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap">Un viaje a la felicidad</div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh" id="dhead"><div class="num" id="dn"></div><h2 id="dt"></h2><div class="date" id="dd"></div><button class="x" id="dx" aria-label="Cerrar">×</button></div>
+  <div class="db" id="dbody"></div>
+  <div class="df"><button id="dprev">← Día anterior</button><button id="dnext">Día siguiente →</button></div>
+</dialog>
+
+<script>
+{
+
+   
+   
+/* ====================================================================
+   DATOS DEL VIAJE: aquí es donde se rellena todo.
+   Cada día tiene:
+     t     título del día
+     d     fecha
+     a     altitud en metros (para el gráfico)
+     plan  lo que hacemos ese día
+     tr    transporte
+     st    dónde dormimos (opciones)
+     notas consejos, ideas, cosas que no olvidar
+     fotos (opcional) fotos que salen arriba al abrir el día. Se suben a GitHub
+           (por ejemplo a una carpeta "fotos") y se ponen así:
+           fotos:['fotos/paracas.jpg','fotos/ballestas.jpg']
+           o con pie de foto: fotos:[['fotos/paracas.jpg','Atardecer en Paracas']]
+   Cada lista va entre [ ] con textos entre 'comillas' separados por comas.
+   Una lista vacía [] sale en la página como "Por rellenar".
+   ==================================================================== */
+
+
+
+   
+const fase={nombre:'Fase 1 · Costa sur',fechas:'2–9 abril',ruta:'Lima, Paracas, Huacachina, Nazca y Chala hasta Arequipa'};
+
+const dias=[
+ {t:'Llegada a Lima',d:'Vie 2 abr',a:150,
+  plan:['STG → Lima: volamos juntos desde Santiago. 19:40 a LIMA','Migraciones y recoger maletas (calcular 1 h)','Salimos andando al hotel, cena ligera y a descansar'],
+  tr:['En este caso no necesitamos de transporte, salimos andando del aeropuerto hasta el hotel, esta fuera de él'],
+  st:['Wyndham Costa del Sol Lima Airport ✅ Elegido (falta reservar)'],
+  notas:['eSIM: ¿se puede comprar en el aeropuerto a esa hora? Quizás estén cerradas las tiendas, habrá que ver este tema, o improvizar.']},
+   
+ {t:'Lima → Paracas',d:'Sáb 3 abr',a:5,
+  plan:['Propuesta: Uber -> estación Cruz del Sur en Lima',
+        'Propongo tomar el bus de las 10:30 hacia Paracas, llega a las 14:00 según página, revisar trafico en Lima, contar 1h en uber y otros 30mts para encontrar el bus, ir con tiempo ¡Ciudad!',
+        'al llegar al medio dia, podemos ir a dejar nuestras cosas en el alojamiento',
+        'Lo que queda de dia, descansar, visitar el malecón y el atardecer',
+        'improvizar',
+        'Seria cool, revisar restaurantes 3B, bueno bonito y barato y tenerlos guardados para ir'],
+  tr:['Uber->Estación Cruz del Sur en Lima',
+      'Bus->Paracas // pagina web: https://www.cruzdelsur.com.pe/pasajes/lima-a-paracas/'],
+  st:['Hay que revisar alojamientos, Airbnbs, Booking, etc.. Hay que reservar para 3 noches'],
+  notas:['Reservar tour en PARACAS para el dia 4 de abril',
+         'He revisado y hay tour en Getyourguide, lo dejo adjunto en el siguiente día',
+         'Tenemos que buscar alguien que nos ofrezca tour combinado "Islas Ballestas + Reserva Nacional de Paracas"',
+         '1. Islas Ballestas (mañana, en lancha)',
+         '2. Reserva Nacional de Paracas (mediodía, en minibús)']},
+   
+
+   
+ {t:'Paracas',d:'Dom 4 abr',a:5,
+    plan:['Tour full day: <a href="https://www.getyourguide.com/paracas-l32470/paracas-experiencia-de-un-dia-en-las-islas-ballestas-y-la-reserva-t654392?ranking_uuid=e85fe2a5-66b8-433e-9cac-45c77d2beb81&referral_redirect=1&q=Reserva+Nacional+de+Paracas&_pc=1,2&date_from=2027-04-04" target="_blank">ver en GetYourGuide</a>',
+        '🐧 Mañana · Islas Ballestas',
+        'Salida en lancha desde el muelle de El Chaco a primera hora',
+        'Unas 2 horas: el Candelabro, lobos marinos, pingüinos y aves.',
+        '🏜️ Mediodía · Reserva Nacional de Paracas',
+        'En minibús: Playa Roja, los acantilados y el mirador de La Catedral.',
+        'Tarde · Libre',
+        'Volver al alojamiento, descansar, playa o piscina.',
+        'Atardecer en el malecón.'],
+  
+         
+  tr:[],
+  st:['Nombre del alojamiento para el recuerdo, una vez tengamos, *Modificar esto*'],
+  notas:['Llevar: gorra, crema solar, y una chaqueta fina por si tenemos frio en la lancha.'],
+  fotos:[['fotos/islas.jpg','Lancha bajo los arcos de las Islas Ballestas'],
+         ['fotos/paracas.jpg','Lobo marino en las Islas Ballestas']]},
+ {t:'🏖️ Paracas: playa y descanso',d:'Lun 5 abr',a:5,
+  plan:['Día tranquilo para empezar el viaje con calma',
+        'Playa: La Mina o El Chaco',
+        'Opcional: kayak o paddle surf en la bahía',
+        'Atardecer en el malecón'],
+  tr:['A pie, o taxi corto a la playa'],
+  st:['Mismo alojamiento de Paracas (3ª noche)'],
+  notas:[]},
+   
+  {t:'Paracas → Huacachina',d:'Mar 6 abr',a:400,
+  plan:['Desayuno tranquilo en Paracas',
+        'Buscar bus para ir a Ica, y de Ica habrá que tomar taxi para ir a Huacachina (son 10mts de taxi) /aprox en 2h en total estamos en Huacachina',
+        'Dejar las cosas en el alojamiento en Huacachina',
+        'Almuerzo de menú en el oasis',
+        'Piscina y siesta en las horas de calor',
+        'Atardecer en las dunas: subir andando, hay opciones de ir en buggy o snow (¿abaratar o disfrutar?) -Debatir jeje',
+        'Cena junto a la laguna con un pisco sour!!'],
+
+   
+  tr:['Bus Cruz del Sur Paracas → Ica hay varias opciones y horas, revisar horas y confirmar.',
+      'Taxi Ica → Huacachina, 10 min: acordar el precio antes'],
+  st:['Opciones: La Casa de Bamboo, Hostal Huacachina Sunset',
+      'Reservar 1 noche (6 de abril)'],
+  notas:[ ' ¿Algo que añadir? ']},
+   
+   {t:'Huacachina → Nazca',d:'Mié 7 abr',a:520,
+  plan:[
+        'Desayuno tranquilo y último paseo por la laguna',
+        'Bus de Ica a Nazca -> revisar horas',
+        'Dejar las cosas en el alojamiento en Nazca',
+        'Tarde libre: descansar y paseo por la Plaza de Armas',
+        'Cena ligera y a dormir pronto, que mañana toca volar'],
+  tr:['Taxi Huacachina → terminal de Ica, 10 min',
+      'Bus Cruz del Sur Ica → Nazca a las 12:00 (llega 14:40)'],
+  st:['Opciones: ?¿ ',
+      'Reservar 1 noche (7 de abril)'],
+  notas:['Reservar el vuelo sobre las líneas para el 8 de abril a primera hora (menos viento, menos mareo)',
+         'Comparar 2 o 3 agencias del vuelo',
+         'Preguntar en la terminal los horarios del bus a Chala',
+         'Llevar algo de comer para el bus']},
+   
+ {t:'Nazca → Chala',d:'Jue 8 abr',a:10,
+  plan:['Vuelo sobre las líneas de Nazca a primera hora',
+        'Desayuno de verdad después del vuelo',
+        'Bus a Chala',
+        'Tarde en Puerto Inca: ruinas junto al mar y cala tranquila',
+        'Atardecer sobre el Pacífico'],
+  tr:['Recogida en el alojamiento hacia el aeródromo de Nazca',
+      'Bus Nazca → Chala (Turismo Tacna o Romeliza), unas 2 h 50 min',
+      'Taxi a Puerto Inca, 10 km al norte: negociar ida, espera de 2 h y vuelta, y pagar al final'],  st:['Opción: ¿?',
+      'Reservar 1 noche (8 de abril)'],
+  notas:['Antes del vuelo: desayuno muy ligero o nada, y pastilla si mareo',
+         'Al llegar a Chala: comprar en la terminal el bus del 9 de abril a Arequipa (de día)']},
+   
+ {t:'Chala → Arequipa',d:'Vie 9 abr',a:2335,
+  plan:['Desayuno y paseo corto por el puerto de Chala',
+        'Bus de día a Arequipa',
+        'Llegada, taxi al centro y dejar las cosas',
+        'Paseo por la Plaza de Armas iluminada',
+        'Cena tranquila en el centro'],
+  tr:['Bus Chala → Arequipa, unas 6 h 30 min (billete comprado el día antes en la terminal)',
+      'Taxi del Terrapuerto al centro, 15 min'],
+  st:['Opciones: Airbnb en el centro para cocinar, o ser más economicos? ',
+      'Reservar 3 noches (9, 10 y 11 de abril)'],
+  notas:['Llevar agua y algo de comer para el bus',
+         'Arequipa está a 2.300 m: primer día con calma para aclimatarse']}
+];
+
+
+/* ==================== FASE 2 ====================
+   Igual que la Fase 1: rellenar plan, tr, st y notas de cada día. */
+const fase2={nombre:'Fase 2 · Arequipa, Colca y Titicaca',fechas:'10–17 abril',ruta:'Arequipa, tour por el Cañón del Colca, Puno y el lago Titicaca'};
+
+const dias2=[
+ {t:'Arequipa',d:'Sáb 10 abr',a:2335,
+  plan:['Mañana: Plaza de Armas y la Catedral',
+        'Monasterio de Santa Catalina (mejor por la mañana, menos gente)',
+        'Almuerzo de menú en una picantería: rocoto relleno o chupe de camarones',
+        'Tarde: paseo por el barrio de San Lázaro',
+        'Atardecer en el mirador de Yanahuara con el volcán Misti de fondo',
+        'Cena tranquila en el centro'],
+  tr:['Todo a pie por el centro',
+      'Taxi corto o 20 min andando hasta Yanahuara'],
+  st:['Mismo alojamiento de Arequipa (2ª noche)'],
+  notas:['Estamos a 2.300 m: beber mucha agua e ir con calma',
+         'El sol pega fuerte: gorra y crema solar']},
+ {t:'Arequipa sin prisas',d:'Dom 11 abr',a:2335,
+  plan:['Despertar sin alarma y desayuno largo',
+        'Mercado San Camilo: zumos y fruta',
+        'Tarde libre: ¿museo, compras, o nada?',
+        'Preparar las mochilas para el Colca'],
+  tr:['A pie por el centro'],
+  st:['Mismo alojamiento de Arequipa (3ª noche)'],
+  notas:['Día para descansar antes del Colca',
+         'Comprar agua, snacks y efectivo para el Colca: allí casi no hay cajeros']},
+ {t:'🚐 Tour Colca, día 1: Arequipa → Chivay',d:'Lun 12 abr',a:3635,
+  plan:['Tour de 2 días con final en Puno: <a href="https://www.getyourguide.com/es-es/chivay-l129313/excursion-de-2-dias-al-canon-del-colca-en-arequipa-con-final-en-puno-t865022/?date_from=2027-04-12" target="_blank">ver en GetYourGuide</a>',
+        'Recogida en el hotel de Arequipa entre las 7:30 y las 8:00',
+        'Paradas: Reserva de Salinas y Aguada Blanca (vicuñas y llamas) y Mirador de los Volcanes',
+        'Llegada a Chivay hacia las 12:30',
+        'Tarde en las aguas termales'],
+  tr:['Furgoneta del tour'],
+  st:['Chivay (1 noche): El hotel no va incluido en el tour'],
+  notas:['En el Mirador de los Volcanes se pasa de 4.800 m: ir despacio, mate de coca',
+         'De noche hace mucho frío: forro polar y gorro',
+         'Aparte: Boleto Turístico del Colca',
+         '💰 Cuánto cuesta',
+'Una agencia de Arequipa lo indica así:',
+
+'S/ 70 por persona para extranjeros, es decir, para ti.',
+'S/ 40 por persona para latinoamericanos. ¿Quizas pagues tu solo 40? veremos jiji ',
+        'Hay que llevar suficiente dinero en efectivo' ]},
+ {t:'🚐 Tour Colca, día 2: cóndores → Puno',d:'Mar 13 abr',a:3830,
+  plan:['Salida hacia las 6:30 a la Cruz del Cóndor',
+        'Cóndores: vuelan entre las 8:00 y las 10:00',
+        '🥾 Paseo por los miradores del borde del cañón',
+        'Paradas en los pueblos del valle de vuelta',
+        'Comida en Chivay hacia las 12:00 (se paga aparte)',
+        'Furgoneta a Puno desde las 13:15, llegada hacia las 19:30'],
+  tr:['Furgoneta del tour hasta Puno'],
+  st:['Alojamiento en Puno (4 noches: 13, 14, 15 y 16)'],
+  notas:['Día largo: llevar agua, snacks y algo para el viaje',
+         'Ropa de abrigo: a primera hora hace frío',
+         'Puno está a 3.800 m: la noche más alta del viaje, ir con calma']},
+ {t:'😴 Descanso en Puno',d:'Mié 14 abr',a:3830,
+  plan:['Día de descanso total, sin hacer nada',
+        'Dormir, desayuno largo y paseo sin prisa',
+        'Aclimatarse a los 3.800 m'],
+  tr:['A pie'],
+  st:['Mismo alojamiento de Puno (2ª noche)'],
+  notas:['Si no lo tenemos, mirar hoy la excursión de mañana a Uros + Taquile']},
+ {t:'Lago Titicaca: Uros y Taquile',d:'Jue 15 abr',a:3830,
+  plan:['🤔 Elegimos juntos entre estas dos opciones:',
+        '🚤 Opción 1 · 1 día en lancha rápida (desde 23 € por persona, 4,8/5): <a href="https://www.getyourguide.com/es-es/puno-l32157/desde-puno-tour-en-lancha-rapida-a-uros-y-taquile-dia-completo-rv-t1036964/?date_from=2027-04-15" target="_blank">ver en GetYourGuide</a>',
+        'Uros (1,5 h) con paseo en barco de totora, Taquile (3 h) con almuerzo incluido, y vuelta a Puno por la tarde',
+        '🏡 Opción 2 · 2 días con noche en casa de una familia en Amantaní (55 € por persona, 4,5/5): <a href="https://www.getyourguide.com/es-es/puno-l32157/desde-puno-tour-de-2-dias-a-las-islas-de-los-uros-amantani-y-taquile-t387995/?date_from=2027-04-15" target="_blank">ver en GetYourGuide</a>',
+        'Día 1: Uros, Amantaní y subida al atardecer al templo de Pachatata. Día 2: Taquile y vuelta a Puno. Incluye todas las comidas y la noche en casa de unos locales en Amantaní'],
+  tr:['Tour con recogida en el hotel del centro de Puno',
+      'PENDIENTE: elegir opción y reservar (en Puno el día antes o por GetYourGuide)'],
+  st:['Mismo alojamiento de Puno (3ª noche)'],
+  notas:['Si elegimos la opción 2 (Amantaní), la noche del 15 es en la isla y el día 16 volvemos a Puno',
+         'Crema solar: en el lago el sol quema mucho',
+         'Llevar chaqueta: en la barca hace viento']},
+ {t:'Titicaca día 2 (Amantaní) o día libre en Puno',d:'Vie 16 abr',a:3830,
+  plan:['Si elegimos Amantaní: Taquile y vuelta a Puno',
+        'Si elegimos el tour de 1 día: día libre en Puno (¿Sillustani?)'],
+  tr:[],
+  st:['Puno, o casa de una familia en Amantaní la noche anterior'],
+  notas:[]},
+ {t:'Puno → Cusco',d:'Sáb 17 abr',a:3400,
+  plan:['Bus turístico a Cusco con paradas: Pukará, Abra La Raya, Raqchi y Andahuaylillas',
+        'Llegada a Cusco por la tarde, cena tranquila y a descansar'],
+  tr:['Bus turístico Puno → Cusco (unas 10 h con paradas, almuerzo incluido)'],
+  st:['Alojamiento en Cusco (desde el 17)'],
+  notas:['Notas']}
+];
+/* ==================== FASE 3 ==================== */
+const fase3={nombre:'Fase 3 · Cusco y Machu Picchu',fechas:'18–27 abril',ruta:'Cusco, Valle Sagrado en cuatrimoto, Machu Picchu y montañas'};
+
+const dias3=[
+ {t:'🎂 Cumpleaños en Cusco',d:'Dom 18 abr',a:3400,
+  plan:['Cumpleaños feliz,',
+        'cumpleaños feliz,',
+        'te deseamos a ti',
+        'cumpleaños Moniiii',
+        'que los cumplas feliz.',
+        '¡Viva Chile Po!',
+        
+        
+        'Despertar sin prisa y desayuno largo',
+        'Paseo por el barrio de San Blas',
+        'Plaza de Armas y la Catedral',
+        'Tarde tranquila (¿Lo celebramos jiji?)',
+        'Cena especial de cumpleaños 🍷'],
+  tr:['A pie por el centro'],
+  st:['Mismo alojamiento de Cusco'],
+  notas:['Reservar con antelación un restaurante bonito con vistas']},
+ {t:'Cusco a pie',d:'Lun 19 abr',a:3400,
+  plan:['Free walking tour por el centro (se paga con propina al final)',
+        'Plaza de Armas, calle Hatun Rumiyoc y la piedra de los 12 ángulos',
+        'Almuerzo en el Mercado de San Pedro: zumos, sopas y menú barato',
+        'Tarde: Qoricancha, el templo inca del Sol',
+        'Comprar el Boleto Turístico del Cusco (integral, válido 10 días)',
+        'Noche: subir a San Blas, mirador y cena'],
+  tr:['Todo a pie por el centro'],
+  st:['Mismo alojamiento de Cusco'],
+  notas:['Ya estaremos aclimatados después de Puno y del cumple',
+         'El Boleto Turístico sirve para Sacsayhuamán, Pisac, Ollantaytambo, Moray y más']},
+ {t:'🥾 Ruta de los templos incas',d:'Mar 20 abr',a:3400,
+  plan:['Salir hacia las 9:30 en taxi hasta Tambomachay, la parte más alta (unos 15 min)',
+        '🥾 Bajar andando hasta Cusco pasando por los templos: Tambomachay → Puka Pukara → Q\'enqo → Sacsayhuamán (unas 3 h, casi todo de bajada)',
+        'Picnic con vistas en Sacsayhuamán',
+        'Cristo Blanco: atardecer con todo Cusco a los pies',
+        'Bajada a San Blas por las escaleras'],
+  tr:['Taxi de subida a Tambomachay', 'A pie de vuelta a Cusco'],
+  st:['Mismo alojamiento de Cusco'],
+  notas:['Entramos en los 4 templos con el Boleto Turístico integral (en cada entrada lo marcan). Cristo Blanco gratis',
+         'Los templos cierran sobre las 17:00–17:30',
+         'Agua, crema solar, gorra y algo de comer']},
+ {t:'💛 Día libre: lo que ella quiera',d:'Mié 21 abr',a:3400,
+  plan:['Día entero para lo que te apetezca 😊 Algunas ideas:',
+        '🚣 Rafting en el río Urubamba (medio día)',
+        '💆 Masajes o spa después de tanto caminar',
+        '🏛️ Museo de Arte Precolombino y paseo por el centro',
+        '🐴 Paseo a caballo por los alrededores de Cusco',
+        '🛍️ Compras en el mercado de San Pedro y en San Blas',
+        '😴 O no hacer nada de nada'],
+  tr:[],
+  st:['Mismo alojamiento de Cusco'],
+  notas:[]},
+ {t:'🏍️ Valle Sagrado: cuatrimotos en Moray y Maras',d:'Jue 22 abr',a:2870,
+  plan:['Dejamos las mochilas grandes guardadas en el hotel de Cusco (el mismo al que volvemos el 25, preguntar) y nos vamos solo con la pequeña',
+        '🏍️ Tour en cuatrimoto: Moray (terrazas circulares incas) y Salineras de Maras',
+        '🥾 Bajar andando desde las Salineras hasta el valle (unos 45 min)',
+        'Llegada al alojamiento del Valle Sagrado y tarde tranquila'],
+  tr:['Tour de cuatrimotos con recogida en Cusco',
+      'Taxi o colectivo hasta el alojamiento del Valle'],
+  st:['Alojamiento en el Valle Sagrado, Urubamba (2 noches: 22 y 23)'],
+  notas:['Mochila pequeña para 4 días: Valle (2 noches), Aguas Calientes (1) y Machu Picchu',
+         'Moray: incluido en el Boleto Turístico integral (si no, 70 soles en efectivo). Salineras: 20 soles aparte, en efectivo',
+         'Pedir al tour que nos deje en el Valle en vez de volver a Cusco']},
+ {t:'🥾 Pisac: ruinas y mercado',d:'Vie 23 abr',a:2870,
+  plan:['Taxi hasta la parte alta de las ruinas de Pisac',
+        '🥾 Recorrer las ruinas y bajar andando por las terrazas hasta el pueblo (2–3 h, casi todo de bajada)',
+        'Mercado artesanal de Pisac y empanadas en horno de barro',
+        'Vuelta al alojamiento del Valle'],
+  tr:['Colectivo o taxi Urubamba ↔ Pisac'],
+  st:['Mismo alojamiento del Valle (2ª noche)'],
+  notas:['Entradas incluidas en el Boleto Turístico']},
+ {t:'Ollantaytambo → Aguas Calientes',d:'Sáb 24 abr',a:2040,
+  plan:['Mañana en Ollantaytambo: ruinas y pueblo inca',
+        '🥾 Subida a Pinkuylluna, los almacenes incas de la montaña de enfrente (gratis, 1 h ida y vuelta, con buenas vistas)',
+        'Tren por la tarde a Aguas Calientes, junto al río y la selva',
+        'Cena y a dormir pronto, que mañana toca Machu Picchu'],
+  tr:['Colectivo o taxi Urubamba → Ollantaytambo',
+      'Tren Ollantaytambo → Aguas Calientes (PeruRail o Inca Rail)'],
+  st:['Alojamiento en Aguas Calientes (1 noche)'],
+  notas:['En el tren solo dejan llevar una mochila pequeña: las grandes siguen guardadas en Cusco']},
+ {t:'Machu Picchu → Cusco',d:'Dom 25 abr',a:3400,
+  plan:['Machu Picchu a primera hora: Circuito 2, Ruta 2-A',
+        '🥾 Subida: en bus o andando por las escaleras desde Aguas Calientes (1,5 h, para valientes 💪)',
+        'Bajada a Aguas Calientes y almuerzo',
+        'Tren de vuelta a Ollantaytambo y furgoneta a Cusco'],
+  tr:['Bus de subida y bajada a Machu Picchu (o andando)',
+      'Tren Aguas Calientes → Ollantaytambo + furgoneta a Cusco'],
+  st:['Vuelta al mismo hotel de Cusco y recoger las mochilas grandes'],
+  notas:['Entradas en tuboleto.cultura.pe: mirar cada 2–3 días si ya salen las de abril 2027',
+         'Llevar el pasaporte: lo piden en la entrada',
+         'Alternativa a la ida en tren: caminata desde Hidroeléctrica (3 h junto al río)'],
+  fotos:[['fondo.jpg?v=2','Machu Picchu entre las nubes']]},
+ {t:'Cusco tranquilos',d:'Lun 26 abr',a:3400,
+  plan:['Mañana sin alarma, después de Machu Picchu nos la hemos ganado',
+        'Tarde: clase de cocina peruana o taller de chocolate',
+        'Compras de recuerdos en San Blas',
+        'Noche: salir a tomar algo por el centro 🍹',
+        'A dormir pronto si mañana vamos a la montaña'],
+  tr:['A pie por el centro'],
+  st:['Mismo alojamiento de Cusco'],
+  notas:[]},
+ {t:'🥾 Montaña de Colores (o alternativa)',d:'Mar 27 abr',a:3400,
+  plan:['🤔 Elegimos una de estas tres:',
+        '🌈 Montaña de Colores (Vinicunca): subida de 1–1,5 h hasta unos 5.000 m. La más famosa, con mucha gente',
+        '🌈 Palccoyo: otra montaña de colores, más suave y con menos gente (unos 40 min de paseo)',
+        '💎 Laguna Humantay: laguna turquesa bajo un glaciar, con subida fuerte de 1–1,5 h',
+        'Recogida en Cusco de madrugada y vuelta por la tarde'],
+  tr:['Tour de día completo desde Cusco'],
+  st:['Mismo alojamiento de Cusco'],
+  notas:['Mucho frío a primera hora: forro polar, gorro y guantes',
+         'Llevar agua, snacks y crema solar']}
+];
+
+
+/* ==================== FASE 4 ==================== */
+const fase4={nombre:'Fase 4 · Selva y vuelta',fechas:'28 abril – 2 mayo',ruta:'Últimos días por decidir (¿selva o Cusco?) y vuelta por Lima'};
+
+const dias4=[
+ {t:'Último día en Cusco',d:'Mié 28 abr',a:3400,
+  plan:['Mañana libre: desayuno largo y último paseo por San Blas',
+        
+        '',
+        '',
+        'Cena de despedida de Cusco'],
+  tr:['A pie por el centro'],
+  st:['Mismo alojamiento de Cusco (última noche)'],
+  notas:['']},
+ {t:'Cusco >  ?¿',d:'Jue 29 abr',a:200,
+  plan:['Los lodges en la selva salen aprox 350/400 por persona 3días, bastante expensive'],
+  tr:[],st:[],notas:[]},
+ {t:'Por decidir',d:'Vie 30 abr',a:3400,plan:[],tr:[],st:[],notas:[]},
+ {t:'✈️ Vuelo a Lima',d:'Sáb 1 may',a:150,plan:[],tr:[],st:[],notas:[]},
+ {t:'Vuelta a casa',d:'Dom 2 may',a:150,plan:['Vuelo Lima → Barcelona a las 21:20 (llegada lun 3 a las 16:35)'],tr:[],st:[],notas:[]}
+];
+
+/* QUÉ RESERVAR, por días: el número es el día del viaje (Fase 1 = días 1 a 8, Fase 2 = 9 a 16, Fase 3 = 17 a 26, Fase 4 = 27 a 31).
+   Cada lista va entre [ ] con textos entre 'comillas' separados por comas. */
+const reservar={
+ 1:['Vuelos comprados ✅ (BCN → Santiago, Santiago → Lima y Lima → BCN)',
+    'Hotel en Lima: Wyndham Costa del Sol (1 noche)'],
+ 2:['Bus Cruz del Sur Lima → Paracas, 10:30',
+    'Alojamiento en Paracas (3 noches: 3, 4 y 5)'],
+ 3:['Tour Islas Ballestas + Reserva de Paracas (GetYourGuide)'],
+ 5:['Bus Cruz del Sur Paracas → Ica, 10:10',
+    'Alojamiento en Huacachina (1 noche)'],
+ 6:['Bus Cruz del Sur Ica → Nazca, 12:00',
+    'Alojamiento en Nazca (1 noche)'],
+ 7:['Vuelo sobre las líneas de Nazca (reservar allí el día 6)',
+    'Bus Nazca → Chala (comprar en la terminal)',
+    'Alojamiento en Chala (1 noche)'],
+ 8:['Bus Chala → Arequipa (comprar en Chala el día 7)',
+    'Alojamiento en Arequipa (3 noches: 9, 10 y 11)'],
+ 10:['Tour de 2 días al Colca con final en Puno (GetYourGuide), para el lun 12'],
+ 11:['Hotel en Chivay (1 noche, NO va incluido en el tour): céntrico y con calefacción',
+     'Llevar efectivo: Boleto Turístico del Colca (70 soles extranjeros, 40 latinoamericanos)'],
+ 12:['Alojamiento en Puno (4 noches: 13, 14, 15 y 16)'],
+ 13:['PENDIENTE: elegir y reservar Uros + Taquile (1 día) o Uros + Amantaní + Taquile (2 días)'],
+ 16:['Bus turístico Puno → Cusco (sáb 17)',
+     'Hotel en Cusco: noches del 17 al 21 y desde el 25 (el mismo), que nos guarde las mochilas del 22 al 25'],
+ 17:['Restaurante especial para la cena de cumpleaños 🎂'],
+ 18:['Free walking tour (sin reserva, se paga con propina)',
+     'Boleto Turístico del Cusco integral (se compra allí)'],
+ 21:['Tour de cuatrimotos Moray + Maras (que nos deje en el Valle)',
+     'Alojamiento en el Valle Sagrado (2 noches: 22 y 23)'],
+ 23:['Tren Ollantaytambo → Aguas Calientes',
+     'Alojamiento en Aguas Calientes (1 noche)'],
+ 24:['Entradas Machu Picchu: Circuito 2, Ruta 2-A (tuboleto.cultura.pe)',
+     'Bus de subida y bajada a Machu Picchu',
+     'Tren Aguas Calientes → Ollantaytambo + furgoneta a Cusco',
+     'Mismo hotel de Cusco (desde el 25), donde guardamos las mochilas'],
+ 26:['Tour Montaña de Colores, Palccoyo o Laguna Humantay']
+};
+
+   
+/* ==================== fin de los datos ==================== */
+
+const fases=[{...fase,c:'--f1',dias},{...fase2,c:'--f2',dias:dias2},{...fase3,c:'--f3',dias:dias3},{...fase4,c:'--f4',dias:dias4}];
+const days=fases.flatMap(f=>f.dias.map(d=>({plan:[],tr:[],st:[],notas:[],...d,c:f.c})));
+const info=Object.fromEntries(days.map((d,i)=>[i+1,d]));
+const vacio='<span class="empty">Por rellenar ✏️</span>';
+const phases=fases.map((f,k)=>({id:k+1,c:f.c,name:f.nombre,dates:f.fechas,sub:f.ruta,days:f.dias}));
+let n=0;
+document.getElementById('phases').innerHTML=phases.map(ph=>`
+<section class="band phase" id="fase-${ph.id}"><div class="wrap">
+ <div class="ph-head"><h2 style="color:var(${ph.c})">${ph.name}</h2><p>${ph.dates} · ${ph.sub}</p></div>
+ <div class="days">${ph.days.map(d=>{n++;return `
+  <article class="day" style="--c:var(${ph.c})" role="button" tabindex="0" data-i="${n}" aria-label="Día ${n}: ${d.t}. Abrir ficha">
+   <div class="num">${n}</div><h3>${d.t}</h3><div class="date">${d.d}</div>
+   ${d.plan.length?`<ul>${d.plan.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p style="grid-column:1/-1;margin:10px 0 0">${vacio}</p>`}
+   <div class="sleep"><strong>Duerme:</strong> ${d.st.length?d.st[0]:'<span class="empty">por decidir</span>'}</div>
+   <div class="more">Abrir ficha →${(d.fotos||[]).length?` <span class="pics">· ${d.fotos.length} ${d.fotos.length>1?"fotos":"foto"}</span>`:""}</div>
+  </article>`}).join('')}</div>
+</div></section>`).join('');
+let rn=0;
+document.getElementById('res').innerHTML=phases.map(ph=>`<h3 class="rph" style="color:var(${ph.c})">${ph.name}</h3>`+ph.days.map(d=>{rn++;const r=reservar[rn]||[];return `
+ <details class="rd" style="--c:var(${ph.c})">
+  <summary><span class="rn">${rn}</span><span class="rt">${d.t}<small>${d.d}</small></span><span class="rc">${r.length?r.length+(r.length>1?' cosas':' cosa'):'Nada'}</span></summary>
+  ${r.length?`<ul>${r.map(x=>`<li>☐ ${x}</li>`).join('')}</ul>`:`<p>${vacio}</p>`}
+ </details>`}).join('')).join('');
+
+const dlg=document.getElementById('dlg'),dbody=document.getElementById('dbody');
+let cur=1;
+const li=a=>(a||[]).length?`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p style="margin:0">${vacio}</p>`;
+const openDay=i=>{
+ const d=days[i-1],x=info[i];if(!d||!x)return;cur=i;
+ dlg.style.setProperty('--c',`var(${d.c})`);
+ document.getElementById('dn').textContent=i;
+ document.getElementById('dt').textContent=d.t;
+ document.getElementById('dd').textContent=`${d.d} · altitud ${d.a.toLocaleString('es-ES')} m`;
+ const fs=(x.fotos||[]).map(f=>Array.isArray(f)?f:[f,'']);
+ dbody.innerHTML=`
+  ${fs.length?`<section class="gal"><div class="gtrack" id="gt">${fs.map(([src,cap],k)=>`<figure><img src="${src}" alt="${cap||x.t+' – foto '+(k+1)}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`).join('')}</div>${fs.length>1?`<span class="gcount" id="gc">1 / ${fs.length}</span><button class="gbtn prev" id="gp" aria-label="Foto anterior">‹</button><button class="gbtn next" id="gn" aria-label="Foto siguiente">›</button>`:''}</section>`:''}
+  <section class="wide"><h4>Plan del día</h4>${li(x.plan)}</section>
+  <section><h4>Transporte</h4>${li(x.tr)}</section>
+  <section><h4>Dónde dormir</h4>${x.st.length?`<div class="stays">${x.st.map(o=>`<div class="stay"><b>${o}</b></div>`).join('')}</div>`:li([])}</section>
+  <section class="wide"><h4>Notas e ideas</h4>${li(x.notas)}</section>`;
+ const gt=document.getElementById('gt');
+ if(gt&&fs.length>1){
+  const go=dir=>{const k=Math.round(gt.scrollLeft/gt.clientWidth)+dir;gt.children[Math.max(0,Math.min(fs.length-1,k))].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
+  document.getElementById('gp').addEventListener('click',()=>go(-1));
+  document.getElementById('gn').addEventListener('click',()=>go(1));
+  gt.addEventListener('scroll',()=>{document.getElementById('gc').textContent=`${Math.round(gt.scrollLeft/gt.clientWidth)+1} / ${fs.length}`;});
+ }
+ document.getElementById('dprev').disabled=i<=1;
+ document.getElementById('dnext').disabled=i>=days.length;
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0;
+ if(location.hash!=='#dia-'+i)history.replaceState(null,'','#dia-'+i);
+};
+const closeDay=()=>{if(dlg.open)dlg.close();};
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#dia-'))history.replaceState(null,'',location.pathname+location.search);});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDay();});
+document.getElementById('dx').addEventListener('click',closeDay);
+document.getElementById('dprev').addEventListener('click',()=>openDay(cur-1));
+document.getElementById('dnext').addEventListener('click',()=>openDay(cur+1));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&cur>1)openDay(cur-1);if(e.key==='ArrowRight'&&cur<days.length)openDay(cur+1);});
+document.querySelectorAll('.day').forEach(c=>{
+ c.addEventListener('click',()=>openDay(+c.dataset.i));
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDay(+c.dataset.i);}});
+});
+const fromHash=()=>{const m=location.hash.match(/^#dia-(\d+)$/);if(m)openDay(+m[1]);};
+window.addEventListener('hashchange',fromHash);fromHash();
+
+const N=days.length;
+const stops=[[1,'Lima'],[2,'Paracas'],[4,'Huacachina'],[5,'Nazca'],[6,'Chala'],[7,'Arequipa'],[10,'Colca'],[12,'Titicaca'],[14,'Cusco'],[17,'Valle Sagrado'],[18,'Machu Picchu'],[23,'Tambopata'],[27,'Lima']];
+const topA=Math.max(2500,Math.ceil(Math.max(...days.map(d=>d.a))/500)*500);
+const s=document.getElementById('prof');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+ const ml=narrow?44:56,mr=narrow?18:40,mt=34,mb=30,top=topA;
+ const x=d=>ml+(d-1)/(N-1)*(W-ml-mr),y=a=>mt+(1-a/top)*(H-mt-mb);
+ let o='';
+ let k0=0;phases.forEach(ph=>{const a0=k0+1,a1=k0+ph.days.length;k0=a1;const half=N>1?(x(2)-x(1))/2:0;const x0=Math.max(ml,x(a0)-half),x1=Math.min(W-mr,x(a1)+half);o+=`<rect x="${x0}" y="${mt-26}" width="${x1-x0}" height="${H-mt-mb+26}" fill="var(${ph.c})" opacity=".07"/>`});
+ [...Array(top/500+1).keys()].map(k=>k*500).forEach(a=>{if(a%1000&&(narrow||top>2500)&&a!==top)return;o+=`<line x1="${ml}" x2="${W-mr}" y1="${y(a)}" y2="${y(a)}" stroke="var(--line)"/><text class="ax" x="${ml-8}" y="${y(a)+4}" text-anchor="end">${a.toLocaleString('es-ES')} m</text>`});
+ days.forEach((d,i)=>{const step=narrow?(N>14?7:N>7?4:1):(N>14?3:N>7?2:1);if(i!==N-1&&(i%step||(N-1-i)<step/2))return;const lab=(narrow||N>7)?d.d.split(' ').slice(1).join(' '):d.d;o+=`<text class="ax" x="${x(i+1)}" y="${H-8}" text-anchor="${i===0?'start':i===N-1?'end':'middle'}">${lab}</text>`});
+ const pts=days.map((d,i)=>[x(i+1),y(d.a)]);
+ const path='M'+pts.map(p=>p.join(',')).join('L');
+ o+=`<path d="${path}L${x(N)},${y(0)}L${x(1)},${y(0)}Z" fill="var(--ink)" opacity=".06"/>`;
+ let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+ o+=`<path class="line" style="--len:${Math.ceil(len)}" d="${path}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ days.forEach((d,i)=>{o+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${narrow?4:6}" fill="var(${d.c})" stroke="var(--bg)" stroke-width="2"/>`});
+ stops.forEach(([d,l],k)=>{if(d>N)return;if(narrow&&!['Lima','Arequipa','Titicaca','Machu Picchu','Tambopata'].includes(l))return;const below={'Colca':26,'Machu Picchu':26};const dy=below[l]||(d===N?-14:(days[d-1].a<1000?(k%2?-32:-14):-14));const anc=d===1?'start':d>=N-1?'end':'middle';o+=`<text x="${x(d)}" y="${y(days[d-1].a)+dy}" text-anchor="${anc}">${l}</text>`});
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
