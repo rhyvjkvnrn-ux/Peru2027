@@ -3,176 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Perú 2027</title>
+<title>31 días por Perú</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇵🇪</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: a trip two people will open on the road
-   IDEA an Andean woven strip: four phases as four coloured bands, coast to jungle
-   PICTURE altitude profile of every night, sea level up to the altiplano and down to the selva
-   COLOUR white ground, deep ink; sand-orange coast, lake blue, Andean magenta, jungle green
-   TYPE Outfit for titles and day numbers, Inter for text
-   LAYOUT title and key figures on top, profile full width, then day cards by phase; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15101a);--ink:light-dark(#1b1420,#f3eef6);--soft:light-dark(#5e5566,#b9afc2);--line:light-dark(#e8e2ec,#342b3c);--card:light-dark(#faf8fb,#1e1726);--f1:light-dark(#d9661a,#f08a3c);--f2:light-dark(#1f5fa8,#5b9be0);--f3:light-dark(#b0124f,#e8508a);--f4:light-dark(#2b7a4b,#5cc28a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* ===== Colores sacados de Perú ===== */
+:root{
+  --noche:#120f2e;      /* cielo del altiplano */
+  --cordillera:#272158; /* silueta de las montañas */
+  --tinta:#1c1740;      /* texto */
+  --suave:#5d5878;      /* texto secundario */
+  --linea:#e4e1ee;
+  --fondo:#fbfafd;
+  --f1:#d9741c;         /* ocre de Nazca: costa */
+  --f2:#0f9693;         /* turquesa del Titicaca */
+  --f3:#c2185b;         /* cochinilla de Cusco */
+  --f4:#3e8e41;         /* verde selva */
+  --luz:#fff6e8;        /* la línea de la ruta */
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:Outfit,Inter,sans-serif}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.weave{display:flex;height:14px}
-.weave span{flex:var(--d)}
-.weave span:nth-child(1){background:var(--f1)}
-.weave span:nth-child(2){background:var(--f2)}
-.weave span:nth-child(3){background:var(--f3)}
-.weave span:nth-child(4){background:var(--f4)}
-header .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:end}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.lead{margin:10px 0 0;color:var(--soft);font-size:17px;max-width:60ch}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:12px}
-.facts div{border-top:1px solid var(--line);padding-top:8px}
-.facts b{display:block;font:700 clamp(26px,3vw,34px)/1.1 Outfit,sans-serif;white-space:nowrap}
-.facts span{color:var(--soft);font-size:14px}
-.fig{position:relative;height:clamp(260px,34vw,360px);margin-top:28px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fig text{font:500 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.fig .ax{fill:var(--soft);font-size:12px}
-.cap{color:var(--soft);font-size:14px;margin:8px 0 0;max-width:75ch}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
-nav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover,nav a:focus-visible{background:var(--card);outline:2px solid var(--line)}
-nav i{width:12px;height:12px;border-radius:50%;display:inline-block}
-@media(max-width:899px){nav{position:static}}
-.phase{border-top:1px solid var(--line)}
-.ph-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:20px}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
-.ph-head p{margin:0;color:var(--soft)}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-left:8px;vertical-align:middle}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
-.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
-.num{font-size:44px;font-weight:800;line-height:.9;color:var(--c);grid-row:span 2;min-width:1.3em;text-align:right}
-.day h3{font-size:20px;line-height:1.2;margin:0}
-.date{color:var(--soft);font-size:14px;white-space:nowrap}
-.day ul{grid-column:1/-1;margin:10px 0 0;padding-left:20px}
-.day li{margin:3px 0}
-.day li b{white-space:nowrap}
-.sleep{grid-column:1/-1;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--soft)}
-.sleep strong{color:var(--ink)}
-.rd{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card)}
-.rd summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.55 'Bricolage Grotesque',system-ui,sans-serif;font-variation-settings:'wdth' 100;font-optical-sizing:auto;overflow-x:clip}
+a{color:var(--f3)}
+:focus-visible{outline:3px solid var(--f1);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+
+/* ===== PORTADA: la ruta como cordillera ===== */
+.hero{position:relative;background:var(--noche);color:var(--luz);min-height:min(100svh,920px);display:flex;flex-direction:column;overflow:hidden}
+.hero .wrap{width:100%}
+.hero-top{padding-top:clamp(28px,6vh,72px);position:relative;z-index:2}
+.hero h1{margin:0;font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(64px,11.5vw,176px);line-height:.84;letter-spacing:-.035em;padding-bottom:.06em}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--luz)}
+.hero .sub{margin:26px 0 0;font-size:clamp(18px,2.1vw,24px);max-width:34ch;color:#d9d3f0;line-height:1.35}
+.sky{position:absolute;inset:0;z-index:0}
+.peaks{position:relative;z-index:1;flex:1;min-height:clamp(240px,38vh,420px);margin-top:12px}
+.peaks svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.peaks .lbl{font:600 14px 'Bricolage Grotesque',sans-serif;fill:var(--luz)}
+.peaks .sea{font:400 13px 'Bricolage Grotesque',sans-serif;fill:#8f88b8}
+.peaks a circle{transition:r .15s}
+.peaks a:hover circle,.peaks a:focus-visible circle{r:11}
+.peaks a:focus-visible{outline:none}
+.peaks a:focus-visible circle{stroke:var(--luz);stroke-width:3}
+.hero-foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 32px;padding-block:18px 26px;color:#bdb5e3;font-size:16px}
+.hero-foot b{color:var(--luz);font-weight:700;font-size:clamp(22px,2.6vw,30px);font-variation-settings:'wdth' 80;margin-right:6px}
+@media(prefers-reduced-motion:no-preference){
+  .route{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.6s cubic-bezier(.6,.05,.3,1) .3s forwards}
+  .after{opacity:0;animation:show .8s ease 2.6s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes show{to{opacity:1}}
+}
+
+/* Franja de tejido: los colores de las cuatro fases */
+.awayu{height:18px;background:
+  linear-gradient(90deg,var(--f1) 0 25%,var(--f2) 25% 50%,var(--f3) 50% 75%,var(--f4) 75%);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 10px,transparent 10px 13px),linear-gradient(#000 0 0);
+  -webkit-mask-composite:source-over;mask-composite:add}
+.awayu.slim{height:8px}
+
+/* ===== Carta ===== */
+.letter{padding-block:clamp(48px,8vw,96px)}
+.letter p{margin:0;font-size:clamp(20px,2.4vw,27px);line-height:1.4;max-width:42ch;font-weight:400}
+.letter a{word-break:break-all}
+.letter .hint{margin-top:22px;font-size:17px;color:var(--suave)}
+
+/* ===== Menú de fases ===== */
+.phnav{position:sticky;top:0;z-index:20;background:rgb(251 250 253/.94);backdrop-filter:blur(8px);border-block:1px solid var(--linea)}
+.phnav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.phnav a{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border-radius:22px;color:var(--tinta);text-decoration:none;font-weight:600;font-size:15px}
+.phnav a:hover{background:#efedf6}
+.phnav i{width:14px;height:14px;border-radius:3px;display:inline-block}
+
+/* ===== Fases ===== */
+.phase{padding-block:clamp(48px,7vw,88px) 24px}
+.ph-head{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:end;margin-bottom:clamp(20px,3vw,36px)}
+.ph-n{grid-row:span 2;font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(90px,13vw,170px);line-height:.78;color:var(--c);letter-spacing:-.04em}
+.ph-head h2{margin:0;font-weight:800;font-variation-settings:'wdth' 78;font-size:clamp(34px,5vw,62px);line-height:.95;letter-spacing:-.02em}
+.ph-head p{margin:8px 0 0;color:var(--suave);font-size:18px;max-width:60ch}
+.ph-head p b{color:var(--c);font-weight:700}
+
+/* Ruta de días */
+.days{list-style:none;margin:0;padding:0;border-left:4px solid var(--c);margin-left:clamp(4px,1vw,10px)}
+.days>li{position:relative}
+.days>li::before{content:'';position:absolute;left:-12px;top:32px;width:20px;height:20px;border-radius:50%;background:var(--fondo);border:4px solid var(--c)}
+.row{display:grid;grid-template-columns:clamp(70px,8vw,104px) minmax(0,1fr) minmax(0,15rem) auto;gap:6px 24px;align-items:start;padding:20px 12px 20px clamp(24px,3vw,40px);color:inherit;text-decoration:none;border-bottom:1px solid var(--linea);border-radius:0 14px 14px 0;transition:background .15s}
+.row:hover{background:#f2f0f8}
+.row .n{font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(50px,6vw,76px);line-height:.85;color:var(--c);letter-spacing:-.03em}
+.row h3{margin:0;font-weight:700;font-variation-settings:'wdth' 88;font-size:clamp(21px,2.2vw,27px);line-height:1.12}
+.row .when{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px;color:var(--suave);font-size:15px}
+.row .when span+span::before{content:'';display:inline-block;width:12px;height:2px;background:var(--c);vertical-align:middle;margin-right:10px}
+.row ul{margin:10px 0 0;padding-left:18px;color:#3b3560}
+.row li{margin:2px 0}
+.row .empty{margin:10px 0 0}
+.night{font-size:15px;color:var(--suave);padding-top:4px;line-height:1.4}
+.night b{display:block;color:var(--tinta);font-weight:700;font-size:13px;letter-spacing:.02em;margin-bottom:2px}
+.thumb{width:clamp(84px,9vw,120px);aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.empty{color:var(--suave);font-style:italic}
+
+/* ===== Qué reservar ===== */
+.reservar{background:var(--noche);color:var(--luz);padding-block:clamp(56px,8vw,96px)}
+.reservar h2{margin:0;font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(48px,8vw,104px);line-height:.85;letter-spacing:-.03em}
+.reservar .cap{color:#bdb5e3;margin:14px 0 0;font-size:18px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin-top:36px}
+.rph{margin:0 0 10px;font-size:20px;font-weight:700;color:var(--c);display:flex;align-items:center;gap:10px}
+.rph::before{content:'';width:14px;height:14px;border-radius:3px;background:var(--c)}
+.rd{border-top:1px solid #322b66}
+.rd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:baseline;padding:11px 2px;min-height:44px}
 .rd summary::-webkit-details-marker{display:none}
-.rd summary::after{content:'+';font:700 22px Outfit,sans-serif;color:var(--c,var(--f1));grid-column:4}
-.rd[open] summary::after{content:'–'}
-.rn{font:800 26px Outfit,sans-serif;color:var(--c,var(--f1));min-width:1.2em;text-align:right}
-.rt{font-weight:600}
-.rt small{display:block;color:var(--soft);font-weight:400;font-size:14px}
-.rc{color:var(--soft);font-size:14px;white-space:nowrap}
-.rd ul,.rd p{margin:0;padding:4px 16px 14px 58px;list-style:none}
-.rd li{padding:6px 0;border-top:1px dashed var(--line)}
-.rd li:first-child{border-top:0}
-.rd summary:focus-visible{outline:3px solid var(--c,var(--f1));outline-offset:2px;border-radius:12px}
-.empty{color:var(--soft);font-style:italic}
-.day{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:border-color .15s,transform .15s}
-.day:hover{border-color:var(--c)}
-.day:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.more{grid-column:1/-1;margin-top:10px;font-weight:600;font-size:15px;color:var(--c)}
-dialog{width:min(860px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
-dialog::backdrop{background:rgb(15 8 20/.55)}
-.dh{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 22px 16px;background:var(--bg);border-bottom:4px solid var(--c)}
-.dh .num{font-size:54px;grid-row:span 2}
-.dh h2{font-size:clamp(24px,3.4vw,34px)}
-.dh .date{grid-column:2}
-.x{grid-row:1/3;grid-column:3;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
-.db{padding:20px 22px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
-.db section{min-width:0}
+.rd .rn{font-weight:800;font-variation-settings:'wdth' 75;font-size:22px;color:var(--c)}
+.rd .rt{font-size:15px;line-height:1.3}
+.rd .rt small{display:block;color:#8f88b8;font-size:13px}
+.rd .rc{font-size:13px;color:#8f88b8;white-space:nowrap}
+.rd .rc.has{color:var(--luz);background:var(--c);padding:1px 9px;border-radius:10px;font-weight:600}
+.rd ul{margin:0 0 14px;padding:0 0 0 2.6em;list-style:none}
+.rd li{margin:6px 0;font-size:15px;position:relative}
+.rd li::before{content:'';position:absolute;left:-1.6em;top:.25em;width:13px;height:13px;border:2px solid var(--c);border-radius:3px}
+.rd p{margin:0 0 14px 2.6em;font-size:15px}
+.rd .empty{color:#8f88b8}
+
+footer{background:var(--noche);color:var(--luz);padding-block:8px 64px}
+footer p{margin:40px 0 0;font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(44px,9vw,120px);line-height:.85;letter-spacing:-.03em}
+
+/* ===== Ficha de cada día ===== */
+dialog{width:min(900px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;background:var(--fondo);color:var(--tinta);box-shadow:0 30px 80px rgb(10 6 30/.5)}
+dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
+.dh{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 18px;align-items:center;padding:20px 22px 18px;background:var(--c);color:#fff}
+.dh .num{grid-row:span 2;font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(56px,8vw,84px);line-height:.8;letter-spacing:-.03em}
+.dh h2{margin:0;font-weight:800;font-variation-settings:'wdth' 82;font-size:clamp(24px,3.4vw,36px);line-height:1.05}
+.dh .date{font-size:15px;opacity:.9}
+.x{grid-row:1/3;grid-column:3;width:44px;height:44px;border-radius:22px;border:2px solid rgb(255 255 255/.6);background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.db{padding:22px 24px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px}
 .db .wide{grid-column:1/-1}
-.db h4{font:700 17px Outfit,sans-serif;margin:0 0 8px;color:var(--c)}
+.db h4{margin:0 0 8px;font-weight:700;font-size:18px;color:var(--c)}
 .db ul{margin:0;padding-left:20px}
-.db li{margin:4px 0}
+.db li{margin:5px 0}
 .stays{display:grid;gap:8px}
+.stay{border-left:4px solid var(--c);background:#f1eff7;border-radius:0 10px 10px 0;padding:10px 12px}
 .gal{grid-column:1/-1;position:relative;container-type:inline-size}
 .gtrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;border-radius:14px}
-.gtrack figure{flex:0 0 100%;margin:0;scroll-snap-align:start;min-width:0}
-.gtrack img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:var(--card)}
-.gtrack figcaption{font-size:14px;color:var(--soft);margin-top:6px}
-.gbtn{position:absolute;top:calc(100cqw * 5 / 16 - 22px);width:44px;height:44px;border-radius:22px;border:0;background:rgb(0 0 0/.5);color:#fff;font-size:22px;cursor:pointer}
-.gbtn.prev{left:8px}.gbtn.next{right:8px}
-.gcount{position:absolute;top:10px;right:10px;background:rgb(0 0 0/.55);color:#fff;font-size:13px;padding:3px 10px;border-radius:12px}
-.pics{color:var(--soft);font-weight:500}
-.stay{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
-.stay b{display:block}
-.stay .pr{float:right;font-weight:700;white-space:nowrap;margin-left:8px}
-.stay span{color:var(--soft);font-size:14px}
-.cost{font:700 22px Outfit,sans-serif}
-.df{display:flex;justify-content:space-between;gap:12px;padding:14px 22px 20px;border-top:1px solid var(--line);margin-top:12px}
-.df button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
-.df button:disabled{opacity:.35;cursor:default}
-@media(max-width:600px){.db{grid-template-columns:minmax(0,1fr);padding:16px}.dh{padding:16px}.dh .num{font-size:42px}dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
-.todo{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:760px}
-.todo ul{list-style:none;padding:0;margin:0}
-.todo li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.todo li b{flex:none;width:7.5em;font-family:Outfit,sans-serif}
-.todo h2{margin-bottom:14px}
-.rph{font:700 18px Outfit,sans-serif;margin:22px 0 10px}
-.rph:first-of-type{margin-top:4px}
-footer{color:var(--soft);font-size:14px}
-@media(max-width:760px){header .top,.todo{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.num{font-size:36px}.day{padding:14px}}
-@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+.gtrack figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.gtrack img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:#ece9f3}
+.gtrack figcaption{font-size:14px;color:var(--suave);margin-top:6px}
+.gbtn{position:absolute;top:calc(100cqw * 5 / 16 - 22px);width:44px;height:44px;border-radius:22px;border:0;background:rgb(18 15 46/.6);color:#fff;font-size:24px;cursor:pointer}
+.gbtn.prev{left:10px}.gbtn.next{right:10px}
+.gcount{position:absolute;top:10px;right:10px;background:rgb(18 15 46/.65);color:#fff;font-size:13px;padding:3px 10px;border-radius:12px}
+.df{display:flex;justify-content:space-between;gap:12px;padding:16px 24px 22px;border-top:1px solid var(--linea);margin-top:14px}
+.df button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--c);background:transparent;color:var(--tinta);font:600 15px 'Bricolage Grotesque',sans-serif;cursor:pointer}
+.df button:disabled{opacity:.3;cursor:default}
 
-.hero{height:clamp(220px,38vw,460px);background:url('fondo.jpg?v=2') center 65%/cover no-repeat;display:flex;align-items:flex-end;padding:0 max(5vw,16px) 24px}
-.hero span{color:#fff;font:800 clamp(30px,5vw,56px)/1.05 Outfit,sans-serif;text-shadow:0 2px 16px rgb(0 0 0/.6)}
+@media(max-width:820px){
+  .row{grid-template-columns:clamp(56px,14vw,76px) minmax(0,1fr) auto}
+  .night{grid-column:2/-1}
+  .thumb{grid-row:1;grid-column:3;width:72px}
+}
+@media(max-width:600px){
+  .ph-head{grid-template-columns:1fr}.ph-n{grid-row:auto}
+  .row{grid-template-columns:52px minmax(0,1fr);padding-left:30px;gap:4px 14px}
+  .thumb{grid-column:2;grid-row:auto;width:100%;aspect-ratio:16/9}
+  .db{grid-template-columns:minmax(0,1fr);padding:18px}
+  dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+}
 </style>
 </head>
 <body>
-<div class="weave" aria-hidden="true"><span style="--d:1"></span><span style="--d:1"></span><span style="--d:1"></span><span style="--d:1"></span></div>
-<div class="hero"><span>Perú 2027</span></div>   
-<header class="band">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1>31 días por Perú</h1>
-        <p class="lead">¡HOLA! ¡Importante! hay que revisar la página, y moldear la organización, los días en Cusco, para comprar la entrada a Machupichu, son cupos ilimitados, la págiina es esta; https://tuboleto.cultura.pe/llaqta_machupicchu 
-        Hay que estar pendiente, y a la que salgan reservar los boletos para poder ingresar. Voy a ir lo más rapido en gestionar todos los días, asi sabemos cuando podria ser nuestro ingreso a Machupichu TQ!!! Pd. te doy pista, revisa hasta el dia 18 (: </p>
-        <p class="lead" style="font-size:15px">Pulsa cualquier día para abrir su ficha.</p>
-      </div>
-      <div class="facts">
-        <div><b>31</b><span>días</span></div>
-        <div><b>4</b><span>fases</span></div>
-        <div><b>3.830 m</b><span>noche más alta (Puno)</span></div>
-      </div>
-    </div>
-    <div class="fig" id="fig" role="img" aria-label="Perfil de altitud de cada noche"><svg id="prof"></svg></div>
-    <p class="cap">Altitud de cada noche: de la costa al altiplano, Cusco y bajada a la selva.</p>
+
+<header class="hero">
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-top">
+    <h1>31 días<span>por Perú</span></h1>
+    <p class="sub">Del 2 de abril al 2 de mayo de 2027. Del océano Pacífico a 3.830 metros, una noche cada vez.</p>
+  </div>
+  <div class="peaks" id="peaks" role="img" aria-label="Ruta del viaje: altitud de cada noche, del nivel del mar hasta 3.830 metros en Puno"><svg id="prof"></svg></div>
+  <div class="wrap hero-foot">
+    <span id="count"></span>
+    <span>Pulsa un punto de la montaña para abrir ese día</span>
   </div>
 </header>
+<div class="awayu" aria-hidden="true"></div>
 
-<nav aria-label="Secciones"><div class="wrap">
-  <a href="#fase-1"><i style="background:var(--f1)"></i>Fase 1 · Costa sur</a>
-  <a href="#fase-2"><i style="background:var(--f2)"></i>Fase 2 · Arequipa y Titicaca</a>
-  <a href="#fase-3"><i style="background:var(--f3)"></i>Fase 3 · Cusco y Machu Picchu</a>
-  <a href="#fase-4"><i style="background:var(--f4)"></i>Fase 4 · Selva y vuelta</a>
-  <a href="#reservar">Qué reservar</a>
-</div></nav>
+<section class="wrap letter">
+  <p>¡HOLA! ¡Importante! hay que revisar la página, y moldear la organización, los días en Cusco, para comprar la entrada a Machupichu, son cupos ilimitados, la págiina es esta; <a href="https://tuboleto.cultura.pe/llaqta_machupicchu" target="_blank" rel="noopener">https://tuboleto.cultura.pe/llaqta_machupicchu</a>
+  Hay que estar pendiente, y a la que salgan reservar los boletos para poder ingresar. Voy a ir lo más rapido en gestionar todos los días, asi sabemos cuando podria ser nuestro ingreso a Machupichu TQ!!! Pd. te doy pista, revisa hasta el dia 18 (: </p>
+  <p class="hint">Pulsa cualquier día para abrir su ficha.</p>
+</section>
+
+<nav class="phnav" aria-label="Secciones"><div class="wrap" id="phnav"></div></nav>
 
 <main id="phases"></main>
 
-<section class="band" id="reservar">
-  <div class="wrap todo">
-    <div>
-      <h2>Qué reservar</h2>
-      <p class="cap" style="margin:-6px 0 14px">Pulsa un día para ver qué hay que reservar.</p>
-      <div id="res"></div>
-    </div>
+<section class="reservar" id="reservar">
+  <div class="wrap">
+    <h2>Qué reservar</h2>
+    <p class="cap">Pulsa un día para ver qué hay que reservar.</p>
+    <div class="rgrid" id="res"></div>
   </div>
 </section>
 
-<footer class="band" style="border-top:1px solid var(--line)">
-  <div class="wrap">Un viaje a la felicidad</div>
+<footer>
+  <div class="awayu slim" aria-hidden="true"></div>
+  <div class="wrap"><p>Un viaje a la felicidad</p></div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dt">
@@ -183,6 +214,7 @@ footer{color:var(--soft);font-size:14px}
 
 <script>
 {
+
 
    
    
@@ -248,9 +280,7 @@ const dias=[
          
   tr:[],
   st:['Nombre del alojamiento para el recuerdo, una vez tengamos, *Modificar esto*'],
-  notas:['Llevar: gorra, crema solar, y una chaqueta fina por si tenemos frio en la lancha.'],
-  fotos:[['fotos/islas.jpg','Lancha bajo los arcos de las Islas Ballestas'],
-         ['fotos/paracas.jpg','Lobo marino en las Islas Ballestas']]},
+  notas:['Llevar: gorra, crema solar, y una chaqueta fina por si tenemos frio en la lancha.']},
  {t:'🏖️ Paracas: playa y descanso',d:'Lun 5 abr',a:5,
   plan:['Día tranquilo para empezar el viaje con calma',
         'Playa: La Mina o El Chaco',
@@ -408,7 +438,7 @@ const dias2=[
   notas:['Notas']}
 ];
 /* ==================== FASE 3 ==================== */
-const fase3={nombre:'Fase 3 · Cusco y Machu Picchu',fechas:'18–27 abril',ruta:'Cusco, Valle Sagrado en cuatrimoto, Machu Picchu y montañas'};
+const fase3={nombre:'Fase 3 · Cusco y Machu Picchu',fechas:'18–25 abril',ruta:'Cusco, Valle Sagrado en cuatrimoto, Machu Picchu y montañas'};
 
 const dias3=[
  {t:'🎂 Cumpleaños en Cusco',d:'Dom 18 abr',a:3400,
@@ -500,51 +530,94 @@ const dias3=[
   notas:['Entradas en tuboleto.cultura.pe: mirar cada 2–3 días si ya salen las de abril 2027',
          'Llevar el pasaporte: lo piden en la entrada',
          'Alternativa a la ida en tren: caminata desde Hidroeléctrica (3 h junto al río)'],
-  fotos:[['fondo.jpg?v=2','Machu Picchu entre las nubes']]},
- {t:'Cusco tranquilos',d:'Lun 26 abr',a:3400,
-  plan:['Mañana sin alarma, después de Machu Picchu nos la hemos ganado',
-        'Tarde: clase de cocina peruana o taller de chocolate',
-        'Compras de recuerdos en San Blas',
-        'Noche: salir a tomar algo por el centro 🍹',
-        'A dormir pronto si mañana vamos a la montaña'],
-  tr:['A pie por el centro'],
-  st:['Mismo alojamiento de Cusco'],
-  notas:[]},
- {t:'🥾 Montaña de Colores (o alternativa)',d:'Mar 27 abr',a:3400,
-  plan:['🤔 Elegimos una de estas tres:',
-        '🌈 Montaña de Colores (Vinicunca): subida de 1–1,5 h hasta unos 5.000 m. La más famosa, con mucha gente',
-        '🌈 Palccoyo: otra montaña de colores, más suave y con menos gente (unos 40 min de paseo)',
-        '💎 Laguna Humantay: laguna turquesa bajo un glaciar, con subida fuerte de 1–1,5 h',
-        'Recogida en Cusco de madrugada y vuelta por la tarde'],
-  tr:['Tour de día completo desde Cusco'],
-  st:['Mismo alojamiento de Cusco'],
-  notas:['Mucho frío a primera hora: forro polar, gorro y guantes',
-         'Llevar agua, snacks y crema solar']}
+  fotos:[['fondo.jpg?v=2','Machu Picchu entre las nubes']]}
 ];
 
 
 /* ==================== FASE 4 ==================== */
-const fase4={nombre:'Fase 4 · Selva y vuelta',fechas:'28 abril – 2 mayo',ruta:'Últimos días por decidir (¿selva o Cusco?) y vuelta por Lima'};
+const fase4={nombre:'Fase 4 · Amazonas y vuelta',fechas:'26 abril – 2 mayo',ruta:'Lima, 5 días en Iquitos y el río Amazonas con Amazon View Lodge, y vuelta a casa'};
 
 const dias4=[
- {t:'Último día en Cusco',d:'Mié 28 abr',a:3400,
-  plan:['Mañana libre: desayuno largo y último paseo por San Blas',
-        
-        '',
-        '',
-        'Cena de despedida de Cusco'],
-  tr:['A pie por el centro'],
-  st:['Mismo alojamiento de Cusco (última noche)'],
-  notas:['']},
- {t:'Cusco >  ?¿',d:'Jue 29 abr',a:200,
-  plan:['Los lodges en la selva salen aprox 350/400 por persona 3días, bastante expensive'],
-  tr:[],st:[],notas:[]},
- {t:'Por decidir',d:'Vie 30 abr',a:3400,plan:[],tr:[],st:[],notas:[]},
- {t:'✈️ Vuelo a Lima',d:'Sáb 1 may',a:150,plan:[],tr:[],st:[],notas:[]},
- {t:'Vuelta a casa',d:'Dom 2 may',a:150,plan:['Vuelo Lima → Barcelona a las 21:20 (llegada lun 3 a las 16:35)'],tr:[],st:[],notas:[]}
+ {t:'✈️ Cusco → Lima',d:'Lun 26 abr',a:150,
+  plan:['Mañana tranquila en Cusco',
+        'Vuelo Cusco → Lima',
+        'Cena y a dormir muy pronto: mañana el vuelo a Iquitos sale a las 4:45'],
+  tr:['Vuelo Cusco → Lima'],
+  st:['Lima (1 noche), cerca del aeropuerto. Mejor el mismo hotel que el sábado 1, para dejarle las mochilas grandes'],
+  notas:['Hotel junto al aeropuerto sí o sí: hay que estar en el aeropuerto hacia las 3:15',
+         'El tour pide llegar a Iquitos antes de las 7:30']},
+ {t:'🌿 Iquitos, día 1: city tour',d:'Mar 27 abr',a:100,
+  plan:['✈️ Sky Airline: Lima 4:45 → Iquitos 6:40, directo',
+        'Recogida en el aeropuerto',
+        'Mercado de Belén y Pasaje Paquito',
+        'Centro histórico y casonas de la época del caucho',
+        'Plaza de Armas de Iquitos',
+        'Opcionales: Museo de Comunidades Indígenas y Barco Museo Ayapua (10 soles cada uno)'],
+  tr:['Vuelo Sky Airline Lima → Iquitos (4:45 → 6:40)',
+      'Traslados del tour'],
+  st:['Hotel Casona Inn, en Iquitos (incluido en el paquete)'],
+  notas:['No incluidos: el almuerzo del city tour y la cena de esta noche',
+         'Equipaje máximo 10 kg por persona: lo demás se puede dejar en su oficina de Iquitos']},
+ {t:'🚤 Iquitos, día 2: ríos Nanay y Momón y el Amazonas',d:'Mié 28 abr',a:100,
+  plan:['Mercado de productores de Nanay: aguaje, camu camu, cocona y más frutas de la selva',
+        'Navegación por los ríos Nanay y Momón',
+        'Comunidad nativa Bora',
+        'Acuario: anguila eléctrica y pirañas',
+        'La confluencia del Nanay con el Amazonas',
+        'Primer almuerzo amazónico en el lodge',
+        'Tarde: pintar una artesanía o piscina',
+        'Noche: 🥾 caminata nocturna: tarántulas, insectos palo y anfibios'],
+  tr:['Barca del tour (sale de Iquitos a las 8:30)'],
+  st:['Amazon View Lodge, a orillas del Amazonas (3 noches)'],
+  notas:['En el lodge no hay agua caliente y la luz va por horas',
+         'Wifi por satélite, limitado']},
+ {t:'🐒 Iquitos, día 3: monos y atardecer',d:'Jue 29 abr',a:100,
+  plan:['Desayuno con vistas al Amazonas',
+        '🐒 Isla de los Monos, un proyecto de rescate de primates',
+        'Comunidad Yagua',
+        'Almuerzo en el lodge',
+        '🌅 Atardecer en barca sobre el Amazonas (según la temporada)',
+        'Noche de mitos y leyendas amazónicas'],
+  tr:['Barca del tour'],
+  st:['Amazon View Lodge (2ª noche)'],
+  notas:['Repelente en la Isla de los Monos']},
+ {t:'🐬 Iquitos, día 4: delfines, pirañas y árbol gigante',d:'Vie 30 abr',a:100,
+  plan:['🌅 Amanecer sobre el Amazonas (estar a la hora que diga el guía)',
+        '🐬 Delfines rosados y grises, y aves',
+        'Desayuno en la barca',
+        '🎣 Pesca de pirañas',
+        'Comunidad de San Juan de Huashalado',
+        '🥾 Río Yanayacu y caminata por bosque primario hasta un árbol gigante',
+        'Santuario Neyser: perezosos, anaconda y capibaras',
+        'Tarde libre en la piscina'],
+  tr:['Barca del tour'],
+  st:['Amazon View Lodge (3ª noche)'],
+  notas:['La caminata del árbol gigante depende del nivel del río']},
+ {t:'🌿 Iquitos, día 5 → Lima',d:'Sáb 1 may',a:150,
+  plan:['Desayuno con vistas al Amazonas',
+        'Fundo Pedrito: paiches, caimanes y la Victoria amazónica',
+        'Almuerzo de despedida en el lodge',
+        'Barca de vuelta a Iquitos a las 14:00',
+        'Tarde libre en Iquitos',
+        '✈️ Sky Airline: Iquitos 21:40 → Lima 23:30, directo'],
+  tr:['Barca del lodge a Iquitos (14:00)',
+      'Traslado del tour al aeropuerto',
+      'Vuelo Sky Airline Iquitos → Lima (21:40 → 23:30)'],
+  st:['Lima (1 noche), el mismo hotel del lunes 26'],
+  notas:['Entre la barca (14:00) y el vuelo (21:40) hay tiempo libre en Iquitos: preguntar al tour si guardan las mochilas',
+         'Llegamos a Lima a las 23:30: el hotel, junto al aeropuerto']},
+ {t:'Lima y vuelta a casa',d:'Dom 2 may',a:150,
+  plan:['Mañana tranquila en Lima: malecón de Miraflores y Barranco',
+        'Último ceviche de despedida 💛',
+        'Salir hacia el aeropuerto sobre las 17:00',
+        'Vuelo Lima → Barcelona a las 21:20 (llegada lun 3 a las 16:35)'],
+  tr:['Taxi o Uber al aeropuerto (1 h con tráfico)',
+      'Vuelo Lima → Barcelona ✅'],
+  st:['Fin del viaje 🏠'],
+  notas:['Vuelo internacional: estar en el aeropuerto a las 18:20, 3 h antes']}
 ];
 
-/* QUÉ RESERVAR, por días: el número es el día del viaje (Fase 1 = días 1 a 8, Fase 2 = 9 a 16, Fase 3 = 17 a 26, Fase 4 = 27 a 31).
+/* QUÉ RESERVAR, por días: el número es el día del viaje (Fase 1 = días 1 a 8, Fase 2 = 9 a 16, Fase 3 = 17 a 24, Fase 4 = 25 a 31).
    Cada lista va entre [ ] con textos entre 'comillas' separados por comas. */
 const reservar={
  1:['Vuelos comprados ✅ (BCN → Santiago, Santiago → Lima y Lima → BCN)',
@@ -567,7 +640,7 @@ const reservar={
  12:['Alojamiento en Puno (4 noches: 13, 14, 15 y 16)'],
  13:['PENDIENTE: elegir y reservar Uros + Taquile (1 día) o Uros + Amantaní + Taquile (2 días)'],
  16:['Bus turístico Puno → Cusco (sáb 17)',
-     'Hotel en Cusco: noches del 17 al 21 y desde el 25 (el mismo), que nos guarde las mochilas del 22 al 25'],
+     'Hotel en Cusco: noches del 17 al 21 y la del 25 (el mismo), que nos guarde las mochilas del 22 al 25'],
  17:['Restaurante especial para la cena de cumpleaños 🎂'],
  18:['Free walking tour (sin reserva, se paga con propina)',
      'Boleto Turístico del Cusco integral (se compra allí)'],
@@ -578,53 +651,79 @@ const reservar={
  24:['Entradas Machu Picchu: Circuito 2, Ruta 2-A (tuboleto.cultura.pe)',
      'Bus de subida y bajada a Machu Picchu',
      'Tren Aguas Calientes → Ollantaytambo + furgoneta a Cusco',
-     'Mismo hotel de Cusco (desde el 25), donde guardamos las mochilas'],
- 26:['Tour Montaña de Colores, Palccoyo o Laguna Humantay']
+     'Mismo hotel de Cusco (noche del 25), donde guardamos las mochilas'],
+ 25:['Vuelo Cusco → Lima (lun 26)',
+     'Hotel en Lima junto al aeropuerto: noches del 26 y del 1 (el mismo), que nos guarde las mochilas grandes'],
+ 26:['Paquete Amazon View Lodge 5D/4N: desde S/ 1.280 por persona (reserva con el 50 %, no reembolsable; con tarjeta, un 5 % más)',
+     'Vuelos Sky Airline: Lima → Iquitos (mar 27, 4:45 → 6:40) e Iquitos → Lima (sáb 1, 21:40 → 23:30)',
+     'Consultar la vacuna de la fiebre amarilla antes de ir a la selva']
 };
 
    
 /* ==================== fin de los datos ==================== */
-
+/* =====================================================================
+   A PARTIR DE AQUÍ ES EL CÓDIGO QUE PINTA LA PÁGINA (no hace falta tocarlo)
+   ===================================================================== */
 const fases=[{...fase,c:'--f1',dias},{...fase2,c:'--f2',dias:dias2},{...fase3,c:'--f3',dias:dias3},{...fase4,c:'--f4',dias:dias4}];
 const days=fases.flatMap(f=>f.dias.map(d=>({plan:[],tr:[],st:[],notas:[],...d,c:f.c})));
-const info=Object.fromEntries(days.map((d,i)=>[i+1,d]));
+const N=days.length;
 const vacio='<span class="empty">Por rellenar ✏️</span>';
-const phases=fases.map((f,k)=>({id:k+1,c:f.c,name:f.nombre,dates:f.fechas,sub:f.ruta,days:f.dias}));
-let n=0;
-document.getElementById('phases').innerHTML=phases.map(ph=>`
-<section class="band phase" id="fase-${ph.id}"><div class="wrap">
- <div class="ph-head"><h2 style="color:var(${ph.c})">${ph.name}</h2><p>${ph.dates} · ${ph.sub}</p></div>
- <div class="days">${ph.days.map(d=>{n++;return `
-  <article class="day" style="--c:var(${ph.c})" role="button" tabindex="0" data-i="${n}" aria-label="Día ${n}: ${d.t}. Abrir ficha">
-   <div class="num">${n}</div><h3>${d.t}</h3><div class="date">${d.d}</div>
-   ${d.plan.length?`<ul>${d.plan.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p style="grid-column:1/-1;margin:10px 0 0">${vacio}</p>`}
-   <div class="sleep"><strong>Duerme:</strong> ${d.st.length?d.st[0]:'<span class="empty">por decidir</span>'}</div>
-   <div class="more">Abrir ficha →${(d.fotos||[]).length?` <span class="pics">· ${d.fotos.length} ${d.fotos.length>1?"fotos":"foto"}</span>`:""}</div>
-  </article>`}).join('')}</div>
-</div></section>`).join('');
-let rn=0;
-document.getElementById('res').innerHTML=phases.map(ph=>`<h3 class="rph" style="color:var(${ph.c})">${ph.name}</h3>`+ph.days.map(d=>{rn++;const r=reservar[rn]||[];return `
- <details class="rd" style="--c:var(${ph.c})">
-  <summary><span class="rn">${rn}</span><span class="rt">${d.t}<small>${d.d}</small></span><span class="rc">${r.length?r.length+(r.length>1?' cosas':' cosa'):'Nada'}</span></summary>
-  ${r.length?`<ul>${r.map(x=>`<li>☐ ${x}</li>`).join('')}</ul>`:`<p>${vacio}</p>`}
- </details>`}).join('')).join('');
+const sinEnlaces=x=>String(x).replace(/<a [^>]*>(.*?)<\/a>/g,'$1');
+const metros=a=>String(a).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' m';
+const partes=nombre=>{const m=nombre.match(/^\s*Fase\s*(\d+)\s*·\s*(.*)$/);return m?[m[1],m[2]]:['',nombre];};
+const fotosDe=d=>(d.fotos||[]).map(f=>Array.isArray(f)?f:[f,'']);
 
+/* Menú */
+document.getElementById('phnav').innerHTML=fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a>';
+
+/* Fases y días */
+let n=0;
+document.getElementById('phases').innerHTML=fases.map((f,k)=>{const [num,nom]=partes(f.nombre);return `
+<section class="phase" id="fase-${k+1}" style="--c:var(${f.c})"><div class="wrap">
+ <div class="ph-head"><div class="ph-n" aria-hidden="true">${num||k+1}</div><h2>${nom}</h2><p><b>${f.fechas}.</b> ${f.ruta}</p></div>
+ <ol class="days">${f.dias.map(d0=>{const d={plan:[],st:[],...d0};n++;const fs=fotosDe(d);return `
+  <li><a class="row" href="#dia-${n}" aria-label="Día ${n}: ${sinEnlaces(d.t)}. Abrir ficha">
+   <div class="n">${n}</div>
+   <div><h3>${d.t}</h3><div class="when"><span>${d.d}</span><span>${metros(d.a)}</span></div>
+    ${d.plan.length?`<ul>${d.plan.slice(0,3).map(x=>`<li>${sinEnlaces(x)}</li>`).join('')}${d.plan.length>3?`<li class="empty">y ${d.plan.length-3} más en la ficha</li>`:''}</ul>`:`<p class="empty">Por rellenar ✏️</p>`}</div>
+   <div class="night"><b>Noche</b>${d.st.length?sinEnlaces(d.st[0]):'<span class="empty">por decidir</span>'}</div>
+   ${fs.length?`<img class="thumb" src="${fs[0][0]}" alt="" loading="lazy">`:'<span></span>'}
+  </a></li>`}).join('')}</ol>
+</div></section>`}).join('');
+
+/* Qué reservar */
+let rn=0;
+document.getElementById('res').innerHTML=fases.map(f=>`<div style="--c:var(${f.c})"><h3 class="rph">${f.nombre}</h3>`+f.dias.map(d=>{rn++;const r=reservar[rn]||[];return `
+ <details class="rd">
+  <summary><span class="rn">${rn}</span><span class="rt">${d.t}<small>${d.d}</small></span><span class="rc${r.length?' has':''}">${r.length?r.length+(r.length>1?' cosas':' cosa'):'nada'}</span></summary>
+  ${r.length?`<ul>${r.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${vacio}</p>`}
+ </details>`}).join('')+'</div>').join('');
+
+/* Cuenta atrás */
+(()=>{const hoy=new Date();hoy.setHours(0,0,0,0);const ini=new Date(2027,3,2),fin=new Date(2027,4,2);const el=document.getElementById('count');
+ const dif=Math.round((ini-hoy)/864e5);
+ if(dif>1)el.innerHTML=`<b>Faltan ${dif} días</b>para aterrizar en Lima`;
+ else if(dif===1)el.innerHTML=`<b>¡Mañana!</b>aterrizamos en Lima`;
+ else if(hoy<=fin)el.innerHTML=`<b>Día ${Math.min(N,1-dif)} de ${N}</b>¡estamos en Perú!`;
+ else el.innerHTML=`<b>Viaje completado</b>${N} días por Perú`;})();
+
+/* Ficha de cada día */
 const dlg=document.getElementById('dlg'),dbody=document.getElementById('dbody');
 let cur=1;
 const li=a=>(a||[]).length?`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p style="margin:0">${vacio}</p>`;
 const openDay=i=>{
- const d=days[i-1],x=info[i];if(!d||!x)return;cur=i;
+ const d=days[i-1];if(!d)return;cur=i;
  dlg.style.setProperty('--c',`var(${d.c})`);
  document.getElementById('dn').textContent=i;
- document.getElementById('dt').textContent=d.t;
- document.getElementById('dd').textContent=`${d.d} · altitud ${d.a.toLocaleString('es-ES')} m`;
- const fs=(x.fotos||[]).map(f=>Array.isArray(f)?f:[f,'']);
+ document.getElementById('dt').innerHTML=d.t;
+ document.getElementById('dd').textContent=`${d.d}, a ${metros(d.a)}`;
+ const fs=fotosDe(d);
  dbody.innerHTML=`
-  ${fs.length?`<section class="gal"><div class="gtrack" id="gt">${fs.map(([src,cap],k)=>`<figure><img src="${src}" alt="${cap||x.t+' – foto '+(k+1)}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`).join('')}</div>${fs.length>1?`<span class="gcount" id="gc">1 / ${fs.length}</span><button class="gbtn prev" id="gp" aria-label="Foto anterior">‹</button><button class="gbtn next" id="gn" aria-label="Foto siguiente">›</button>`:''}</section>`:''}
-  <section class="wide"><h4>Plan del día</h4>${li(x.plan)}</section>
-  <section><h4>Transporte</h4>${li(x.tr)}</section>
-  <section><h4>Dónde dormir</h4>${x.st.length?`<div class="stays">${x.st.map(o=>`<div class="stay"><b>${o}</b></div>`).join('')}</div>`:li([])}</section>
-  <section class="wide"><h4>Notas e ideas</h4>${li(x.notas)}</section>`;
+  ${fs.length?`<section class="gal"><div class="gtrack" id="gt">${fs.map(([src,cap],k)=>`<figure><img src="${src}" alt="${cap||sinEnlaces(d.t)+', foto '+(k+1)}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`).join('')}</div>${fs.length>1?`<span class="gcount" id="gc">1 / ${fs.length}</span><button class="gbtn prev" id="gp" aria-label="Foto anterior">‹</button><button class="gbtn next" id="gn" aria-label="Foto siguiente">›</button>`:''}</section>`:''}
+  <section class="wide"><h4>Plan del día</h4>${li(d.plan)}</section>
+  <section><h4>Transporte</h4>${li(d.tr)}</section>
+  <section><h4>Dónde dormir</h4>${d.st.length?`<div class="stays">${d.st.map(o=>`<div class="stay">${o}</div>`).join('')}</div>`:li([])}</section>
+  <section class="wide"><h4>Notas e ideas</h4>${li(d.notas)}</section>`;
  const gt=document.getElementById('gt');
  if(gt&&fs.length>1){
   const go=dir=>{const k=Math.round(gt.scrollLeft/gt.clientWidth)+dir;gt.children[Math.max(0,Math.min(fs.length-1,k))].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
@@ -633,7 +732,7 @@ const openDay=i=>{
   gt.addEventListener('scroll',()=>{document.getElementById('gc').textContent=`${Math.round(gt.scrollLeft/gt.clientWidth)+1} / ${fs.length}`;});
  }
  document.getElementById('dprev').disabled=i<=1;
- document.getElementById('dnext').disabled=i>=days.length;
+ document.getElementById('dnext').disabled=i>=N;
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;
  if(location.hash!=='#dia-'+i)history.replaceState(null,'','#dia-'+i);
@@ -644,36 +743,44 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)closeDay();});
 document.getElementById('dx').addEventListener('click',closeDay);
 document.getElementById('dprev').addEventListener('click',()=>openDay(cur-1));
 document.getElementById('dnext').addEventListener('click',()=>openDay(cur+1));
-dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&cur>1)openDay(cur-1);if(e.key==='ArrowRight'&&cur<days.length)openDay(cur+1);});
-document.querySelectorAll('.day').forEach(c=>{
- c.addEventListener('click',()=>openDay(+c.dataset.i));
- c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDay(+c.dataset.i);}});
-});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&cur>1)openDay(cur-1);if(e.key==='ArrowRight'&&cur<N)openDay(cur+1);});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#dia-"]');if(a){e.preventDefault();openDay(+a.getAttribute('href').slice(5));}});
 const fromHash=()=>{const m=location.hash.match(/^#dia-(\d+)$/);if(m)openDay(+m[1]);};
 window.addEventListener('hashchange',fromHash);fromHash();
 
-const N=days.length;
-const stops=[[1,'Lima'],[2,'Paracas'],[4,'Huacachina'],[5,'Nazca'],[6,'Chala'],[7,'Arequipa'],[10,'Colca'],[12,'Titicaca'],[14,'Cusco'],[17,'Valle Sagrado'],[18,'Machu Picchu'],[23,'Tambopata'],[27,'Lima']];
-const topA=Math.max(2500,Math.ceil(Math.max(...days.map(d=>d.a))/500)*500);
-const s=document.getElementById('prof');
+/* Estrellas del cielo andino */
+const sky=document.getElementById('sky');
+const stars=()=>{const r=sky.getBoundingClientRect(),dpr=devicePixelRatio||1;sky.width=r.width*dpr;sky.height=r.height*dpr;const c=sky.getContext('2d');c.scale(dpr,dpr);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const k=Math.round(r.width*r.height/9000);for(let i=0;i<k;i++){const x=rnd()*r.width,y=rnd()*r.height*.75,s=rnd();c.fillStyle=`rgba(255,246,232,${.15+s*.55})`;c.beginPath();c.arc(x,y,s<.93?.8:1.6,0,7);c.fill();}};
+
+/* La ruta: altitud de cada noche dibujada como una cordillera */
+/* Nombres en la montaña: [nombre que sale, palabra que se busca en el título del día] */
+const lugares=[['Lima','',1],['Paracas','Paracas'],['Huacachina','Huacachina'],['Nazca','Nazca'],['Arequipa','Arequipa'],['Colca','Colca'],['Titicaca','Titicaca'],['Cusco','Cusco'],['Valle Sagrado','Valle Sagrado'],['Machu Picchu','Aguas Calientes'],['Iquitos','Iquitos'],['Lima','',N]];
+const destino=t=>t.split('→').pop();
+const stops=[];lugares.forEach(([l,clave,fijo])=>{let i=fijo||days.findIndex(d=>destino(d.t).includes(clave))+1;if(!i)i=days.findIndex(d=>d.t.includes(clave))+1;if(i>0&&!stops.some(s=>s[0]===i))stops.push([i,l]);});
+const s=document.getElementById('prof');let first=true;
 const draw=()=>{
- const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
- const ml=narrow?44:56,mr=narrow?18:40,mt=34,mb=30,top=topA;
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const narrow=W<620;
+ const ml=narrow?16:Math.max(24,W*.04),mr=ml,mt=40,mb=34,top=4200;
  const x=d=>ml+(d-1)/(N-1)*(W-ml-mr),y=a=>mt+(1-a/top)*(H-mt-mb);
- let o='';
- let k0=0;phases.forEach(ph=>{const a0=k0+1,a1=k0+ph.days.length;k0=a1;const half=N>1?(x(2)-x(1))/2:0;const x0=Math.max(ml,x(a0)-half),x1=Math.min(W-mr,x(a1)+half);o+=`<rect x="${x0}" y="${mt-26}" width="${x1-x0}" height="${H-mt-mb+26}" fill="var(${ph.c})" opacity=".07"/>`});
- [...Array(top/500+1).keys()].map(k=>k*500).forEach(a=>{if(a%1000&&(narrow||top>2500)&&a!==top)return;o+=`<line x1="${ml}" x2="${W-mr}" y1="${y(a)}" y2="${y(a)}" stroke="var(--line)"/><text class="ax" x="${ml-8}" y="${y(a)+4}" text-anchor="end">${a.toLocaleString('es-ES')} m</text>`});
- days.forEach((d,i)=>{const step=narrow?(N>14?7:N>7?4:1):(N>14?3:N>7?2:1);if(i!==N-1&&(i%step||(N-1-i)<step/2))return;const lab=(narrow||N>7)?d.d.split(' ').slice(1).join(' '):d.d;o+=`<text class="ax" x="${x(i+1)}" y="${H-8}" text-anchor="${i===0?'start':i===N-1?'end':'middle'}">${lab}</text>`});
  const pts=days.map((d,i)=>[x(i+1),y(d.a)]);
- const path='M'+pts.map(p=>p.join(',')).join('L');
- o+=`<path d="${path}L${x(N)},${y(0)}L${x(1)},${y(0)}Z" fill="var(--ink)" opacity=".06"/>`;
+ const path='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join('L');
  let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
- o+=`<path class="line" style="--len:${Math.ceil(len)}" d="${path}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
- days.forEach((d,i)=>{o+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${narrow?4:6}" fill="var(${d.c})" stroke="var(--bg)" stroke-width="2"/>`});
- stops.forEach(([d,l],k)=>{if(d>N)return;if(narrow&&!['Lima','Arequipa','Titicaca','Machu Picchu','Tambopata'].includes(l))return;const below={'Colca':26,'Machu Picchu':26};const dy=below[l]||(d===N?-14:(days[d-1].a<1000?(k%2?-32:-14):-14));const anc=d===1?'start':d>=N-1?'end':'middle';o+=`<text x="${x(d)}" y="${y(days[d-1].a)+dy}" text-anchor="${anc}">${l}</text>`});
- s.innerHTML=o;
+ let o=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3180"/><stop offset="1" stop-color="#1a1540"/></linearGradient></defs>`;
+ o+=`<path d="${path}L${W},${y(days[N-1].a)}L${W},${H}L0,${H}L0,${y(days[0].a)}Z" fill="url(#g)"/>`;
+ o+=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#4b4390" stroke-dasharray="2 6"/><text class="sea" x="${ml}" y="${y(0)+22}">nivel del mar</text>`;
+ const puno=days.reduce((m,d,i)=>d.a>days[m].a?i:m,0);
+ o+=`<text class="sea after" x="${pts[puno][0]}" y="${pts[puno][1]-30}" text-anchor="middle">${metros(days[puno].a)}</text>`;
+ o+=`<path class="${first?'route':''}" style="--len:${Math.ceil(len)}" d="${path}" fill="none" stroke="var(--luz)" stroke-width="${narrow?2:3}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ o+=`<g class="${first?'after':''}">`;
+ days.forEach((d,i)=>{o+=`<a href="#dia-${i+1}" aria-label="Día ${i+1}: ${sinEnlaces(d.t)}"><title>Día ${i+1}: ${sinEnlaces(d.t)}</title><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${narrow?4.5:7}" fill="var(${d.c})" stroke="var(--noche)" stroke-width="2"/></a>`});
+ let bajos=0;stops.forEach(([d,l],k)=>{if(narrow&&!['Lima','Arequipa','Titicaca','Cusco','Machu Picchu'].includes(l))return;if(narrow&&l==='Lima'&&d!==1&&d!==N)return;
+  let dy=-16;if(l==='Machu Picchu'||l==='Colca'||l==='Valle Sagrado')dy=30;if(days[d-1].a<1000&&d>1&&d<N){bajos++;dy=bajos%2?-46:-16;}
+  const anc=d===1?'start':d===N?'end':'middle';o+=`<text class="lbl" x="${pts[d-1][0]}" y="${pts[d-1][1]+dy}" text-anchor="${anc}">${l}</text>`});
+ o+='</g>';
+ s.innerHTML=o;stars();
+ if(first)setTimeout(()=>{first=false},3600);
 };
-const ro=new ResizeObserver(draw);ro.observe(s);
+new ResizeObserver(draw).observe(s);
 }
 </script>
 </body>
