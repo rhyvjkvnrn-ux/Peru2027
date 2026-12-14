@@ -63,11 +63,49 @@ a{color:var(--f3)}
   -webkit-mask-composite:source-over;mask-composite:add}
 .awayu.slim{height:8px}
 
-/* ===== Carta ===== */
-.letter{padding-block:clamp(48px,8vw,96px)}
-.letter p{margin:0;font-size:clamp(20px,2.4vw,27px);line-height:1.4;max-width:42ch;font-weight:400}
-.letter a{word-break:break-all}
-.letter .hint{margin-top:22px;font-size:17px;color:var(--suave)}
+/* ===== Lo próximo ===== */
+.proximo{padding-block:clamp(48px,7vw,88px) clamp(36px,5vw,64px)}
+.proximo h2,.prep h2{margin:0 0 24px;font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(44px,7vw,88px);line-height:.85;letter-spacing:-.03em}
+.hitos{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:880px}
+.hitos li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:4px 24px;padding:14px 18px;border-radius:14px;border:1px solid var(--linea);background:#fff}
+.hitos .cu{font-size:14px;color:var(--suave);font-weight:600;padding-top:3px}
+.hitos h3{margin:0;font-size:clamp(19px,2vw,23px);font-weight:700;font-variation-settings:'wdth' 88;line-height:1.15}
+.hitos p{margin:4px 0 0;font-size:15px;color:#3b3560}
+.hitos .tag{display:inline-block;margin-left:8px;font-size:13px;font-weight:700;color:#fff;background:var(--f3);padding:1px 10px;border-radius:10px;vertical-align:3px}
+.hitos li.sig{border:3px solid var(--f3);background:#fdf3f7}
+.hitos li.sig .cu{color:var(--f3)}
+.hitos li.pas{opacity:.45}
+@media(max-width:600px){.hitos li{grid-template-columns:1fr}}
+
+/* ===== Casillas ===== */
+.ck{display:flex;gap:12px;align-items:flex-start;padding:9px 2px;min-height:44px;cursor:pointer;font-size:15px;line-height:1.35;border-top:1px solid var(--lc,#322b66)}
+.ck input{flex:none;appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:2px solid var(--c,var(--f2));border-radius:5px;display:grid;place-content:center;cursor:pointer;background:transparent}
+.ck input::after{content:'';width:11px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.ck input:checked{background:var(--c,var(--f2))}
+.ck input:checked::after{opacity:1}
+.ck input:checked+span{text-decoration:line-through;opacity:.55}
+.ck small{display:block;font-size:13px;margin-top:2px;color:#8f88b8}
+.ck small a{color:inherit}
+.bar{height:10px;border-radius:5px;background:#322b66;margin-top:28px;max-width:560px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--f1),var(--f2),var(--f3),var(--f4));transition:width .3s}
+.barlbl{margin:8px 0 0;color:#bdb5e3;font-size:15px}
+.rgrp h3{margin:0 0 4px;font-size:22px;font-weight:800;font-variation-settings:'wdth' 85}
+.rgrp>p{margin:0 0 12px;color:#8f88b8;font-size:14px}
+
+/* ===== Antes de salir ===== */
+.prep{padding-block:clamp(56px,8vw,96px)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 56px}
+.prep h3{margin:0 0 10px;font-size:22px;font-weight:800;font-variation-settings:'wdth' 85}
+.prep .ck{--lc:var(--linea);--c:var(--f4)}
+.prep .ck small{color:var(--suave)}
+.cap2{margin:0 0 10px;color:var(--suave);font-size:15px}
+.cash{width:100%;border-collapse:collapse;font-size:15px}
+.cash td{padding:9px 2px;border-top:1px solid var(--linea);vertical-align:top}
+.cash td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:16px}
+.cash tr.tot td{border-top:2px solid var(--tinta);font-size:17px}
+
+/* ===== Dedicatoria de cumpleaños ===== */
+.dedi{grid-column:1/-1;margin:0;padding:18px 22px;border-radius:14px;background:#fdf3f7;border-left:6px solid var(--c);font-size:clamp(19px,2.2vw,23px);line-height:1.35;font-style:italic;font-weight:500}
 
 /* ===== Menú de fases ===== */
 .phnav{position:sticky;top:0;z-index:20;background:rgb(251 250 253/.94);backdrop-filter:blur(8px);border-block:1px solid var(--linea)}
@@ -192,9 +230,9 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
 </header>
 <div class="awayu" aria-hidden="true"></div>
 
-<section class="wrap letter">
-  <p>¡HOLA! ¡Importante! -> DIA 15 ! comprar la entrada a Machupichu, la págiina es esta; <a href="https://tuboleto.cultura.pe/llaqta_machupicchu" target="_blank" rel="noopener">https://tuboleto.cultura.pe/llaqta_machupicchu</a> </p>
-  <p class="hint">Pulsa cualquier día para abrir su ficha.</p>
+<section class="wrap proximo" id="proximo">
+  <h2>Lo próximo</h2>
+  <ol class="hitos" id="hitos"></ol>
 </section>
 
 <nav class="phnav" aria-label="Secciones"><div class="wrap" id="phnav"></div></nav>
@@ -204,8 +242,17 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
 <section class="reservar" id="reservar">
   <div class="wrap">
     <h2>Qué reservar</h2>
-    <p class="cap">Pulsa un día para ver qué hay que reservar.</p>
+    <p class="cap">Marcad cada cosa cuando esté reservada. Las marcas se guardan en este móvil u ordenador.</p>
+    <div class="bar"><i id="resbar"></i></div><p class="barlbl" id="reslbl"></p>
     <div class="rgrid" id="res"></div>
+  </div>
+</section>
+
+<section class="wrap prep" id="antes">
+  <h2>Antes de salir</h2>
+  <div class="pgrid">
+    <div><h3>La lista</h3><div id="prep"></div></div>
+    <div><h3>Efectivo para entradas</h3><p class="cap2">Por persona, en soles. Son sitios donde casi siempre se paga en efectivo.</p><table class="cash" id="cash"></table></div>
   </div>
 </section>
 
@@ -251,23 +298,26 @@ const fase={nombre:'Fase 1 · Costa sur',fechas:'2–10 abril',ruta:'Lima, Parac
 
 const dias=[
  {t:'Llegada a Lima',d:'Vie 2 abr',a:150,
-  plan:['STG → Lima: volamos juntos desde Santiago. 19:40 a LIMA','Migraciones (calcular 1 h)','Salimos andando al hotel, cena ligera y a descansar'],
-  tr:['En este caso no necesitamos de transporte, salimos andando del aeropuerto hasta el hotel, esta fuera de él'],
-  st:['Wyndham Costa del Sol Lima Airport Elegido (falta reservar)'],
-  notas:['eSIM: ¿se puede comprar en el aeropuerto a esa hora? Quizás estén cerradas las tiendas, habrá que ver este tema, o improvizar.']},
+  plan:['Santiago → Lima: volamos juntos, llegada a las 19:40','Migraciones y maletas (calcular 1 h)','Vamos al hotel, cena ligera y a descansar'],
+  tr:['<b>Ojo, ya no se va andando:</b> desde junio de 2025 el aeropuerto de Lima tiene terminal nueva, al otro lado de la pista',
+      'El Wyndham Costa del Sol de siempre está en la terminal antigua: tiene shuttle gratis 24 h, cada 30 min aprox., unos 15 min de trayecto',
+      'Si queremos salir andando, el que está junto a la terminal nueva es el Wyndham Grand Costa del Sol (más caro)'],
+  st:['Wyndham Costa del Sol Lima Airport (falta reservar). Al reservar, preguntar dónde se coge el shuttle en la terminal nueva',
+      'Alternativa: Wyndham Grand Costa del Sol, a 60 m de la terminal nueva'],
+  notas:['eSIM: comprarla desde casa antes de salir (Airalo, Holafly…) y activarla al aterrizar. Así no dependemos de que haya tiendas abiertas a esa hora']},
    
  {t:'Lima → Paracas',d:'Sáb 3 abr',a:5,
   plan:['Propuesta: Uber -> estación Cruz del Sur en Lima',
-        'Propongo tomar el bus de las 10:30 hacia Paracas, llega a las 14:00 según página, revisar trafico en Lima, contar 1h en uber y otros 30mts para encontrar el bus, ir con tiempo ¡Ciudad!',
-        'al llegar al medio dia, podemos ir a dejar nuestras cosas en el alojamiento',
+        'Propongo el bus de las 10:30 a Paracas, llega a las 14:00 según la web. Con el tráfico de Lima, contar 1 h de Uber y 30 min para encontrar el bus: ir con tiempo',
+        'Al llegar a mediodía dejamos las cosas en el alojamiento',
         'Lo que queda de dia, descansar, visitar el malecón y el atardecer',
-        'improvizar',
-        'Seria cool, revisar restaurantes 3B, bueno bonito y barato y tenerlos guardados para ir'],
+        'Improvisar',
+        'Sería cool revisar restaurantes de las 3B (bueno, bonito y barato) y tenerlos guardados'],
   tr:['Uber->Estación Cruz del Sur en Lima',
-      'Bus->Paracas // pagina web: https://www.cruzdelsur.com.pe/pasajes/lima-a-paracas/'],
-  st:['Hay que revisar alojamientos, Airbnbs, Booking, etc.. Hay que reservar para 3 noches'],
-  notas:['Reservar tour en PARACAS para el dia 4 de abril',
-         'He revisado y hay tour en Getyourguide, lo dejo adjunto en el siguiente día',
+      'Bus Cruz del Sur → Paracas: <a href="https://www.cruzdelsur.com.pe/pasajes/lima-a-paracas/" target="_blank" rel="noopener">ver en Cruz del Sur</a>'],
+  st:['Por decidir: revisar Airbnb, Booking, etc. Reservar 3 noches (3, 4 y 5 de abril)'],
+  notas:['Reservar el tour de Paracas para el 4 de abril',
+         'Hay tour en GetYourGuide: el enlace está en el día siguiente',
          'Tenemos que buscar alguien que nos ofrezca tour combinado "Islas Ballestas + Reserva Nacional de Paracas"',
          '1. Islas Ballestas (mañana, en lancha)',
          '2. Reserva Nacional de Paracas (mediodía, en minibús)']},
@@ -287,7 +337,7 @@ const dias=[
   
          
   tr:[],
-  st:['Nombre del alojamiento para el recuerdo, una vez tengamos, *Modificar esto*'],
+  st:['Mismo alojamiento de Paracas (2ª noche). Apuntar aquí el nombre cuando lo tengamos'],
   notas:['Llevar: gorra, crema solar, y una chaqueta fina por si tenemos frio en la lancha.']},
  {t:'Paracas: playa y descanso',d:'Lun 5 abr',a:5,
   plan:['Día tranquilo para empezar el viaje con calma',
@@ -300,7 +350,7 @@ const dias=[
    
   {t:'Paracas → Huacachina',d:'Mar 6 abr',a:400,
   plan:['Desayuno tranquilo en Paracas',
-        'Buscar bus para ir a Ica, y de Ica habrá que tomar taxi para ir a Huacachina (son 10mts de taxi) /aprox en 2h en total estamos en Huacachina',
+        'Bus a Ica y taxi de 10 min a Huacachina: en unas 2 h estamos allí',
         'Dejar las cosas en el alojamiento en Huacachina',
         'Almuerzo de menú en el oasis',
         'Piscina y siesta en las horas de calor',
@@ -312,7 +362,7 @@ const dias=[
       'Taxi Ica → Huacachina, 10 min: acordar el precio antes'],
   st:['Opciones: La Casa de Bamboo, Hostal Huacachina Sunset',
       'Reservar 2 noches (6 y 7 de abril)'],
-  notas:[ ' ¿Algo que añadir? ']},
+  notas:[]},
    
    {t:'Huacachina e Ica',d:'Mié 7 abr',a:400,
   plan:['Hoy no movemos las mochilas: desayuno sin prisa',
@@ -336,7 +386,7 @@ const dias=[
         'Cena ligera y a dormir pronto, que mañana toca volar'],
   tr:['Taxi Huacachina → terminal de Ica, 10 min',
       'Bus Cruz del Sur Ica → Nazca a las 12:00 (llega 14:40)'],
-  st:['Opciones: ?¿ ',
+  st:['Por decidir',
       'Reservar 1 noche (8 de abril)'],
   notas:['Reservar el vuelo sobre las líneas para el 9 de abril a primera hora (menos viento, menos mareo)',
          'Comparar 2 o 3 agencias del vuelo',
@@ -351,7 +401,8 @@ const dias=[
         'Atardecer sobre el Pacífico'],
   tr:['Recogida en el alojamiento hacia el aeródromo de Nazca',
       'Bus Nazca → Chala (Turismo Tacna o Romeliza), unas 2 h 50 min',
-      'Taxi a Puerto Inca, 10 km al norte: negociar ida, espera de 2 h y vuelta, y pagar al final'],  st:['Opción: ¿?',
+      'Taxi a Puerto Inca, 10 km al norte: negociar ida, espera de 2 h y vuelta, y pagar al final'],
+  st:['Por decidir',
       'Reservar 1 noche (9 de abril)'],
   notas:['Antes del vuelo: desayuno muy ligero o nada, y pastilla si mareo',
          'Al llegar a Chala: comprar en la terminal el bus del 10 de abril a Arequipa (de día)']},
@@ -364,7 +415,7 @@ const dias=[
         'Cena tranquila en el centro'],
   tr:['Bus Chala → Arequipa, unas 6 h 30 min (billete comprado el día antes en la terminal)',
       'Taxi del Terrapuerto al centro, 15 min'],
-  st:['Opciones: Airbnb en el centro para cocinar, o ser más economicos? ',
+  st:['Por decidir: ¿Airbnb en el centro para cocinar, u opción más económica?',
       'Reservar 3 noches (10, 11 y 12 de abril)'],
   notas:['Llevar agua y algo de comer para el bus',
          'Arequipa está a 2.300 m: primer día con calma para aclimatarse']}
@@ -407,13 +458,9 @@ const dias2=[
   st:['Chivay (1 noche): El hotel no va incluido en el tour'],
   notas:['En el Mirador de los Volcanes se pasa de 4.800 m: ir despacio, mate de coca',
          'De noche hace mucho frío: forro polar y gorro',
-         'Aparte: Boleto Turístico del Colca',
-         'Cuánto cuesta',
-'Una agencia de Arequipa lo indica así:',
-
-'S/ 70 por persona para extranjeros, es decir, para ti.',
-'S/ 40 por persona para latinoamericanos. ¿Quizas pagues tu solo 40? veremos jiji ',
-        'Hay que llevar suficiente dinero en efectivo' ]},
+         'Aparte, el Boleto Turístico del Colca, en efectivo: 70 soles para extranjeros y 40 para latinoamericanos (¿quizás pagues tú solo 40? veremos jiji)',
+         'Las termas tampoco van incluidas: unos 15 soles',
+         'Llevar suficiente efectivo: en el Colca casi no hay cajeros']},
  {t:'Tour Colca, día 2: cóndores → Puno',d:'Mié 14 abr',a:3830,
   plan:['Salida hacia las 6:30 a la Cruz del Cóndor',
         'Cóndores: vuelan entre las 8:00 y las 10:00',
@@ -473,13 +520,13 @@ const fase3={nombre:'Fase 3 · Cusco y Machu Picchu',fechas:'18–24 abril',ruta
 
 const dias3=[
  {t:'Cumpleaños en Cusco',d:'Dom 18 abr',a:3400,
-  plan:['Cumpleaños feliz,',
+  dedi:['Cumpleaños feliz,',
         'cumpleaños feliz,',
         'te deseamos a ti',
         'cumpleaños Moniiii',
         'que los cumplas feliz.',
-        '¡Viva Chile Po!',
-        'Hoy nos despertamos sin alarma, que es tu día',
+        '¡Viva Chile Po!'],
+  plan:['Hoy nos despertamos sin alarma, que es tu día',
         'Desayunamos en una terraza con vistas a Cusco',
         'Paseamos por San Blas, entre talleres de artesanos y calles empedradas, y nos hacemos muchas fotos',
         'Pasamos por la Plaza de Armas, que los domingos por la mañana suele haber desfile',
@@ -494,17 +541,17 @@ const dias3=[
   plan:['Por la mañana hacemos un free walking tour por el centro (se paga con propina al final)',
         'Vemos la Plaza de Armas, la calle Hatun Rumiyoc y la piedra de los 12 ángulos',
         'Comemos en el Mercado de San Pedro: zumos, sopas y menú barato',
-        'Por la tarde vamos a Qoricancha, el templo inca del Sol',
-        'Compramos el Boleto Turístico del Cusco (integral, vale 10 días)',
-        'Por la noche, espectáculo de danzas andinas en el Centro Qosqo de Arte Nativo (entra en el Boleto Turístico)',
+        'Por la tarde vamos a Qoricancha, el templo inca del Sol (entrada aparte, no va en el Boleto Turístico)',
         'Cena por San Blas'],
   tr:['Todo a pie por el centro'],
   st:['Mismo hotel de Cusco'],
   notas:['Ya estaremos aclimatados después de Puno',
          'Si acabamos cansados, por la tarde nos damos un masaje: en el centro hay muchos sitios y son baratos',
-         'Con el Boleto Turístico entramos en Sacsayhuamán, Pisac, Ollantaytambo, Moray y más']},
+         '<b>Hoy todavía NO compramos el Boleto Turístico:</b> vale 10 días y lo usamos hasta el jue 29 (Chinchero). Si lo compramos hoy, caduca el 28. Mejor mañana, del 20 al 29 justo son 10 días',
+         'Por eso el espectáculo de danzas (va con el Boleto) lo pasamos al dom 25']},
  {t:'Ruta de los templos incas',d:'Mar 20 abr',a:3400,
   plan:['Hacia las 9:30 cogemos un taxi hasta Tambomachay, la parte más alta (unos 15 min)',
+        'Allí compramos el Boleto Turístico integral (130 soles por persona; vale del 20 al 29)',
         "Bajamos andando hasta Cusco pasando por los templos: Tambomachay → Puka Pukara → Q'enqo → Sacsayhuamán (unas 3 h, casi todo de bajada)",
         'Picnic con vistas en Sacsayhuamán',
         'Vemos el atardecer desde el Cristo Blanco, con todo Cusco a nuestros pies',
@@ -512,6 +559,7 @@ const dias3=[
   tr:['Taxi de subida a Tambomachay', 'A pie de vuelta a Cusco'],
   st:['Mismo hotel de Cusco'],
   notas:['Entramos en los 4 templos con el Boleto Turístico (en cada entrada nos lo marcan). El Cristo Blanco es gratis',
+         'El Boleto es nominal: llevar los pasaportes. Y efectivo por si no aceptan tarjeta',
          'Los templos cierran sobre las 17:00–17:30',
          'Llevamos agua, crema solar, gorra y algo de comer']},
  {t:'Valle Sagrado: cuatrimotos en Moray y Maras',d:'Mié 21 abr',a:2870,
@@ -543,19 +591,22 @@ const dias3=[
         'Vamos andando a la estación y cogemos el tren a Aguas Calientes de las 10:32 (llega a las 12:11)',
         'Dejamos la mochila en el alojamiento y comemos algo',
         'Subimos en bus a Machu Picchu (unos 25 min)',
-        'Machu Picchu por la tarde: Circuito 2, Ruta 2-A, con entrada a las 13:00 o las 14:00',
+        'Machu Picchu por la tarde: Circuito 2, Ruta 2-A, mejor con entrada a las 14:00 (a las 13:00 vamos muy justos con el tren)',
         'Por la tarde hay menos gente y la luz es muy bonita para las fotos',
         'Bajamos en bus y, si nos quedan fuerzas, nos damos un baño en las aguas termales del pueblo',
         'Cena para celebrar que hemos estado en Machu Picchu'],
   tr:[      'Tren Ollantaytambo → Aguas Calientes, solo ida (PeruRail Expedition o Inca Rail Voyager, los más baratos)',
       'Bus Aguas Calientes ↔ Machu Picchu (subida y bajada)'],
   st:['Alojamiento en Aguas Calientes (1 noche)'],
-  notas:['Las entradas, en tuboleto.cultura.pe: salen el dia 15',
-         'Entrada para el viernes 23, Circuito 2, a las 13:00 o las 14:00',
+  notas:['<b>Las entradas se compran el sáb 19 de diciembre de 2026 desde las 12:00 de Perú (18:00 en España)</b>, en <a href="https://tuboleto.cultura.pe/llaqta_machupicchu" target="_blank" rel="noopener">tuboleto.cultura.pe</a>. Ese día salen las del 16 al 30 de abril',
+         'Ya no se puede reservar sin pagar: hay 15 minutos para pagar con tarjeta. Tener la cuenta creada y los datos de los dos pasaportes exactos',
+         'Precio 2027: 163 soles por persona para extranjeros',
+         'Entrada para el viernes 23, Circuito 2, a las 14:00 (o las 13:00 si no quedan)',
          'Llevamos el pasaporte: lo piden en la entrada',
+         'Bus de subida y bajada (Consettur): comprarlo antes o al llegar al pueblo, hay cola',
          'En el tren solo dejan llevar una mochila pequeña: las grandes siguen en Cusco',
          'Tren PeruRail Expedition 10:32, unos 75 $ por persona: comprarlo después de tener las entradas'],
-  fotos:[['fondo.jpg?v=2','Machu Picchu entre las nubes']]},
+  fotos:[['https://rhyvjkvnrn-ux.github.io/Peru2027/fondo.jpg?v=2','Machu Picchu entre las nubes']]},
  {t:'Caminata a Hidroeléctrica → Cusco',d:'Sáb 24 abr',a:3400,
   plan:['Nos levantamos sin alarma y desayunamos tranquilos',
         'Hacia las 10:30 salimos andando de Aguas Calientes',
@@ -580,6 +631,7 @@ const dias4=[
         'Desayuno largo y paseo sin rumbo por el centro',
         'Comemos barato en el mercado de San Pedro',
         'Tarde de descanso: siesta, café con vistas o lo que te apetezca',
+        'Por la noche, espectáculo de danzas andinas en el Centro Qosqo de Arte Nativo (entra en el Boleto Turístico)',
         'Cena tranquila y a dormir pronto, que mañana madrugamos'],
   tr:['A pie por Cusco'],
   st:['Mismo hotel de Cusco'],
@@ -631,7 +683,7 @@ const dias4=[
       'A pie: Chinchero → Urquillos',
       'Colectivo Urquillos → Urubamba → Cusco'],
   st:['Mismo hotel de Cusco (última noche)'],
-  notas:['Chinchero entra en el Boleto Turístico integral',
+  notas:['Chinchero entra en el Boleto Turístico integral: hoy es su último día válido',
          'Calzado cómodo: es bajada con piedras',
          'Preparar las mochilas para el vuelo de mañana']},
  {t:'Cusco → Lima',d:'Vie 30 abr',a:150,
@@ -662,53 +714,95 @@ const dias4=[
         'Mi vuelo Lima → Barcelona sale a las 21:20 (llegada lun 3 a las 16:35)'],
   tr:['Taxi o Uber Miraflores → aeropuerto (unos 45–60 min)'],
   st:['Fin del viaje'],
-  notas:['Vuelo internacional: estar en el aeropuerto 3 h antes']}
+  notas:['Vuelo internacional: estar en el aeropuerto 3 h antes',
+         'Apuntar aquí el vuelo de Moni a Santiago (hora y número)',
+         'Recordar: el aeropuerto es la terminal nueva']}
 ];
 
 /* QUÉ RESERVAR, por días: el número es el día del viaje (Fase 1 = días 1 a 9, Fase 2 = 10 a 16, Fase 3 = 17 a 23, Fase 4 = 24 a 31).
-   Cada lista va entre [ ] con textos entre 'comillas' separados por comas. */
+   Cada cosa va así: ['texto', 'cuándo'] y, si ya está hecha, ['texto', 'cuándo', 'hecho'].
+   Cuándo: 'ya' = reservar cuanto antes · 'antes' = unas semanas antes de ir · 'alli' = se compra allí.
+   (Las casillas de la página se guardan en cada móvil u ordenador por separado.) */
 const reservar={
- 1:['Vuelos comprados (BCN → Santiago, Santiago → Lima y Lima → BCN)',
-    'Hotel en Lima: Wyndham Costa del Sol (1 noche)'],
- 2:['Bus Cruz del Sur Lima → Paracas, 10:30',
-    'Alojamiento en Paracas (3 noches: 3, 4 y 5)'],
- 3:['Tour Islas Ballestas + Reserva de Paracas (GetYourGuide)'],
- 5:['Bus Cruz del Sur Paracas → Ica, 10:10',
-    'Alojamiento en Huacachina (2 noches: 6 y 7)'],
- 6:['Tour en buggy y sandboard al atardecer (se reserva allí)',
-    'Bodega de pisco en Ica (sin reserva)'],
- 7:['Bus Cruz del Sur Ica → Nazca, 12:00',
-    'Alojamiento en Nazca (1 noche)'],
- 8:['Vuelo sobre las líneas de Nazca (reservar allí al llegar, el jue 8)',
-    'Bus Nazca → Chala (comprar en la terminal)',
-    'Alojamiento en Chala (1 noche)'],
- 9:['Bus Chala → Arequipa (comprar en Chala el vie 9)',
-    'Alojamiento en Arequipa (3 noches: 10, 11 y 12)'],
- 11:['Tour de 2 días al Colca con final en Puno (GetYourGuide), para el mar 13'],
- 12:['Hotel en Chivay (1 noche, NO va incluido en el tour): céntrico y con calefacción',
-     'Llevar efectivo: Boleto Turístico del Colca (70 soles extranjeros, 40 latinoamericanos)'],
- 13:['Alojamiento en Puno: noches del 14 y 16 (la del 15 dormimos en Amantaní). Que nos guarden las mochilas grandes'],
- 14:['Tour de 2 días Uros + Amantaní + Taquile con noche en casa de una familia, jue 15 y vie 16 (<a href="https://www.getyourguide.com/es-es/puno-l32157/desde-puno-tour-de-2-dias-a-las-islas-de-los-uros-amantani-y-taquile-t387995/?date_from=2027-04-15" target="_blank" rel="noopener">GetYourGuide</a>)'],
- 16:['Bus turístico Puno → Cusco (sáb 17)',
-     'Hotel en Cusco: noches del 17 al 20 y del 24 al 29 (el mismo), que nos guarde las mochilas del 21 al 24'],
- 17:['Restaurante especial para la cena de cumpleaños'],
- 18:['Free walking tour (sin reserva, se paga con propina)',
-     'Boleto Turístico del Cusco integral (se compra allí)'],
- 20:['Tour de cuatrimotos Moray + Maras (que nos deje en el Valle)',
-     'Alojamiento en Ollantaytambo (2 noches: 21 y 22)'],
- 22:['Entradas Machu Picchu: viernes 23, Circuito 2, Ruta 2-A, a las 13:00 o 14:00 (tuboleto.cultura.pe, salen el 15 de diciembre)',
-     'Tren Ollantaytambo → Aguas Calientes, solo ida: PeruRail Expedition vie 23 a las 10:32, unos 75 $ por persona (perurail.com), después de comprar las entradas',
-     'Bus de subida y bajada a Machu Picchu',
-     'Alojamiento en Aguas Calientes (1 noche)'],
- 23:['Furgoneta Hidroeléctrica → Cusco (sáb 24, salida 14:40)',
-     'Mismo hotel de Cusco (noche del 24), donde guardamos las mochilas'],
- 25:['Tour Laguna Humantay (unos 20 € por persona, recogida 4:00–5:00)'],
- 29:['Vuelo Cusco → Lima (vie 30) a mediodía',
-     'Hotel en Miraflores, Lima: 2 noches (30 y 1)'],
- 30:['Tour Islas Palomino con nado con lobos marinos (sáb 1 por la mañana)']
+ 1:[['Vuelos BCN → Santiago, Santiago → Lima y Lima → BCN','ya','hecho'],
+    ['Hotel junto al aeropuerto de Lima (1 noche): Wyndham Costa del Sol con shuttle, o Wyndham Grand junto a la terminal nueva','ya']],
+ 2:[['Bus Cruz del Sur Lima → Paracas, 10:30','antes'],
+    ['Alojamiento en Paracas (3 noches: 3, 4 y 5)','antes']],
+ 3:[['Tour Islas Ballestas + Reserva de Paracas (GetYourGuide)','antes']],
+ 5:[['Bus Cruz del Sur Paracas → Ica, 10:10','antes'],
+    ['Alojamiento en Huacachina (2 noches: 6 y 7)','antes']],
+ 6:[['Tour en buggy y sandboard al atardecer (se reserva allí)','alli'],
+    ['Bodega de pisco en Ica (sin reserva)','alli']],
+ 7:[['Bus Cruz del Sur Ica → Nazca, 12:00','antes'],
+    ['Alojamiento en Nazca (1 noche)','antes']],
+ 8:[['Vuelo sobre las líneas de Nazca (reservar allí al llegar, el jue 8)','alli'],
+    ['Bus Nazca → Chala (comprar en la terminal)','alli'],
+    ['Alojamiento en Chala (1 noche)','antes']],
+ 9:[['Bus Chala → Arequipa (comprar en Chala el vie 9)','alli'],
+    ['Alojamiento en Arequipa (3 noches: 10, 11 y 12)','antes']],
+ 12:[['Tour de 2 días al Colca con final en Puno (GetYourGuide), mar 13 y mié 14','ya'],
+     ['Hotel en Chivay (1 noche, NO va incluido en el tour): céntrico y con calefacción','antes']],
+ 13:[['Alojamiento en Puno: noches del 14 y 16 (la del 15 dormimos en Amantaní). Que nos guarden las mochilas grandes','antes']],
+ 14:[['Tour de 2 días Uros + Amantaní + Taquile con noche en casa de una familia, jue 15 y vie 16 (<a href="https://www.getyourguide.com/es-es/puno-l32157/desde-puno-tour-de-2-dias-a-las-islas-de-los-uros-amantani-y-taquile-t387995/?date_from=2027-04-15" target="_blank" rel="noopener">GetYourGuide</a>)','ya']],
+ 16:[['Bus turístico Inka Express Puno → Cusco (sáb 17, 6:10)','ya'],
+     ['Hotel en Cusco: noches del 17 al 20 y del 24 al 29 (el mismo), que nos guarde las mochilas del 21 al 24','ya']],
+ 17:[['Restaurante especial para la cena de cumpleaños','antes']],
+ 18:[['Free walking tour (sin reserva, se paga con propina)','alli']],
+ 19:[['Boleto Turístico del Cusco integral: comprarlo el mar 20 en Tambomachay, no antes','alli']],
+ 20:[['Tour de cuatrimotos Moray + Maras (que nos deje en el Valle)','antes'],
+     ['Alojamiento en Ollantaytambo (2 noches: 21 y 22)','ya']],
+ 22:[['Entradas Machu Picchu: vie 23, Circuito 2, Ruta 2-A, a las 14:00. Se compran el sáb 19 de diciembre a las 18:00 hora española (<a href="https://tuboleto.cultura.pe/llaqta_machupicchu" target="_blank" rel="noopener">tuboleto.cultura.pe</a>)','ya'],
+     ['Tren Ollantaytambo → Aguas Calientes, solo ida: PeruRail Expedition vie 23 a las 10:32, unos 75 $ por persona (perurail.com), justo después de las entradas','ya'],
+     ['Alojamiento en Aguas Calientes (1 noche)','ya'],
+     ['Bus Consettur de subida y bajada a Machu Picchu','antes']],
+ 23:[['Furgoneta Hidroeléctrica → Cusco (sáb 24, salida 14:40)','antes']],
+ 25:[['Tour Laguna Humantay (unos 20 € por persona, recogida 4:00–5:00)','antes']],
+ 29:[['Vuelo Cusco → Lima (vie 30) a mediodía','ya'],
+     ['Hotel en Miraflores, Lima: 2 noches (30 y 1)','ya']],
+ 30:[['Tour Islas Palomino con nado con lobos marinos (sáb 1 por la mañana)','antes']]
 };
 
-   
+/* LO PRÓXIMO: fechas clave, en orden. [fecha límite (AAAA-MM-DD), cuándo, qué, detalle] */
+const hitos=[
+ ['2026-12-19','Sáb 19 dic · 18:00 en España (12:00 en Perú)','Comprar las entradas de Machu Picchu',
+  'Ese día salen las del 16 al 30 de abril. Vie 23 abr, Circuito 2, Ruta 2-A, a las 14:00. Solo hay 15 minutos para pagar con tarjeta: tener la cuenta de <a href="https://tuboleto.cultura.pe/llaqta_machupicchu" target="_blank" rel="noopener">TuBoleto</a> creada y los dos pasaportes a mano. 163 soles por persona'],
+ ['2026-12-21','Justo después','Tren y alojamiento de Aguas Calientes',
+  'PeruRail Expedition Ollantaytambo → Aguas Calientes, vie 23 a las 10:32. Y la noche del 23 en Aguas Calientes'],
+ ['2027-01-15','Diciembre y enero','Los alojamientos fijos y el vuelo interno',
+  'Cusco (10 noches en el mismo hotel), Ollantaytambo, Miraflores y el hotel del aeropuerto. Vuelo Cusco → Lima del vie 30'],
+ ['2027-02-15','Enero y febrero','Los tours con fecha fija',
+  'Colca con final en Puno, Titicaca de 2 días e Inka Express Puno → Cusco'],
+ ['2027-03-20','Marzo','La costa y lo práctico',
+  'Buses Cruz del Sur, alojamientos de Paracas a Arequipa, Humantay, seguro de viaje y eSIM'],
+ ['2027-04-02','Vie 2 abr · 19:40','¡Aterrizamos en Lima!','']
+];
+
+/* ANTES DE SALIR: lista para preparar el viaje. Mismo formato que las reservas. */
+const preparar=[
+ 'Pasaportes con al menos 6 meses de validez',
+ 'Seguro de viaje que cubra altura (hasta 4.800 m) y actividades: buggy, cuatrimotos, lancha',
+ 'eSIM comprada desde casa (Airalo, Holafly…)',
+ 'Tarjeta sin comisiones en el extranjero y avisar al banco',
+ 'Efectivo en soles para las entradas (abajo, la lista)',
+ 'Consultar al médico: mal de altura y pastillas para el mareo',
+ 'Abrigo para la sierra: forro polar, gorro y guantes. Y chubasquero, abril es el final de las lluvias',
+ 'Crema solar, gorra, gafas de sol y repelente',
+ 'Mochila pequeña para Titicaca y para los 4 días de Machu Picchu',
+ 'Mapas sin conexión de Google Maps o Maps.me',
+ 'Foto de los pasaportes y de todas las reservas en el móvil',
+ 'Apuntar el vuelo de Moni de vuelta a Santiago'
+];
+
+/* EFECTIVO para entradas que no se pagan con tarjeta, por persona (soles) */
+const efectivo=[
+ ['Boleto Turístico del Colca','70 (40 latinoamericanos)'],
+ ['Termas de Chivay','unos 15'],
+ ['Entradas de la Ruta del Sol (Pucará, Raqchi, Andahuaylillas)','53'],
+ ['Boleto Turístico del Cusco integral','130'],
+ ['Salineras de Maras','20'],
+ ['Impuesto de las Islas Palomino','11']
+];
+
 /* ==================== fin de los datos ==================== */
 /* =====================================================================
    A PARTIR DE AQUÍ ES EL CÓDIGO QUE PINTA LA PÁGINA (no hace falta tocarlo)
@@ -723,7 +817,25 @@ const partes=nombre=>{const m=nombre.match(/^\s*Fase\s*(\d+)\s*·\s*(.*)$/);retu
 const fotosDe=d=>(d.fotos||[]).map(f=>Array.isArray(f)?f:[f,'']);
 
 /* Menú */
-document.getElementById('phnav').innerHTML=fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a>';
+document.getElementById('phnav').innerHTML='<a href="#proximo">Lo próximo</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
+
+/* Lo próximo */
+(()=>{const hoy=new Date();hoy.setHours(0,0,0,0);let sig=false;
+ document.getElementById('hitos').innerHTML=hitos.map(([f,cu,t,det])=>{
+  const [y,m,d]=f.split('-').map(Number);const dif=Math.round((new Date(y,m-1,d)-hoy)/864e5);
+  let cls='',tag='';
+  if(dif<0)cls='pas';else if(!sig){sig=true;cls='sig';tag=dif===0?'¡Hoy!':dif===1?'Mañana':`Faltan ${dif} días`;}
+  return `<li class="${cls}"><span class="cu">${cu}</span><div><h3>${t}${tag?`<span class="tag">${tag}</span>`:''}</h3>${det?`<p>${det}</p>`:''}</div></li>`;}).join('');})();
+
+/* Casillas guardadas en este navegador */
+const guarda=(f,d)=>{try{return f()}catch(e){return d}};
+const KEY='peru2027-hecho';
+const hecho=guarda(()=>JSON.parse(localStorage.getItem(KEY))||{},{});
+const idDe=s=>{let h=0;for(const c of sinEnlaces(s))h=(h*31+c.charCodeAt(0))|0;return 'k'+(h>>>0).toString(36)};
+const norm=x=>Array.isArray(x)?{t:x[0],q:x[1]||'antes',ok:x[2]==='hecho'}:{t:x,q:'antes',ok:false};
+const marcada=(id,ok)=>id in hecho?hecho[id]:ok;
+const casilla=(id,ok,html,sub)=>`<label class="ck"><input type="checkbox" data-id="${id}"${marcada(id,ok)?' checked':''}><span>${html}${sub?`<small>${sub}</small>`:''}</span></label>`;
+document.addEventListener('change',e=>{const i=e.target.closest('input[data-id]');if(!i)return;hecho[i.dataset.id]=i.checked;guarda(()=>localStorage.setItem(KEY,JSON.stringify(hecho)));progreso();});
 
 /* Fases y días */
 let n=0;
@@ -739,12 +851,23 @@ document.getElementById('phases').innerHTML=fases.map((f,k)=>{const [num,nom]=pa
 </div></section>`}).join('');
 
 /* Qué reservar */
-let rn=0;
-document.getElementById('res').innerHTML=fases.map(f=>`<div style="--c:var(${f.c})"><h3 class="rph">${f.nombre}</h3>`+f.dias.map(d=>{rn++;const r=reservar[rn]||[];return `
- <details class="rd">
-  <summary><span class="rn">${rn}</span><span class="rt">${d.t}<small>${d.d}</small></span><span class="rc${r.length?' has':''}">${r.length?r.length+(r.length>1?' cosas':' cosa'):'nada'}</span></summary>
-  ${r.length?`<ul>${r.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${vacio}</p>`}
- </details>`}).join('')+'</div>').join('');
+const todas=[];
+Object.keys(reservar).map(Number).sort((a,b)=>a-b).forEach(i=>reservar[i].forEach(x=>{const r=norm(x);todas.push({...r,i,id:idDe(r.t)});}));
+const grupos=[['ya','Reservar ya','Diciembre y enero: lo que se agota o fija el resto del viaje','--f3'],
+              ['antes','Antes de ir','Febrero y marzo: con unas semanas basta','--f1'],
+              ['alli','Allí, sobre la marcha','Se compra en el momento','--f2']];
+document.getElementById('res').innerHTML=grupos.map(([q,tit,sub,c])=>{const g=todas.filter(r=>r.q===q);return `
+ <div class="rgrp" style="--c:var(${c})"><h3>${tit} <span style="color:var(${c})">${g.length}</span></h3><p>${sub}</p>
+ ${g.map(r=>casilla(r.id,r.ok,r.t,`<a href="#dia-${r.i}">Día ${r.i} · ${days[r.i-1].d}</a>`)).join('')}</div>`}).join('');
+const progreso=()=>{const n=todas.filter(r=>marcada(r.id,r.ok)).length;
+ document.getElementById('resbar').style.width=(100*n/todas.length)+'%';
+ document.getElementById('reslbl').textContent=`${n} de ${todas.length} reservas hechas`;};
+progreso();
+
+/* Antes de salir */
+document.getElementById('prep').innerHTML=preparar.map(x=>{const r=norm(x);return casilla(idDe(r.t),r.ok,r.t)}).join('');
+document.getElementById('cash').innerHTML=efectivo.map(([q,v])=>`<tr><td>${q}</td><td>${v}</td></tr>`).join('')
+ +`<tr class="tot"><td>Total aprox. (tarifa extranjero)</td><td>${efectivo.reduce((s,[,v])=>s+(+(String(v).match(/\d+/)||[0])[0]),0)} soles</td></tr>`;
 
 /* Cuenta atrás */
 (()=>{const hoy=new Date();hoy.setHours(0,0,0,0);const ini=new Date(2027,3,2),fin=new Date(2027,4,2);const el=document.getElementById('count');
@@ -767,11 +890,12 @@ const openDay=i=>{
  const fs=fotosDe(d);
  dbody.innerHTML=`
   ${fs.length?`<section class="gal"><div class="gtrack" id="gt">${fs.map(([src,cap],k)=>`<figure><img src="${src}" alt="${cap||sinEnlaces(d.t)+', foto '+(k+1)}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`).join('')}</div>${fs.length>1?`<span class="gcount" id="gc">1 / ${fs.length}</span><button class="gbtn prev" id="gp" aria-label="Foto anterior">‹</button><button class="gbtn next" id="gn" aria-label="Foto siguiente">›</button>`:''}</section>`:''}
+  ${d.dedi?`<p class="dedi">${d.dedi.join('<br>')}</p>`:''}
   <section class="wide"><h4>Plan del día</h4>${li(d.plan)}</section>
   <section><h4>Transporte</h4>${li(d.tr)}</section>
   <section><h4>Dónde dormir</h4>${d.st.length?`<div class="stays">${d.st.map(o=>`<div class="stay">${o}</div>`).join('')}</div>`:li([])}</section>
   <section class="wide"><h4>Notas e ideas</h4>${li(d.notas)}</section>
-  ${(reservar[i]||[]).length?`<section class="wide"><h4>Qué reservar</h4>${li(reservar[i])}</section>`:''}`;
+  ${(reservar[i]||[]).length?`<section class="wide"><h4>Qué reservar</h4>${li(reservar[i].map(x=>norm(x).t))}</section>`:''}`;
  const gt=document.getElementById('gt');
  if(gt&&fs.length>1){
   const go=dir=>{const k=Math.round(gt.scrollLeft/gt.clientWidth)+dir;gt.children[Math.max(0,Math.min(fs.length-1,k))].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
@@ -802,7 +926,7 @@ const stars=()=>{const r=sky.getBoundingClientRect(),dpr=devicePixelRatio||1;sky
 
 /* La ruta: altitud de cada noche dibujada como una cordillera */
 /* Nombres en la montaña: [nombre que sale, palabra que se busca en el título del día] */
-const lugares=[['Lima','',1],['Paracas','Paracas'],['Huacachina','Huacachina'],['Nazca','Nazca'],['Arequipa','Arequipa'],['Colca','Colca'],['Titicaca','Titicaca'],['Cusco','Cusco'],['Valle Sagrado','Valle Sagrado'],['Machu Picchu','Aguas Calientes'],['Iquitos','Iquitos'],['Lima','',N]];
+const lugares=[['Lima','',1],['Paracas','Paracas'],['Huacachina','Huacachina'],['Nazca','Nazca'],['Arequipa','Arequipa'],['Colca','Colca'],['Titicaca','Titicaca'],['Cusco','Cusco'],['Valle Sagrado','Valle Sagrado'],['Machu Picchu','Machu Picchu'],['Lima','',N]];
 const destino=t=>t.split('→').pop();
 const stops=[];lugares.forEach(([l,clave,fijo])=>{let i=fijo||days.findIndex(d=>destino(d.t).includes(clave))+1;if(!i)i=days.findIndex(d=>d.t.includes(clave))+1;if(i>0&&!stops.some(s=>s[0]===i))stops.push([i,l]);});
 const s=document.getElementById('prof');let first=true;
