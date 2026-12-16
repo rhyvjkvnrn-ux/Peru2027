@@ -218,6 +218,26 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
 .row .go{font-size:26px;line-height:1;color:var(--c);opacity:.6}
 .row:hover .go{opacity:1}
 @media (max-width:560px){.row{grid-template-columns:3.8rem minmax(0,1fr) auto;padding-left:28px;gap:2px 12px}.row .n{font-size:14px}}
+/* ===== Más fácil de leer ===== */
+.dormir{padding-block:clamp(8px,2vw,24px) clamp(36px,5vw,64px)}
+.dormir h2{margin:0 0 8px;font-weight:800;font-variation-settings:'wdth' 75;font-size:clamp(44px,7vw,88px);line-height:.85;letter-spacing:-.03em}
+.dormir .cap2{max-width:60ch}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-size:14px;color:var(--suave)}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:10px;white-space:nowrap}
+.st.ok{background:#e3f3e4;color:#1f5f22}.st.dec{background:#fdf0dc;color:#8a4b06}.st.bus{background:#fde3e3;color:#8e1d1d}.st.inc{background:#e2f2f1;color:#0b5d5b}
+.stays2{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:980px}
+.stays2 a{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,11rem) minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:12px 16px;border:1px solid var(--linea);border-radius:12px;background:#fff;color:inherit;text-decoration:none}
+.stays2 a:hover{background:#f6f4fb}
+.stays2 b{font-size:17px}
+.stays2 .f{font-size:14px;color:var(--suave)}
+.stays2 .nm{font-size:15px}
+@media(max-width:640px){.stays2 a{grid-template-columns:minmax(0,1fr) auto}.stays2 .f{grid-column:1}.stays2 .nm{grid-column:1/-1}}
+.resumen{grid-column:1/-1;display:grid;gap:8px}
+.resumen p{margin:0;padding:10px 14px;border-radius:10px;background:#f1eff7;font-size:16px;line-height:1.4}
+.resumen p b{color:var(--c);margin-right:6px}
+.mas{grid-column:1/-1;border-top:1px solid var(--linea);padding-top:10px}
+.mas summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--c);min-height:44px;display:flex;align-items:center}
+.mas ul{margin:4px 0 8px;padding-left:20px}
 </style>
 </head>
 <body>
@@ -244,6 +264,13 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
 <section class="wrap proximo" id="proximo">
   <h2>Lo próximo</h2>
   <ol class="hitos" id="hitos"></ol>
+</section>
+
+<section class="wrap dormir" id="dormir">
+  <h2>Dónde dormimos</h2>
+  <p class="cap2">Todo el viaje de un vistazo. Pulsa una fila para abrir ese día.</p>
+  <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st dec">Por decidir</span></span><span><span class="st bus">Por buscar</span></span><span><span class="st inc">Va con el tour</span></span></div>
+  <ol class="stays2" id="stays2"></ol>
 </section>
 
 <nav class="phnav" aria-label="Secciones"><div class="wrap" id="phnav"></div></nav>
@@ -367,8 +394,8 @@ const dias=[
         'Tarde libre: descansar y paseo por la Plaza de Armas',
         'Cena ligera y a dormir pronto, que mañana toca volar'],
   tr:['Bus Cruz del Sur Paracas → Nazca: hay pocas salidas al día, revisar horas y confirmar'],
-  st:['Nasca Travel One Hostel (1 noche, 6 de abril): habitación privada, 19 €',
-      'Incluye traslado gratis al aeródromo para el vuelo de mañana'],
+  st:['Nasca Travel One Hostel (1 noche, 6 de abril): RESERVADO. Habitación privada, 19 €, con desayuno',
+      'Les he preguntado por el traslado gratis desde la terminal y al aeródromo: PENDIENTE de respuesta'],
   notas:['Reservar el vuelo sobre las líneas para el 7 de abril a primera hora (menos viento, menos mareo)',
          'Comparar 2 o 3 agencias del vuelo',
          'Comprar el bus nocturno de mañana a Arequipa (Cruz del Sur, asiento cama)',
@@ -384,7 +411,7 @@ const dias=[
         'Cena, recogemos las mochilas y cogemos el bus cama a Arequipa'],
   tr:['Traslado del hostel al aeródromo (gratis)',
       'Taxi a Cantalloc o Chauchilla, unos 10–20 min',
-      'Bus nocturno Nazca → Arequipa, asiento cama (unas 9–10 h, sale hacia las 22:00–00:00)'],
+      'Bus nocturno Cruz del Sur Nazca → Arequipa: mejor el de las 22:00 en asiento cama (llega hacia las 8:40). Hay más a las 22:20 y 23:15'],
   st:['Esta noche dormimos en el bus'],
   notas:['Antes del vuelo: desayuno muy ligero o nada, y pastilla si mareo',
          'Bus con compañía buena, como Cruz del Sur: es seguro y se duerme bien',
@@ -742,9 +769,9 @@ const reservar={
  3:[['Tour solo Islas Ballestas, dom 4 por la mañana (GetYourGuide)','antes']],
  4:[['Scooter para el lun 5 en Playa Roja Tours, unos 30 $','antes']],
  5:[['Bus Cruz del Sur Paracas → Nazca (revisar horas)','antes'],
-    ['Alojamiento en Nazca: Nasca Travel One Hostel, habitación privada, 19 € (1 noche: 6)','antes']],
+    ['Alojamiento en Nazca: Nasca Travel One Hostel, habitación privada, 19 € (1 noche: 6)','antes','hecho']],
  6:[['Vuelo sobre las líneas de Nazca (reservar allí al llegar, el mar 6)','alli'],
-    ['Bus nocturno Nazca → Arequipa, asiento cama (Cruz del Sur), mié 7 por la noche','antes']],
+    ['Bus nocturno Nazca → Arequipa, Cruz del Sur de las 22:00 en asiento cama (cruzdelsur.com.pe), mié 7 por la noche. Asientos arriba y delante','antes']],
  7:[['Alojamiento en Arequipa (4 noches: 8, 9, 10 y 11): Casa de Isabel o Econunay, POR DECIDIR','antes']],
  9:[['Tour Ruta del Sillar, sáb 10 por la mañana (GetYourGuide, desde 8 €)','antes']],
  10:[['Tour de 2 días al Colca con final en Puno (GetYourGuide), para el lun 12','ya']],
@@ -772,6 +799,26 @@ const reservar={
 };
 
 /* LO PRÓXIMO: fechas clave, en orden. [fecha límite (AAAA-MM-DD), cuándo, qué, detalle] */
+/* DÓNDE DORMIMOS: una fila por sitio. [día del viaje, sitio, fechas, noches, alojamiento, estado]
+   Estado: 'ok' = reservado · 'dec' = por decidir · 'bus' = por buscar · 'inc' = va con el tour */
+const alojamientos=[
+ [1,'Lima','2 → 3 abr','1 noche','Sori Apartments, San Isidro','ok'],
+ [2,'Paracas','3 → 6 abr','3 noches','Atenas Backpacker','ok'],
+ [5,'Nazca','6 → 7 abr','1 noche','Nasca Travel One Hostel','ok'],
+ [6,'Bus a Arequipa','7 → 8 abr','en el bus','Bus nocturno Cruz del Sur (falta comprarlo)','bus'],
+ [7,'Arequipa','8 → 12 abr','4 noches','Casa de Isabel o Econunay','dec'],
+ [11,'Chivay','12 → 13 abr','1 noche','Hotel céntrico con calefacción','bus'],
+ [12,'Puno','13 → 15 abr','2 noches','Por buscar (el mismo para la noche del 16)','bus'],
+ [14,'Amantaní','15 → 16 abr','1 noche','Casa de una familia local','inc'],
+ [15,'Puno','16 → 17 abr','1 noche','El mismo hotel de Puno','bus'],
+ [16,'Cusco','17 → 21 abr','4 noches','Quechua Plaza: esperando su respuesta','dec'],
+ [20,'Ollantaytambo','21 → 23 abr','2 noches','Idea: Casa Patacalle','dec'],
+ [22,'Aguas Calientes','23 → 24 abr','1 noche','Por buscar','bus'],
+ [23,'Cusco','24 → 30 abr','6 noches','El mismo hotel de Cusco','dec'],
+ [29,'Lima','30 abr → 2 may','2 noches','Hotel en Miraflores','bus']
+];
+const estados={ok:'Reservado',dec:'Por decidir',bus:'Por buscar',inc:'Va con el tour'};
+
 const hitos=[
  ['2026-12-19','Sáb 19 dic · 18:00 hora de España (12:00 en Perú)','Comprar las entradas de Machu Picchu!!',
   'Ese día salen las del 16 al 30 de abril. Las queremos para el vie 23, Circuito 2, Ruta 2-A, a las 14:00. Solo hay 15 minutos para pagar, así que hay que tener la cuenta de <a href="https://tuboleto.cultura.pe/llaqta_machupicchu" target="_blank" rel="noopener">TuBoleto</a> hecha y los pasaportes a mano. 163 soles cada uno'],
@@ -827,7 +874,8 @@ const partes=nombre=>{const m=nombre.match(/^\s*Fase\s*(\d+)\s*·\s*(.*)$/);retu
 const fotosDe=d=>(d.fotos||[]).map(f=>Array.isArray(f)?f:[f,'']);
 
 /* Menú */
-document.getElementById('phnav').innerHTML='<a href="#proximo">Lo próximo</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
+document.getElementById('stays2').innerHTML=alojamientos.map(([i,l,f,n,nom,e])=>`<li><a href="#dia-${i}"><b>${l}</b><span class="f">${f} · ${n}</span><span class="nm">${nom}</span><span class="st ${e}">${estados[e]||e}</span></a></li>`).join('');
+document.getElementById('phnav').innerHTML='<a href="#proximo">Lo próximo</a><a href="#dormir">Dónde dormimos</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
 
 /* Lo próximo */
 (()=>{const hoy=new Date();hoy.setHours(0,0,0,0);let sig=false;
@@ -901,11 +949,11 @@ const openDay=i=>{
  dbody.innerHTML=`
   ${fs.length?`<section class="gal"><div class="gtrack" id="gt">${fs.map(([src,cap],k)=>`<figure><img src="${src}" alt="${cap||sinEnlaces(d.t)+', foto '+(k+1)}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`).join('')}</div>${fs.length>1?`<span class="gcount" id="gc">1 / ${fs.length}</span><button class="gbtn prev" id="gp" aria-label="Foto anterior">‹</button><button class="gbtn next" id="gn" aria-label="Foto siguiente">›</button>`:''}</section>`:''}
   ${d.dedi?`<p class="dedi">${d.dedi.join('<br>')}</p>`:''}
+  <div class="resumen"><p><b>Dormimos:</b>${d.st[0]||'Por rellenar'}</p><p><b>Nos movemos:</b>${(d.tr||[]).join(' · ')||'Por rellenar'}</p></div>
   <section class="wide"><h4>Plan del día</h4>${li(d.plan)}</section>
-  <section><h4>Transporte</h4>${li(d.tr)}</section>
-  <section><h4>Dónde dormir</h4>${d.st.length?`<div class="stays">${d.st.map(o=>`<div class="stay">${o}</div>`).join('')}</div>`:li([])}</section>
-  <section class="wide"><h4>Notas e ideas</h4>${li(d.notas)}</section>
-  ${(reservar[i]||[]).length?`<section class="wide"><h4>Qué reservar</h4>${li(reservar[i].map(x=>norm(x).t))}</section>`:''}`;
+  ${d.st.length>1?`<details class="mas"><summary>Más sobre el alojamiento</summary>${li(d.st.slice(1))}</details>`:''}
+  ${(d.notas||[]).length?`<details class="mas"><summary>Notas e ideas (${d.notas.length})</summary>${li(d.notas)}</details>`:''}
+  ${(reservar[i]||[]).length?`<details class="mas"><summary>Qué reservar (${reservar[i].length})</summary>${li(reservar[i].map(x=>norm(x).t+(norm(x).ok?' <span class="st ok">Hecho</span>':'')))}</details>`:''}`;
  const gt=document.getElementById('gt');
  if(gt&&fs.length>1){
   const go=dir=>{const k=Math.round(gt.scrollLeft/gt.clientWidth)+dir;gt.children[Math.max(0,Math.min(fs.length-1,k))].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
