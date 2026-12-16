@@ -224,7 +224,7 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
 .dormir .cap2{max-width:60ch}
 .leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;font-size:14px;color:var(--suave)}
 .st{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:10px;white-space:nowrap}
-.st.ok{background:#e3f3e4;color:#1f5f22}.st.dec{background:#fdf0dc;color:#8a4b06}.st.bus{background:#fde3e3;color:#8e1d1d}.st.inc{background:#e2f2f1;color:#0b5d5b}
+.st.ok{background:#e3f3e4;color:#1f5f22}.st.dec{background:#fdf0dc;color:#8a4b06}.st.bus{background:#fde3e3;color:#8e1d1d}.st.inc{background:#e2f2f1;color:#0b5d5b}.st.ele{background:#e7e9fb;color:#2c3285}
 .stays2{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:980px}
 .stays2 a{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,11rem) minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:12px 16px;border:1px solid var(--linea);border-radius:12px;background:#fff;color:inherit;text-decoration:none}
 .stays2 a:hover{background:#f6f4fb}
@@ -261,15 +261,12 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
   <p class="hint">Pulsa cualquier día para abrir su ficha.</p>
 </section>
 
-<section class="wrap proximo" id="proximo">
-  <h2>Lo próximo</h2>
-  <ol class="hitos" id="hitos"></ol>
-</section>
+
 
 <section class="wrap dormir" id="dormir">
   <h2>Dónde dormimos</h2>
   <p class="cap2">Todo el viaje de un vistazo. Pulsa una fila para abrir ese día.</p>
-  <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st dec">Por decidir</span></span><span><span class="st bus">Por buscar</span></span><span><span class="st inc">Va con el tour</span></span></div>
+  <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st ele">Elegido, falta reservar</span></span><span><span class="st dec">Por decidir</span></span><span><span class="st bus">Por buscar</span></span><span><span class="st inc">Va con el tour</span></span></div>
   <ol class="stays2" id="stays2"></ol>
 </section>
 
@@ -395,7 +392,7 @@ const dias=[
         'Cena ligera y a dormir pronto, que mañana toca volar'],
   tr:['Bus Cruz del Sur Paracas → Nazca: hay pocas salidas al día, revisar horas y confirmar'],
   st:['Nasca Travel One Hostel (1 noche, 6 de abril): RESERVADO. Habitación privada, 19 €, con desayuno',
-      'Les he preguntado por el traslado gratis desde la terminal y al aeródromo: PENDIENTE de respuesta'],
+      'Nos vienen a buscar a la terminal de buses y nos gestionan el vuelo sobre las líneas: 80 $ por persona, más 77 soles por persona que se pagan allí (preguntar qué incluyen)'],
   notas:['Reservar el vuelo sobre las líneas para el 7 de abril a primera hora (menos viento, menos mareo)',
          'Comparar 2 o 3 agencias del vuelo',
          'Comprar el bus nocturno de mañana a Arequipa (Cruz del Sur, asiento cama)',
@@ -425,9 +422,10 @@ const dias=[
         'Por la tarde, paseo por la Plaza de Armas iluminada',
         'Cena tranquila en el centro'],
   tr:['Taxi del Terrapuerto al centro, 15 min'],
-  st:['Alojamiento en Arequipa, 4 noches (8, 9, 10 y 11 de abril): POR DECIDIR',
-      'Opción 1: Casa de Isabel, baño privado, a 300 m del centro (unos 20 € la noche)',
-      'Opción 2: Econunay Hostels, con desayuno (unos 27 € la noche)'],
+  st:['Le Foyer Arequipa (4 noches, del jue 8 al lun 12): RESERVADO. Consintiéndonos un poquito: 175 € las 4 noches, es decir, 43,75 € la noche para los dos, con desayuno y cancelación gratis',
+      'Un poquito más de comodidad y una habitación más bonita: doble con balcón, en un edificio colonial a 200 m de la Plaza de Armas',
+      'Desayuno en la terraza de la azotea, con vistas al volcán',
+      'Al reservar: avisar de que llegamos hacia las 9:00 en bus nocturno (dejar las mochilas), pedir habitación tranquila y desayuno para llevar el lun 12 (el Colca nos recoge a las 7:30)'],
   notas:['Avisar al alojamiento de que llegamos hacia las 7:00 y preguntar si podemos dejar las mochilas o entrar antes',
          'Arequipa está a 2.300 m: primer día con calma para aclimatarse']}
 ];
@@ -459,11 +457,17 @@ const dias2=[
         'Cantera de Añashuayco: de aquí sale el sillar, la piedra volcánica blanca con la que se construyó Arequipa. Un cantero nos deja probar a cortarla',
         'Paseo por el cañón de Culebrillas, con petroglifos wari de hace más de mil años',
         'Mirador de los volcanes y vuelta al centro',
-        'Tarde libre'],
+        'Por la tarde, clase de Pisco Sour en el Sunset Rooftop Bar, con vistas a los volcanes (de 15:00 a 16:00)'],
   tr:['Furgoneta del tour. Sale de la calle Álvarez Thomas 115, en el centro'],
   st:['Mismo alojamiento de Arequipa (3ª noche)'],
   notas:['Llevar unos 15–20 soles en efectivo cada uno por si las entradas van aparte',
-         'Gorra, crema solar y agua']},
+         'Gorra, crema solar y agua',
+         'Clase de Pisco Sour con vista al atardecer: 1 hora en el Sunset Rooftop Bar de Le Foyer. Hay turnos de 13:00, 14:00 y 15:00 todos los días. La pedimos al llegar el jueves 8 y la pagamos allí',
+         'Qué hacemos: conocemos los tipos de pisco y los cócteles clásicos del Perú, las variedades de uva y las diferencias entre el pisco peruano y el chileno (¡tema de debate!), probamos piscos y macerados, aprendemos la historia del Pisco Sour y preparamos el nuestro con el sabor que más nos guste',
+         'Incluye los ingredientes, el instructor, el kit de bartender y las vistas a los volcanes para las fotos',
+         'Precio: 50 soles por persona, sin IGV (con el IGV del 18 % serían unos 59 soles)',
+         'Reserva: con antelación o mínimo 1 día antes, pagando el 100 %. Cancelación gratis hasta 7 días antes; después no se devuelve. Se puede cambiar la fecha hasta 7 días antes',
+         'Necesita un mínimo de participantes: si no se llega, la cambian de día o devuelven el dinero']},
  {t:'Arequipa: día tranquilo',d:'Dom 11 abr',a:2335,
   plan:['Día tranquilo',
         'Preparar las mochilas para el Colca'],
@@ -472,13 +476,18 @@ const dias2=[
   notas:['Día para descansar antes del Colca',
          'Comprar agua, snacks y efectivo para el Colca: allí casi no hay cajeros']},
  {t:'Tour Colca, día 1: Arequipa → Chivay',d:'Lun 12 abr',a:3635,
-  plan:['Tour de 2 días con final en Puno: <a href="https://www.getyourguide.com/es-es/chivay-l129313/excursion-de-2-dias-al-canon-del-colca-en-arequipa-con-final-en-puno-t865022/?date_from=2027-04-12" target="_blank">ver en GetYourGuide</a>',
-        'Recogida en el hotel de Arequipa entre las 7:30 y las 8:00',
-        'Paradas: Reserva de Salinas y Aguada Blanca (vicuñas y llamas) y Mirador de los Volcanes',
-        'Llegada a Chivay hacia las 12:30',
-        'Tarde en las aguas termales'],
+  plan:['Tour de 2 días del Cañón del Colca desde Arequipa hasta Puno: <a href="https://www.getyourguide.com/es-es/chivay-l129313/excursion-de-2-dias-al-canon-del-colca-en-arequipa-con-final-en-puno-t865022/" target="_blank" rel="noopener">RESERVADO en GetYourGuide</a>. 176,54 € los dos, cancelación gratis hasta el 11 de abril',
+        '7:40 nos recogen en Le Foyer (recogida de 7:30 a 8:00 en los hoteles del centro)',
+        'Pampa Cañahuas, en la Reserva Nacional de Salinas: vicuñas',
+        'Patahuasi: mate de coca contra el mal de altura',
+        'Bofedales de Tocra: alpacas pastando sueltas',
+        'Mirador de los Volcanes, a 4.800 m: el punto más alto de la carretera',
+        '12:30 llegamos a Chivay, comemos y nos instalamos en el hotel',
+        'Por la tarde, baño en las termas (35–38 °C, entrada aparte)',
+        'Cena opcional con espectáculo de bailes típicos en el restaurante La Peña (se paga aparte)'],
   tr:['Furgoneta del tour'],
-  st:['Chivay (1 noche): El hotel no va incluido en el tour'],
+  st:['Sierra Alta Colca, Chivay (1 noche, del lun 12 al mar 13): RESERVADO. Unos 34 € con desayuno',
+      'Pedir calefacción y agua caliente, y desayuno antes de las 6:30 (o para llevar)'],
   notas:['En el Mirador de los Volcanes se pasa de 4.800 m: ir despacio, mate de coca',
          'De noche hace mucho frío: forro polar y gorro',
          'Aparte: Boleto Turístico del Colca',
@@ -490,14 +499,15 @@ const dias2=[
         'Las termas tampoco van incluidas, son unos 15 soles',
         'Hay que llevar suficiente dinero en efectivo' ]},
  {t:'Tour Colca, día 2: cóndores → Puno',d:'Mar 13 abr',a:3830,
-  plan:['Salida hacia las 6:30 a la Cruz del Cóndor',
-        'Cóndores: vuelan entre las 8:00 y las 10:00',
-        'Paseo por los miradores del borde del cañón',
-        'Paradas en los pueblos del valle de vuelta',
-        'Comida en Chivay hacia las 12:00 (se paga aparte)',
-        'Furgoneta a Puno desde las 13:15, llegada hacia las 19:30'],
+  plan:['Desayuno en el hotel y a las 6:30 salimos hacia la Cruz del Cóndor (30 min)',
+        'Unos 45 min viendo el cañón y el vuelo de los cóndores',
+        'Miradores de la andenería del valle',
+        'Pueblo de Maca: su iglesia y, si nos apetece, un Colca Sour',
+        '12:00 comida en Chivay (se paga aparte)',
+        '13:15 cambiamos a otro transporte con el guía y vamos a Puno, con paradas por el camino',
+        '19:30 llegada a Puno, junto al Hotel Conde de Lemus o el colegio Gran Unidad San Carlos, a dos manzanas de la Plaza de Armas'],
   tr:['Furgoneta del tour hasta Puno'],
-  st:['Alojamiento en Puno (noches del 13, 14 y 16; la del 15 dormimos en Amantaní)'],
+  st:['Alojamiento en Puno (noches del 13, 14 y 16; la del 15 dormimos en Amantaní). Mejor cerca de la Plaza de Armas, que el tour nos deja allí'],
   notas:['Día largo: llevar agua, snacks y algo para el viaje',
          'Ropa de abrigo: a primera hora hace frío',
          'Puno está a 3.800 m: la noche más alta del viaje, ir con calma']},
@@ -505,6 +515,7 @@ const dias2=[
   plan:['Hoy sin alarma, que ayer fue un día muy largo',
         'Desayuno tranquilo y paseo corto por el centro y el lago',
         'Siesta y mate de coca',
+        'Por la tarde, si nos apetece: tour a las chullpas de Sillustani, de 14:00 a 18:00. Torres funerarias enormes junto a la laguna Umayo, al atardecer (unos 94 soles por persona con IGV, recogida en el hotel)',
         'Cena pronto y a dormir, que mañana nos recogen para el lago'],
   tr:['A pie'],
   st:['Mismo alojamiento de Puno (2ª noche)'],
@@ -546,7 +557,7 @@ const dias2=[
   tr:['Taxi al hotel de Puno a la terminal (de madrugada)',
       'Bus turístico Inka Express Puno → Cusco (6:10 → 17:30, desde 50 $ por persona)',
       'Taxi de la terminal de Cusco al hotel'],
-  st:['Hotel en Cusco: PENDIENTE (el mismo para las noches del 17 al 20 y del 24 al 29)'],
+  st:['Hotel en Cusco: PENDIENTE (el mismo para las noches del 17 al 19 y del 24 al 29)'],
   notas:['Las entradas no van incluidas: llevar 53 soles por persona en efectivo (Pucará, Raqchi y Andahuaylillas)',
          'Ir abrigados: en La Raya hace mucho frío',
          'La noche antes, dejar las mochilas preparadas y pedir el taxi en el hotel de Puno']}
@@ -584,33 +595,22 @@ const dias3=[
   notas:['Ya estaremos aclimatados después de Puno',
          'Si acabamos cansados, por la tarde nos damos un masaje: en el centro hay muchos sitios y son baratos',
          'Con el Boleto Turístico entramos en Sacsayhuamán, Pisac, Ollantaytambo, Moray y más',
-         'El Boleto mejor no lo compramos hoy: vale 10 días y lo usamos hasta el 29 en Chinchero. Si lo compramos hoy, se nos caduca el 28. Lo compramos mañana en Tambomachay y nos llega justo',
+         'El Boleto mejor no lo compramos hoy: vale 10 días y lo usamos hasta el 29 en Chinchero. Si lo compramos hoy, se nos caduca el 28. Lo compramos mañana en Moray y nos llega justo',
          'Por eso el espectáculo de danzas, que también va con el Boleto, lo he pasado al domingo 25']},
- {t:'Ruta de los templos incas',d:'Mar 20 abr',a:3400,
-  plan:['Hacia las 9:30 cogemos un taxi hasta Tambomachay, la parte más alta (unos 15 min)',
-        'Allí compramos el Boleto Turístico integral (130 soles cada uno)',
-        "Bajamos andando hasta Cusco pasando por los templos: Tambomachay → Puka Pukara → Q'enqo → Sacsayhuamán (unas 3 h, casi todo de bajada)",
-        'Picnic con vistas en Sacsayhuamán',
-        'Vemos el atardecer desde el Cristo Blanco, con todo Cusco a nuestros pies',
-        'Bajamos a San Blas por las escaleras'],
-  tr:['Taxi de subida a Tambomachay', 'A pie de vuelta a Cusco'],
-  st:['Mismo hotel de Cusco'],
-  notas:['Entramos en los 4 templos con el Boleto Turístico (en cada entrada nos lo marcan). El Cristo Blanco es gratis',
-         'Los templos cierran sobre las 17:00–17:30',
-         'Llevamos los pasaportes, que el Boleto va a nombre de cada uno, y algo de efectivo por si no aceptan tarjeta',
-         'Llevamos agua, crema solar, gorra y algo de comer']},
- {t:'Valle Sagrado: cuatrimotos en Moray y Maras',d:'Mié 21 abr',a:2870,
+ {t:'Valle Sagrado: cuatrimotos en Moray y Maras',d:'Mar 20 abr',a:2870,
   plan:['Dejamos las mochilas grandes guardadas en el hotel de Cusco y nos vamos solo con la pequeña',
         'Tour en cuatrimoto: Moray (las terrazas circulares incas) y las Salineras de Maras',
+        'En Moray compramos el Boleto Turístico integral (130 soles cada uno): vale 10 días, hasta el jueves 29',
         'Desde las Salineras bajamos andando hasta el valle (unos 45 min)',
         'Taxi hasta Ollantaytambo (unos 30 min), dejamos las cosas y paseo al atardecer por sus calles incas'],
   tr:['Tour de cuatrimotos con recogida en Cusco',
       'Taxi hasta Ollantaytambo'],
-  st:['Alojamiento en Ollantaytambo (2 noches: 21 y 22)'],
-  notas:['Mochila pequeña para 4 días: Ollantaytambo (2 noches), Aguas Calientes (1) y la caminata',
+  st:['Alojamiento en Ollantaytambo (3 noches: 20, 21 y 22)'],
+  notas:['Mochila pequeña para 5 días: Ollantaytambo (3 noches), Aguas Calientes (1) y la caminata',
+         'Si en Moray no venden el Boleto integral, lo compramos el lunes 19 en la oficina de COSITUC de Cusco',
          'Moray entra en el Boleto Turístico. Las Salineras se pagan aparte: 20 soles en efectivo',
          'Pedimos al tour que nos deje en el Valle (o en Ollantaytambo) en vez de volver a Cusco']},
- {t:'Pisac y Ollantaytambo',d:'Jue 22 abr',a:2870,
+ {t:'Pisac y Ollantaytambo',d:'Mié 21 abr',a:2870,
   plan:['Salimos pronto hacia Pisac (1 h 15 min aprox.) para llegar antes que los grupos',
         'Subimos en taxi hasta la parte alta de las ruinas y bajamos andando por las terrazas hasta el pueblo (unas 2 h, casi todo de bajada)',
         'Mercado artesanal de Pisac y empanadas de horno de barro',
@@ -623,6 +623,21 @@ const dias3=[
   st:['Mismo alojamiento de Ollantaytambo (2ª noche)'],
   notas:['Pisac y Ollantaytambo entran en el Boleto Turístico',
          'Las ruinas de Ollantaytambo cierran sobre las 17:00: llegar antes de las 15:00']},
+ {t:'Catarata de Perolniyoc',d:'Jue 22 abr',a:2870,
+  plan:['Día de naturaleza: caminata a la catarata de Perolniyoc, una cascada de unos 100 m entre montañas',
+        'Por la mañana vamos en taxi o colectivo hasta la comunidad de Socma, donde empieza el camino',
+        'Subida a nuestro ritmo, unas 2 h, con vistas del Valle Sagrado',
+        'La catarata y, al lado, las ruinas incas de Raqaypata',
+        'Bajada y vuelta a Ollantaytambo para comer',
+        'Por la tarde, si nos quedan fuerzas, subimos a Pinkuylluna: los almacenes incas de la montaña de enfrente, gratis y con vistas del pueblo (1 h ida y vuelta)',
+        'Cena tranquila y a dormir pronto, que mañana es Machu Picchu'],
+  tr:['Taxi o colectivo Ollantaytambo ↔ Socma (se puede pedir al alojamiento)',
+      'A pie hasta la catarata'],
+  st:['Mismo alojamiento de Ollantaytambo (3ª noche)'],
+  notas:['La comunidad cobra una pequeña entrada: llevar efectivo',
+         'Llevar agua, algo de comer, crema solar y calzado de montaña',
+         'Se sube por encima de los 3.500 m: ir despacio',
+         'Si un día vamos cansados, se puede cambiar por un día tranquilo en el pueblo']},
  {t:'Tren y Machu Picchu',d:'Vie 23 abr',a:2040,
   plan:['Hoy no madrugamos: desayuno tranquilo en Ollantaytambo',
         'Vamos andando a la estación y cogemos el tren a Aguas Calientes de las 10:32 (llega a las 12:11)',
@@ -661,7 +676,7 @@ const dias3=[
 
 
 /* ==================== FASE 4 ==================== */
-const fase4={nombre:'Fase 4 · Cusco sin prisas y Lima',fechas:'25 abril – 2 mayo',ruta:'Cusco a pie: laguna Humantay, Templo de la Luna, Valle Sur y la caminata de Chinchero; un día en Lima y vuelta a casa'};
+const fase4={nombre:'Fase 4 · Cusco sin prisas y Lima',fechas:'25 abril – 2 mayo',ruta:'Cusco a pie: laguna Humantay, Templo de la Luna, la ruta de los templos y la caminata de Chinchero; un día en Lima y vuelta a casa'};
 
 const dias4=[
  {t:'Día libre en Cusco',d:'Dom 25 abr',a:3400,
@@ -698,18 +713,18 @@ const dias4=[
   notas:['Es gratis: no hace falta boleto',
          'Bajar antes de que oscurezca y no ir con cosas de valor',
          'Llevar agua, comida para el picnic y crema solar']},
- {t:'Valle Sur: Tipón, Pikillacta y la laguna de Huacarpay',d:'Mié 28 abr',a:3400,
-  plan:['Colectivo barato desde Cusco hasta Tipón (unos 40 min)',
-        'Subimos andando a Tipón: andenes y canales de agua incas que todavía funcionan',
-        'Comemos en el pueblo de Tipón, famoso por el cuy al horno (si te atreves)',
-        'Pikillacta: una ciudad enorme anterior a los incas',
-        'Paseo junto a la laguna de Huacarpay, llena de aves',
-        'Colectivo de vuelta a Cusco'],
-  tr:['Colectivo Cusco ↔ Valle Sur (pocos soles; sale de la avenida de la Cultura)',
-      'Taxi corto o colectivo entre Tipón y Pikillacta'],
+ {t:'Ruta de los templos incas',d:'Mié 28 abr',a:3400,
+  plan:['Hacia las 9:30 cogemos un taxi hasta Tambomachay, la parte más alta (unos 15 min)',
+        "Bajamos andando hasta Cusco pasando por los templos: Tambomachay → Puka Pukara → Q'enqo → Sacsayhuamán (unas 3 h, casi todo de bajada)",
+        'Picnic con vistas en Sacsayhuamán',
+        'Vemos el atardecer desde el Cristo Blanco, con todo Cusco a nuestros pies',
+        'Bajamos a San Blas por las escaleras'],
+  tr:['Taxi de subida a Tambomachay', 'A pie de vuelta a Cusco'],
   st:['Mismo hotel de Cusco'],
-  notas:['Tipón y Pikillacta entran en el Boleto Turístico integral',
-         'Día de mucho andar pero sin cuestas fuertes, salvo la subida a Tipón']},
+  notas:['Entramos en los 4 templos con el Boleto Turístico que compramos en Moray (en cada entrada nos lo marcan). El Cristo Blanco es gratis',
+         'Los templos cierran sobre las 17:00–17:30',
+         'Llevamos los pasaportes, que el Boleto va a nombre de cada uno, y algo de efectivo por si no aceptan tarjeta',
+         'Llevamos agua, crema solar, gorra y algo de comer']},
  {t:'Caminata Chinchero → Urquillos',d:'Jue 29 abr',a:3400,
   plan:['Colectivo de Cusco a Chinchero (unos 40 min)',
         'Vemos Chinchero: la iglesia colonial, las ruinas incas y las tejedoras',
@@ -770,22 +785,23 @@ const reservar={
  4:[['Scooter para el lun 5 en Playa Roja Tours, unos 30 $','antes']],
  5:[['Bus Cruz del Sur Paracas → Nazca (revisar horas)','antes'],
     ['Alojamiento en Nazca: Nasca Travel One Hostel, habitación privada, 19 € (1 noche: 6)','antes','hecho']],
- 6:[['Vuelo sobre las líneas de Nazca (reservar allí al llegar, el mar 6)','alli'],
+ 6:[['Vuelo sobre las líneas de Nazca, mié 7 a primera hora: lo gestiona el hostel, 80 $ por persona + 77 soles por persona allí','antes'],
     ['Bus nocturno Nazca → Arequipa, Cruz del Sur de las 22:00 en asiento cama (cruzdelsur.com.pe), mié 7 por la noche. Asientos arriba y delante','antes']],
- 7:[['Alojamiento en Arequipa (4 noches: 8, 9, 10 y 11): Casa de Isabel o Econunay, POR DECIDIR','antes']],
- 9:[['Tour Ruta del Sillar, sáb 10 por la mañana (GetYourGuide, desde 8 €)','antes']],
- 10:[['Tour de 2 días al Colca con final en Puno (GetYourGuide), para el lun 12','ya']],
- 11:[['Hotel en Chivay (1 noche, NO va incluido en el tour): céntrico y con calefacción','antes'],
+ 7:[['Alojamiento en Arequipa: Le Foyer Arequipa, 4 noches (8 al 12), con desayuno y cancelación gratis, 175 €','antes','hecho']],
+ 9:[['Tour Ruta del Sillar, sáb 10 por la mañana (GetYourGuide, desde 8 €)','antes'],
+    ['Clase de Pisco Sour en el Sunset Rooftop Bar, sáb 10 de 15:00 a 16:00 (50 soles por persona + IGV)','antes']],
+ 10:[['Tour de 2 días del Colca de Arequipa a Puno (GetYourGuide), lun 12 a las 7:40, recogida en Le Foyer: 176,54 € los dos, cancelación gratis hasta el 11 abr','ya','hecho']],
+ 11:[['Hotel en Chivay (1 noche, NO va incluido en el tour), dentro del pueblo: Sierra Alta Colca, 34 € con desayuno','antes','hecho'],
      ['Llevar efectivo: Boleto Turístico del Colca (70 soles extranjeros, 40 latinoamericanos)','antes']],
  12:[['Alojamiento en Puno: noches del 13, 14 y 16 (la del 15 dormimos en Amantaní). Que nos guarden las mochilas grandes','antes']],
  14:[['Tour de 2 días Uros + Amantaní + Taquile con noche en casa de una familia, jue 15 y vie 16 (<a href="https://www.getyourguide.com/es-es/puno-l32157/desde-puno-tour-de-2-dias-a-las-islas-de-los-uros-amantani-y-taquile-t387995/?date_from=2027-04-15" target="_blank" rel="noopener">GetYourGuide</a>)','ya']],
  16:[['Bus turístico Puno → Cusco (sáb 17)','ya'],
-     ['Hotel en Cusco: noches del 17 al 20 y del 24 al 29 (el mismo), que nos guarde las mochilas del 21 al 24','ya']],
+     ['Hotel en Cusco: noches del 17 al 19 y del 24 al 29 (el mismo, 9 noches), que nos guarde las mochilas del 20 al 24','ya']],
  17:[['Restaurante especial para la cena de cumpleaños','antes']],
  18:[['Free walking tour (sin reserva, se paga con propina)','alli'],
-     ['Boleto Turístico del Cusco integral (se compra allí, pero el mar 20 en Tambomachay)','alli']],
- 20:[['Tour de cuatrimotos Moray + Maras (que nos deje en el Valle)','antes'],
-     ['Alojamiento en Ollantaytambo (2 noches: 21 y 22)','ya']],
+     ['Boleto Turístico del Cusco integral (se compra allí, el mar 20 en Moray)','alli']],
+ 19:[['Tour de cuatrimotos Moray + Maras, mar 20 (que nos deje en el Valle)','antes'],
+     ['Alojamiento en Ollantaytambo (3 noches: 20, 21 y 22)','ya']],
  22:[['Entradas Machu Picchu: viernes 23, Circuito 2, Ruta 2-A, a las 13:00 o 14:00 (tuboleto.cultura.pe, salen el sábado 19 de diciembre a las 18:00 hora de España)','ya'],
      ['Tren Ollantaytambo → Aguas Calientes, solo ida: PeruRail Expedition vie 23 a las 10:32, unos 75 $ por persona (perurail.com), después de comprar las entradas','ya'],
      ['Bus de subida y bajada a Machu Picchu','antes'],
@@ -806,18 +822,18 @@ const alojamientos=[
  [2,'Paracas','3 → 6 abr','3 noches','Atenas Backpacker','ok'],
  [5,'Nazca','6 → 7 abr','1 noche','Nasca Travel One Hostel','ok'],
  [6,'Bus a Arequipa','7 → 8 abr','en el bus','Bus nocturno Cruz del Sur (falta comprarlo)','bus'],
- [7,'Arequipa','8 → 12 abr','4 noches','Casa de Isabel o Econunay','dec'],
- [11,'Chivay','12 → 13 abr','1 noche','Hotel céntrico con calefacción','bus'],
+ [7,'Arequipa','8 → 12 abr','4 noches','Le Foyer Arequipa: 175 € (43,75 € la noche), con desayuno','ok'],
+ [11,'Chivay','12 → 13 abr','1 noche','Sierra Alta Colca (34 €, con desayuno)','ok'],
  [12,'Puno','13 → 15 abr','2 noches','Por buscar (el mismo para la noche del 16)','bus'],
  [14,'Amantaní','15 → 16 abr','1 noche','Casa de una familia local','inc'],
  [15,'Puno','16 → 17 abr','1 noche','El mismo hotel de Puno','bus'],
- [16,'Cusco','17 → 21 abr','4 noches','Quechua Plaza: esperando su respuesta','dec'],
- [20,'Ollantaytambo','21 → 23 abr','2 noches','Idea: Casa Patacalle','dec'],
+ [16,'Cusco','17 → 20 abr','3 noches','Lo eliges tú (el mismo para la vuelta)','dec'],
+ [19,'Ollantaytambo','20 → 23 abr','3 noches','Idea: Casa Patacalle','dec'],
  [22,'Aguas Calientes','23 → 24 abr','1 noche','Por buscar','bus'],
  [23,'Cusco','24 → 30 abr','6 noches','El mismo hotel de Cusco','dec'],
  [29,'Lima','30 abr → 2 may','2 noches','Hotel en Miraflores','bus']
 ];
-const estados={ok:'Reservado',dec:'Por decidir',bus:'Por buscar',inc:'Va con el tour'};
+const estados={ok:'Reservado',ele:'Elegido, falta reservar',dec:'Por decidir',bus:'Por buscar',inc:'Va con el tour'};
 
 const hitos=[
  ['2026-12-19','Sáb 19 dic · 18:00 hora de España (12:00 en Perú)','Comprar las entradas de Machu Picchu!!',
@@ -852,6 +868,7 @@ const preparar=[
 /* EFECTIVO para entradas, cada uno, en soles */
 const efectivo=[
  ['Entrada a la Reserva de Paracas','11'],
+ ['Extra del vuelo sobre las líneas de Nazca (tasas)','77'],
  ['Boleto Turístico del Colca','70 (¿40 para ti? jiji)'],
  ['Termas de Chivay','unos 15'],
  ['Entradas de la Ruta del Sol (Pucará, Raqchi y Andahuaylillas)','53'],
@@ -875,15 +892,9 @@ const fotosDe=d=>(d.fotos||[]).map(f=>Array.isArray(f)?f:[f,'']);
 
 /* Menú */
 document.getElementById('stays2').innerHTML=alojamientos.map(([i,l,f,n,nom,e])=>`<li><a href="#dia-${i}"><b>${l}</b><span class="f">${f} · ${n}</span><span class="nm">${nom}</span><span class="st ${e}">${estados[e]||e}</span></a></li>`).join('');
-document.getElementById('phnav').innerHTML='<a href="#proximo">Lo próximo</a><a href="#dormir">Dónde dormimos</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
+document.getElementById('phnav').innerHTML='<a href="#dormir">Dónde dormimos</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
 
-/* Lo próximo */
-(()=>{const hoy=new Date();hoy.setHours(0,0,0,0);let sig=false;
- document.getElementById('hitos').innerHTML=hitos.map(([f,cu,t,det])=>{
-  const [y,m,d]=f.split('-').map(Number);const dif=Math.round((new Date(y,m-1,d)-hoy)/864e5);
-  let cls='',tag='';
-  if(dif<0)cls='pas';else if(!sig){sig=true;cls='sig';tag=dif===0?'¡Hoy!':dif===1?'Mañana':`Faltan ${dif} días`;}
-  return `<li class="${cls}"><span class="cu">${cu}</span><div><h3>${t}${tag?`<span class="tag">${tag}</span>`:''}</h3>${det?`<p>${det}</p>`:''}</div></li>`;}).join('');})();
+
 
 /* Casillas guardadas en este navegador */
 const guarda=(f,d)=>{try{return f()}catch(e){return d}};
