@@ -109,6 +109,10 @@ a{color:var(--f3)}
 .cash td{padding:9px 2px;border-top:1px solid var(--linea);vertical-align:top}
 .cash td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:16px}
 .cash tr.tot td{border-top:2px solid var(--tinta);font-size:17px}
+.gasto{max-width:980px;margin-top:28px}
+.gasto h3{margin:0 0 4px}
+.cash tr.med td{border-top:0;padding-top:2px;color:var(--suave);font-size:15px}
+.cash tr.med td:last-child{color:var(--tinta)}
 
 /* ===== Dedicatoria de cumpleaños ===== */
 .dedi{grid-column:1/-1;margin:0;padding:18px 22px;border-radius:14px;background:#fdf3f7;border-left:6px solid var(--c);font-size:clamp(19px,2.2vw,23px);line-height:1.35;font-style:italic;font-weight:500}
@@ -268,6 +272,11 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
   <p class="cap2">Todo el viaje de un vistazo. Pulsa una fila para abrir ese día.</p>
   <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st ele">Elegido, falta reservar</span></span><span><span class="st dec">Por decidir</span></span><span><span class="st bus">Por buscar</span></span><span><span class="st inc">Va con el tour</span></span></div>
   <ol class="stays2" id="stays2"></ol>
+  <div class="gasto">
+    <h3>Lo que nos cuesta dormir</h3>
+    <p class="cap2">Precio total de cada sitio, para los dos. La noche en Amantaní va incluida en el tour y Lima aún está por reservar.</p>
+    <table class="cash" id="gasto"></table>
+  </div>
 </section>
 
 <nav class="phnav" aria-label="Secciones"><div class="wrap" id="phnav"></div></nav>
@@ -561,7 +570,8 @@ const dias2=[
       'Bus turístico Inka Express Puno → Cusco: COMPRADO, 105 $ los dos. Sale a las 6:10 y llega hacia las 17:30',
       'Hay que estar en la terminal de Puno (Jr. Primero de Mayo 703) a las 5:40',
       'Taxi de la terminal de Cusco al hotel'],
-  st:['Hotel en Cusco: PENDIENTE (el mismo para las noches del 17 al 19 y del 24 al 29)'],
+  st:['Posada San Blas (noches del 17, 18 y 19): RESERVADO, 175 € las 3 noches. Calle Siete Angelitos 643, en San Blas, a 7 minutos andando de la Plaza de Armas',
+      'Volvemos al mismo hotel del 24 al 30 (también reservado). Nos guardan las mochilas grandes del 20 al 24'],
   notas:['Las entradas no van incluidas: llevar 53 soles por persona en efectivo (Pucará, Raqchi y Andahuaylillas)',
          'Ir abrigados: en La Raya hace mucho frío',
          'La noche antes, dejar las mochilas preparadas y pedir el taxi en el hotel de Puno']}
@@ -585,7 +595,7 @@ const dias3=[
         'Vemos el atardecer desde el mirador de San Cristóbal',
         'Y por la noche, cena especial con vistas a la Plaza de Armas iluminada'],
   tr:['Todo a pie por el centro'],
-  st:['Mismo hotel de Cusco'],
+  st:['Posada San Blas'],
   notas:['La cena déjamela a mí']},
  
  {t:'Cusco a pie',d:'Lun 19 abr',a:3400,
@@ -595,7 +605,7 @@ const dias3=[
         'Por la tarde vamos a Qoricancha, el templo inca del Sol',
         'Cena por San Blas'],
   tr:['Todo a pie por el centro'],
-  st:['Mismo hotel de Cusco'],
+  st:['Posada San Blas'],
   notas:['Ya estaremos aclimatados después de Puno',
          'Si acabamos cansados, por la tarde nos damos un masaje: en el centro hay muchos sitios y son baratos',
          'Con el Boleto Turístico entramos en Sacsayhuamán, Pisac, Ollantaytambo, Moray y más',
@@ -609,7 +619,7 @@ const dias3=[
         'Taxi hasta Ollantaytambo (unos 30 min), dejamos las cosas y paseo al atardecer por sus calles incas'],
   tr:['Tour de cuatrimotos con recogida en Cusco',
       'Taxi hasta Ollantaytambo'],
-  st:['Alojamiento en Ollantaytambo (3 noches: 20, 21 y 22)'],
+  st:['Casa Patacalle (noches del 20, 21 y 22): RESERVADO, 91 € las 3 noches, con desayuno. En la parte antigua del pueblo, a unos 15 minutos andando de la estación'],
   notas:['Mochila pequeña para 5 días: Ollantaytambo (3 noches), Aguas Calientes (1) y la caminata',
          'Si en Moray no venden el Boleto integral, lo compramos el lunes 19 en la oficina de COSITUC de Cusco',
          'Moray entra en el Boleto Turístico. Las Salineras se pagan aparte: 20 soles en efectivo',
@@ -624,7 +634,7 @@ const dias3=[
         'Cena tranquila en el pueblo'],
   tr:['Colectivo o taxi Ollantaytambo ↔ Pisac (pasando por Urubamba)',
       'Las ruinas de Ollantaytambo, a pie desde el alojamiento'],
-  st:['Mismo alojamiento de Ollantaytambo (2ª noche)'],
+  st:['Casa Patacalle (2ª noche)'],
   notas:['Pisac y Ollantaytambo entran en el Boleto Turístico',
          'Las ruinas de Ollantaytambo cierran sobre las 17:00: llegar antes de las 15:00']},
  {t:'Catarata de Perolniyoc',d:'Jue 22 abr',a:2870,
@@ -637,32 +647,32 @@ const dias3=[
         'Cena tranquila y a dormir pronto, que mañana es Machu Picchu'],
   tr:['Taxi o colectivo Ollantaytambo ↔ Socma (se puede pedir al alojamiento)',
       'A pie hasta la catarata'],
-  st:['Mismo alojamiento de Ollantaytambo (3ª noche)'],
+  st:['Casa Patacalle (3ª noche)'],
   notas:['La comunidad cobra una pequeña entrada: llevar efectivo',
          'Llevar agua, algo de comer, crema solar y calzado de montaña',
          'Se sube por encima de los 3.500 m: ir despacio',
          'Si un día vamos cansados, se puede cambiar por un día tranquilo en el pueblo']},
  {t:'Tren y Machu Picchu',d:'Vie 23 abr',a:2040,
   plan:['Hoy no madrugamos: desayuno tranquilo en Ollantaytambo',
-        'Vamos andando a la estación y cogemos el tren a Aguas Calientes de las 10:32 (llega a las 12:11)',
+        'Vamos andando a la estación y cogemos un tren a Aguas Calientes de entre las 8:00 y las 9:00 (tarda 1 hora y media)',
         'Dejamos la mochila en el alojamiento y comemos algo',
         'Subimos en bus a Machu Picchu (unos 25 min)',
-        'Machu Picchu por la tarde: Circuito 2, Ruta 2-A, con entrada a las 13:00 o las 14:00',
+        'Machu Picchu: Circuito 2, Ruta 2-A, con entrada a las 13:00',
         'Por la tarde hay menos gente y la luz es muy bonita para las fotos',
         'Bajamos en bus y, si nos quedan fuerzas, nos damos un baño en las aguas termales del pueblo',
         'Cena para celebrar que hemos estado en Machu Picchu'],
   tr:[      'Tren Ollantaytambo → Aguas Calientes, solo ida (PeruRail Expedition o Inca Rail Voyager, los más baratos)',
       'Bus Aguas Calientes ↔ Machu Picchu (subida y bajada)'],
-  st:['Alojamiento en Aguas Calientes (1 noche)'],
+  st:['Machupicchu Guest House (noche del 23): RESERVADO, 39 € con desayuno y cancelación gratis. A 150 m del centro del pueblo'],
   notas:['Las entradas, en tuboleto.cultura.pe: al final NO salen el 15! Las de abril salen el sábado 19 de diciembre a las 18:00 hora de España (12:00 en Perú)',
          'Ya no se pueden reservar sin pagar: hay 15 minutos para pagar, así que tenemos que tener la cuenta hecha y los datos de los pasaportes a mano',
          'En 2027 cuestan 163 soles cada uno',
-         'Mejor a las 14:00: el tren llega a las 12:11 y a las 13:00 vamos muy justos',
-         'Entrada para el viernes 23, Circuito 2, a las 13:00 o las 14:00',
+         'Entrada para el viernes 23, Circuito 2, a las 13:00. Si no hay, a las 12:00 o las 14:00',
+         'Llegamos a Aguas Calientes con unas 2 horas de margen para el bus de subida',
          'Llevamos el pasaporte: lo piden en la entrada',
          'El bus de subida y bajada lo compramos antes o nada más llegar, que suele haber cola',
          'En el tren solo dejan llevar una mochila pequeña: las grandes siguen en Cusco',
-         'Tren PeruRail Expedition 10:32, unos 75 $ por persona: comprarlo después de tener las entradas'],
+         'Tren PeruRail Expedition o Inca Rail de entre las 8:00 y las 9:00, unos 75 $ por persona: comprarlo después de tener las entradas'],
   fotos:[['https://rhyvjkvnrn-ux.github.io/Peru2027/fondo.jpg?v=2','Machu Picchu entre las nubes']]},
  {t:'Caminata a Hidroeléctrica → Cusco',d:'Sáb 24 abr',a:3400,
   plan:['Nos levantamos sin alarma y desayunamos tranquilos',
@@ -673,7 +683,7 @@ const dias3=[
         'Recogemos las mochilas grandes, cena rápida y a dormir'],
   tr:['A pie: Aguas Calientes → Hidroeléctrica',
       'Furgoneta Hidroeléctrica → Cusco (solo vuelta)'],
-  st:['Volvemos al mismo hotel de Cusco y recogemos las mochilas grandes'],
+  st:['Posada San Blas (noches del 24 al 29): RESERVADO, 320 € las 6 noches. Recogemos las mochilas grandes'],
   notas:['Llevar agua, algo de comer y repelente para la caminata',
          'Estar en Hidroeléctrica antes de las 14:15 para no perder la furgoneta']}
 ];
@@ -691,7 +701,7 @@ const dias4=[
         'Por la noche vamos al espectáculo de danzas andinas en el Centro Qosqo de Arte Nativo (entra en el Boleto Turístico)',
         'Cena tranquila y a dormir pronto, que mañana madrugamos'],
   tr:['A pie por Cusco'],
-  st:['Mismo hotel de Cusco'],
+  st:['Posada San Blas'],
   notas:['Confirmar la recogida de Humantay de mañana']},
  {t:'Laguna Humantay',d:'Lun 26 abr',a:3400,
   plan:['Nos recogen en el hotel entre las 4:00 y las 5:00',
@@ -701,7 +711,7 @@ const dias4=[
         'Comida y vuelta a Cusco hacia las 17:00–18:00',
         'Cena pronto y a dormir'],
   tr:['Furgoneta del tour (recogida en el hotel)'],
-  st:['Mismo hotel de Cusco'],
+  st:['Posada San Blas'],
   notas:['Tour de unos 20 € por persona: mirar si incluye desayuno, comida y la entrada',
          'Se sube a 4.200 m: ir despacio y beber agua (si cuesta mucho, se puede subir a caballo)',
          'Llevar abrigo, gorro, crema solar y efectivo']},
@@ -713,7 +723,7 @@ const dias4=[
         'Picnic con vistas en el campo',
         'Bajamos a Cusco por la tarde, unas 3–4 h en total y gratis'],
   tr:['A pie desde el hotel (o taxi de subida si vamos cansados)'],
-  st:['Mismo hotel de Cusco'],
+  st:['Posada San Blas'],
   notas:['Es gratis: no hace falta boleto',
          'Bajar antes de que oscurezca y no ir con cosas de valor',
          'Llevar agua, comida para el picnic y crema solar']},
@@ -724,7 +734,7 @@ const dias4=[
         'Vemos el atardecer desde el Cristo Blanco, con todo Cusco a nuestros pies',
         'Bajamos a San Blas por las escaleras'],
   tr:['Taxi de subida a Tambomachay', 'A pie de vuelta a Cusco'],
-  st:['Mismo hotel de Cusco'],
+  st:['Posada San Blas'],
   notas:['Entramos en los 4 templos con el Boleto Turístico que compramos en Moray (en cada entrada nos lo marcan). El Cristo Blanco es gratis',
          'Los templos cierran sobre las 17:00–17:30',
          'Llevamos los pasaportes, que el Boleto va a nombre de cada uno, y algo de efectivo por si no aceptan tarjeta',
@@ -739,7 +749,7 @@ const dias4=[
   tr:['Colectivo Cusco → Chinchero',
       'A pie: Chinchero → Urquillos',
       'Colectivo Urquillos → Urubamba → Cusco'],
-  st:['Mismo hotel de Cusco (última noche)'],
+  st:['Posada San Blas (última noche)'],
   notas:['Chinchero entra en el Boleto Turístico integral, y hoy es el último día que nos vale',
          'Calzado cómodo: es bajada con piedras',
          'Preparar las mochilas para el vuelo de mañana']},
@@ -803,18 +813,20 @@ const reservar={
  14:[['Tour de 2 días Uros + Amantaní + Taquile con noche en casa de una familia, jue 15 y vie 16 (<a href="https://www.getyourguide.com/es-es/puno-l32157/desde-puno-tour-de-2-dias-a-las-islas-de-los-uros-amantani-y-taquile-t387995/?date_from=2027-04-15" target="_blank" rel="noopener">GetYourGuide</a>): 60,39 € por persona','ya','hecho'],
      ['Si el día antes no nos han escrito, confirmar con la agencia la hora de recogida en la Plaza de Armas','alli']],
  16:[['Inka Express Puno → Cusco, sáb 17 a las 6:10 (estar a las 5:40): 105 $ los dos','ya','hecho'],
-     ['Hotel en Cusco: noches del 17 al 19 y del 24 al 29 (el mismo, 9 noches), que nos guarde las mochilas del 20 al 24','ya']],
+     ['Posada San Blas, noches del 17 al 19: 175 €','ya','hecho'],
+     ['Posada San Blas, noches del 24 al 29: 320 €','ya','hecho'],
+     ['Pedir en la Posada San Blas que nos guarden las mochilas grandes del 20 al 24','alli']],
  17:[['Restaurante especial para la cena de cumpleaños','antes']],
  18:[['Free walking tour (sin reserva, se paga con propina)','alli'],
      ['Boleto Turístico del Cusco integral (se compra allí, el mar 20 en Moray)','alli']],
  19:[['Tour de cuatrimotos Moray + Maras, mar 20 (que nos deje en el Valle)','antes'],
-     ['Alojamiento en Ollantaytambo (3 noches: 20, 21 y 22)','ya']],
- 22:[['Entradas Machu Picchu: viernes 23, Circuito 2, Ruta 2-A, a las 13:00 o 14:00 (tuboleto.cultura.pe, salen el sábado 19 de diciembre a las 18:00 hora de España)','ya'],
-     ['Tren Ollantaytambo → Aguas Calientes, solo ida: PeruRail Expedition vie 23 a las 10:32, unos 75 $ por persona (perurail.com), después de comprar las entradas','ya'],
+     ['Casa Patacalle, Ollantaytambo, noches del 20 al 22: 91 €','ya','hecho']],
+ 22:[['Entradas Machu Picchu: viernes 23, Circuito 2, Ruta 2-A, a las 13:00 (tuboleto.cultura.pe, salen el sábado 19 de diciembre a las 18:00 hora de España)','ya'],
+     ['Tren Ollantaytambo → Aguas Calientes, solo ida: PeruRail Expedition o Inca Rail, vie 23 entre las 8:00 y las 9:00, unos 75 $ por persona (perurail.com), después de comprar las entradas','ya'],
      ['Bus de subida y bajada a Machu Picchu','antes'],
-     ['Alojamiento en Aguas Calientes (1 noche)','ya']],
+     ['Machupicchu Guest House, Aguas Calientes, noche del 23: 39 €','ya','hecho']],
  23:[['Furgoneta Hidroeléctrica → Cusco (sáb 24, salida 14:40)','antes'],
-     ['Mismo hotel de Cusco (noche del 24), donde guardamos las mochilas','ya']],
+     ['Posada San Blas (noche del 24), donde guardamos las mochilas','ya','hecho']],
  25:[['Tour Laguna Humantay (unos 20 € por persona, recogida 4:00–5:00)','antes']],
  29:[['Vuelo Cusco → Lima (vie 30) a mediodía','ya'],
      ['Hotel en Miraflores, Lima: 2 noches (30 y 1)','ya']],
@@ -834,19 +846,19 @@ const alojamientos=[
  [12,'Puno','13 → 15 abr','2 noches','Utasa Inn Titicaca · 23,50 € la noche (47 € en total)','ok'],
  [14,'Amantaní','15 → 16 abr','1 noche','Casa de una familia local','inc'],
  [15,'Puno','16 → 17 abr','1 noche','Utasa Inn Titicaca · 24 € la noche, con desayuno','ok'],
- [16,'Cusco','17 → 20 abr','3 noches','Lo eliges tú (el mismo para la vuelta)','dec'],
- [19,'Ollantaytambo','20 → 23 abr','3 noches','Idea: Casa Patacalle','dec'],
- [22,'Aguas Calientes','23 → 24 abr','1 noche','Por buscar','bus'],
- [23,'Cusco','24 → 30 abr','6 noches','El mismo hotel de Cusco','dec'],
+ [16,'Cusco','17 → 20 abr','3 noches','Posada San Blas · 58,33 € la noche (175 € en total)','ok'],
+ [19,'Ollantaytambo','20 → 23 abr','3 noches','Casa Patacalle · 30,33 € la noche (91 € en total, con desayuno)','ok'],
+ [22,'Aguas Calientes','23 → 24 abr','1 noche','Machupicchu Guest House · 39 € la noche, con desayuno','ok'],
+ [23,'Cusco','24 → 30 abr','6 noches','Posada San Blas · 53,33 € la noche (320 € en total)','ok'],
  [29,'Lima','30 abr → 2 may','2 noches','Hotel en Miraflores','bus']
 ];
 const estados={ok:'Reservado',ele:'Elegido, falta reservar',dec:'Por decidir',bus:'Por buscar',inc:'Va con el tour'};
 
 const hitos=[
  ['2026-12-19','Sáb 19 dic · 18:00 hora de España (12:00 en Perú)','Comprar las entradas de Machu Picchu!!',
-  'Ese día salen las del 16 al 30 de abril. Las queremos para el vie 23, Circuito 2, Ruta 2-A, a las 14:00. Solo hay 15 minutos para pagar, así que hay que tener la cuenta de <a href="https://tuboleto.cultura.pe/llaqta_machupicchu" target="_blank" rel="noopener">TuBoleto</a> hecha y los pasaportes a mano. 163 soles cada uno'],
+  'Ese día salen las del 16 al 30 de abril. Las queremos para el vie 23, Circuito 2, Ruta 2-A, a las 13:00. Solo hay 15 minutos para pagar, así que hay que tener la cuenta de <a href="https://tuboleto.cultura.pe/llaqta_machupicchu" target="_blank" rel="noopener">TuBoleto</a> hecha y los pasaportes a mano. 163 soles cada uno'],
  ['2026-12-21','Justo después','Tren y alojamiento en Aguas Calientes',
-  'Tren PeruRail de las 10:32 del vie 23 desde Ollantaytambo, y la noche del 23 en Aguas Calientes'],
+  'Tren PeruRail del vie 23 desde Ollantaytambo, de entre las 8:00 y las 9:00, y la noche del 23 en Aguas Calientes'],
  ['2027-01-15','Diciembre y enero','Los alojamientos que ya tenemos claros y el vuelo Cusco → Lima',
   'Cusco (10 noches en el mismo), Ollantaytambo y Miraflores. Y el vuelo del vie 30'],
  ['2027-02-15','Enero y febrero','Los tours con fecha fija',
@@ -898,6 +910,27 @@ const partes=nombre=>{const m=nombre.match(/^\s*Fase\s*(\d+)\s*·\s*(.*)$/);retu
 const fotosDe=d=>(d.fotos||[]).map(f=>Array.isArray(f)?f:[f,'']);
 
 /* Menú */
+const gastoNoches=[
+ ['Lima','2 → 3 abr',1,35],
+ ['Paracas','3 → 6 abr',3,58],
+ ['Nazca','6 → 7 abr',1,19],
+ ['Bus nocturno a Arequipa','7 → 8 abr',1,87],
+ ['Arequipa','8 → 12 abr',4,175],
+ ['Chivay','12 → 13 abr',1,34],
+ ['Puno','13 → 15 abr',2,47],
+ ['Puno','16 → 17 abr',1,24],
+ ['Cusco','17 → 20 abr',3,175],
+ ['Ollantaytambo','20 → 23 abr',3,91],
+ ['Aguas Calientes','23 → 24 abr',1,39],
+ ['Cusco','24 → 30 abr',6,320]];
+(function(){
+ const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:'always'})+' €';
+ const N=gastoNoches.reduce((a,x)=>a+x[2],0), T=gastoNoches.reduce((a,x)=>a+x[3],0);
+ document.getElementById('gasto').innerHTML=gastoNoches.map(([l,f,n,t])=>`<tr><td>${l} <span class="f" style="color:var(--suave);font-size:14px">· ${f} · ${n} ${n>1?'noches':'noche'}</span></td><td>${eur(t)}</td></tr>`).join('')
+  +`<tr class="tot"><td>Total: ${N} noches</td><td>${eur(T)}</td></tr>`
+  +`<tr class="med"><td>Media por noche, los dos</td><td>${eur(Math.round(T/N*100)/100)}</td></tr>`
+  +`<tr class="med"><td>Media por noche, cada uno</td><td>${eur(Math.round(T/N/2*100)/100)}</td></tr>`;
+})();
 document.getElementById('stays2').innerHTML=alojamientos.map(([i,l,f,n,nom,e])=>`<li><a href="#dia-${i}"><b>${l}</b><span class="f">${f} · ${n}</span><span class="nm">${nom}</span><span class="st ${e}">${estados[e]||e}</span></a></li>`).join('');
 document.getElementById('phnav').innerHTML='<a href="#dormir">Dónde dormimos</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
 
