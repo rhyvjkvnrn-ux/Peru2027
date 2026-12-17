@@ -336,7 +336,7 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
 <section class="wrap dormir" id="tours">
   <h2>Tours</h2>
   <p class="cap2">Todos los tours del viaje por días, con el precio para los dos. Pulsa para abrirlo.</p>
-  <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st bus">Por reservar</span></span><span><span class="st ele">Por confirmar</span></span><span><span class="st inc">Se paga allí</span></span></div>
+  <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st bus">Por reservar</span></span><span><span class="st ele">Por confirmar</span></span><span><span class="st inc">Se paga allí</span></span><span><span class="st dec">Por decidir</span></span></div>
   <details class="tourbox"><summary id="toursS">Ver todos los tours</summary>
   <table class="cash tours" id="toursT"></table>
   </details>
@@ -799,15 +799,20 @@ const dias4=[
   notas:['Es gratis: no hace falta boleto',
          'Bajar antes de que oscurezca y no ir con cosas de valor',
          'Llevar agua, comida para el picnic y crema solar']},
- {t:'Ruta de los templos incas',d:'Mié 28 abr',a:3400,
-  plan:['Hacia las 9:30 cogemos un taxi hasta Tambomachay, la parte más alta (unos 15 min)',
+ {t:'Propuesta: templos incas o montaña de colores',d:'Mié 28 abr',a:3400,
+  plan:['Es una propuesta: ¿vamos a una montaña de colores o no? Lo debatimos y elegimos una de las dos opciones',
+        '<b>Opción 1, ruta de los templos incas:</b> hacia las 9:30 cogemos un taxi hasta Tambomachay, la parte más alta (unos 15 min)',
         "Bajamos andando hasta Cusco pasando por los templos: Tambomachay → Puka Pukara → Q'enqo → Sacsayhuamán (unas 3 h, casi todo de bajada)",
-        'Picnic con vistas en Sacsayhuamán',
-        'Vemos el atardecer desde el Cristo Blanco, con todo Cusco a nuestros pies',
-        'Bajamos a San Blas por las escaleras'],
-  tr:['Taxi de subida a Tambomachay', 'A pie de vuelta a Cusco'],
+        'Picnic con vistas en Sacsayhuamán y atardecer desde el Cristo Blanco, con todo Cusco a nuestros pies',
+        '<b>Opción 2, montaña de colores de Palccoyo:</b> la alternativa tranquila a la famosa Vinicunca, con mucha menos gente',
+        'Tour de día completo desde Cusco: nos recogen entre las 4:00 y las 5:00, unas 3 horas de furgoneta y volvemos por la tarde',
+        'La caminata es fácil, de 30 a 60 minutos, hasta unos 4.900 m. Desayuno y comida incluidos',
+        'Unos 145 soles por persona, más la entrada (20 soles en efectivo)'],
+  tr:['Opción 1: taxi de subida a Tambomachay y a pie de vuelta a Cusco', 'Opción 2: furgoneta del tour a Palccoyo, con recogida en la Posada San Blas'],
   st:['Posada San Blas'],
-  notas:['Entramos en los 4 templos con el Boleto Turístico que compramos en Moray (en cada entrada nos lo marcan). El Cristo Blanco es gratis',
+  notas:['Si elegimos la montaña de colores, los templos los podemos ver el martes 27: están en la misma zona que el Templo de la Luna',
+         'Palccoyo es más fácil y con menos gente que Vinicunca, la famosa. Vinicunca tiene colores más intensos, pero hay que subir más (más de 5.000 m) y va llena',
+         'Entramos en los 4 templos con el Boleto Turístico que compramos en Moray (en cada entrada nos lo marcan). El Cristo Blanco es gratis',
          'Los templos cierran sobre las 17:00–17:30',
          'Llevamos los pasaportes, que el Boleto va a nombre de cada uno, y algo de efectivo por si no aceptan tarjeta',
          'Llevamos agua, crema solar, gorra y algo de comer']},
@@ -867,8 +872,7 @@ const reservar={
  3:[['Islas Ballestas (<a href="https://www.getyourguide.com/paracas-l32470/paracas-ballestas-islands-guided-boat-tour-t479944/" target="_blank" rel="noopener">GetYourGuide</a>), unos 17 $ por persona','antes']],
  5:[['Bus Cruz del Sur Paracas → Nazca','antes'],
     ['Nasca Travel One Hostel (noche del 6): 19 €','antes','hecho']],
- 6:[['Vuelo sobre las líneas de Nazca: lo gestiona el hostel, 80 $ por persona + 77 soles','antes'],
-    ['Bus nocturno Nasca → Arequipa, 22:00: 87 €','antes','hecho']],
+ 6:[['Bus nocturno Nasca → Arequipa, 22:00: 87 €','antes','hecho']],
  7:[['Le Foyer, Arequipa (noches del 8 al 11): 175 €','antes','hecho']],
  9:[['Ruta del Sillar (<a href="https://www.getyourguide.com/es-es/arequipa-l2859/desde-arequipa-caminata-por-la-ruta-del-sillar-t681383/?date_from=2027-04-10" target="_blank" rel="noopener">GetYourGuide</a>), 8 € por persona','antes']],
  11:[['Tour del Colca de 2 días: 176,54 €','ya','hecho'],
@@ -973,7 +977,7 @@ const gastoNoches=[
 const tours=[
  [3,'Dom 4 abr','Islas Ballestas',30,'bus','17 $ por persona','https://www.getyourguide.com/paracas-l32470/paracas-ballestas-islands-guided-boat-tour-t479944/'],
  [4,'Lun 5 abr','Scooter por la Reserva de Paracas',26,'inc','unos 30 $'],
- [6,'Mié 7 abr','Vuelo sobre las líneas de Nazca',175,'ele','80 $ por persona + 77 soles, lo gestiona el hostel'],
+ [6,'Mié 7 abr','Vuelo sobre las líneas de Nazca',175,'inc','80 $ por persona + 77 soles, lo reservamos allí con el hostel'],
  [9,'Sáb 10 abr','Ruta del Sillar',16,'bus','8 € por persona','https://www.getyourguide.com/es-es/arequipa-l2859/desde-arequipa-caminata-por-la-ruta-del-sillar-t681383/?date_from=2027-04-10'],
  [9,'Sáb 10 abr','Clase de Pisco Sour en Le Foyer',30,'inc','50 soles + IGV por persona'],
  [11,'Lun 12 y mar 13 abr','Cañón del Colca, 2 días con final en Puno',176.54,'ok'],
@@ -985,16 +989,17 @@ const tours=[
  [22,'Vie 23 abr','Tren Ollantaytambo → Aguas Calientes',130,'bus','unos 75 $ por persona'],
  [22,'Vie 23 abr','Bus de subida y bajada a Machu Picchu',40,'inc'],
  [23,'Sáb 24 abr','Furgoneta de Hidroeléctrica a Cusco',30,'inc'],
- [25,'Lun 26 abr','Laguna Humantay',44,'bus','22 € por persona','https://www.getyourguide.com/es-es/cuzco-l359/cusco-lago-humantay-con-desayuno-y-almuerzo-buffet-t306708/']];
+ [25,'Lun 26 abr','Laguna Humantay',44,'bus','22 € por persona','https://www.getyourguide.com/es-es/cuzco-l359/cusco-lago-humantay-con-desayuno-y-almuerzo-buffet-t306708/'],
+ [27,'Mié 28 abr','Montaña de colores de Palccoyo (propuesta)',75,'dec','unos 145 soles por persona, más la entrada']];
 (function(){
  const eur=n=>(n%1?'':'')+n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:'always'})+' €';
- const lab={ok:'Reservado',bus:'Por reservar',ele:'Por confirmar',inc:'Se paga allí'};
+ const lab={ok:'Reservado',bus:'Por reservar',ele:'Por confirmar',inc:'Se paga allí',dec:'Por decidir'};
  const sum=f=>Math.round(tours.filter(f).reduce((a,x)=>a+x[3],0)*100)/100;
- const opc=x=>/si nos apetece/.test(x[2]);
+ const opc=x=>/si nos apetece/.test(x[2])||x[4]==='dec';
  const rows=tours.map(([i,d,n,p,e,nota,url])=>`<tr><td><a href="#dia-${i}"><span class="d">${d}</span>${n}<span class="st ${e}">${lab[e]}</span></a>${nota?`<span class="d">${nota}</span>`:''}${url?`<a class="lk" href="${url}" target="_blank" rel="noopener">Ver en GetYourGuide</a>`:''}</td><td>${e==='ok'?'':'~'}${eur(p)}</td></tr>`).join('');
  const R=sum(x=>x[4]==='ok'), P=sum(x=>x[4]==='bus'||x[4]==='ele'), A=sum(x=>x[4]==='inc'&&!opc(x)), T=Math.round((R+P+A)*100)/100;
  document.getElementById('toursT').innerHTML=rows
-  +`<tr class="tot"><td>Total (sin Sillustani)</td><td>~${eur(Math.round(T))}</td></tr>`
+  +`<tr class="tot"><td>Total (sin los opcionales)</td><td>~${eur(Math.round(T))}</td></tr>`
   +`<tr class="med"><td>Ya reservado</td><td>${eur(R)}</td></tr>`
   +`<tr class="med"><td>Falta reservar o confirmar</td><td>~${eur(P)}</td></tr>`
   +`<tr class="med"><td>Se paga allí</td><td>~${eur(A)}</td></tr>`;
