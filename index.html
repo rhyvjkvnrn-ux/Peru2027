@@ -110,6 +110,8 @@ a{color:var(--f3)}
 .cash td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:16px}
 .cash tr.tot td{border-top:2px solid var(--tinta);font-size:17px}
 .gasto{max-width:980px;margin-top:28px}
+.dinero{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.5}
+.dinero li{margin:6px 0}
 .tours{max-width:980px}
 .tours a{color:inherit;text-decoration:none}
 .tours .d{display:block;font-size:14px;color:var(--suave)}
@@ -308,7 +310,12 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
   <h2>Antes de salir</h2>
   <div class="pgrid">
     <div><h3>Que no se nos olvide</h3><div id="prep"></div></div>
-    <div><h3>Efectivo para entradas</h3><p class="cap2">Lo que hay que llevar en soles cada uno, que en estos sitios casi siempre se paga en efectivo.</p><table class="cash" id="cash"></table></div>
+    <div><h3>Dinero</h3><ul class="dinero">
+      <li>Llevar 1.000 soles en efectivo, unos 250 €</li>
+      <li>Si necesitamos más, sacamos en cualquier cajero con mi tarjeta Revolut</li>
+      <li>Pagar con tarjeta siempre que se pueda</li>
+      <li>Mónica, revisa si tu tarjeta del banco tiene alguna comisión al pagar en Perú</li>
+    </ul></div>
   </div>
 </section>
 
@@ -864,31 +871,16 @@ const hitos=[
 
 /* ANTES DE SALIR: lo que no se nos puede olvidar */
 const preparar=[
- 'Mirar que los pasaportes caduquen como mínimo 6 meses después del viaje',
- 'Seguro de viaje que nos cubra la altura y las actividades (buggy, cuatrimotos, lancha)',
- 'Comprar la eSIM desde casa',
- 'Tarjeta sin comisiones y avisar al banco de que nos vamos',
- 'Sacar soles para las entradas (al lado tienes la lista)',
- 'Preguntar al médico por el mal de altura y pastillas para el mareo',
- 'Ropa de abrigo para la sierra: forro, gorro y guantes. Y chubasquero, que en abril todavía puede llover',
- 'Crema solar, gorra, gafas de sol y repelente',
- 'Mochila pequeña para el Titicaca y los 4 días de Machu Picchu',
- 'Descargar los mapas sin conexión',
- 'Hacer fotos de los pasaportes y de todas las reservas',
- 'Apuntar tu vuelo de vuelta a Santiago'
+ 'Seguro de viaje',
+ 'Comprar pastillas para el mal de altura en una farmacia antes de ir',
+ 'Camiseta térmica y cortavientos (chubasquero) fino',
+ 'Crema solar y gorra',
+ 'Repelente para mosquitos',
+ 'Descargar los mapas sin conexión en Google Maps (Arnau)',
+ 'Tener en el móvil fotos de los documentos personales'
 ];
 
 /* EFECTIVO para entradas, cada uno, en soles */
-const efectivo=[
- ['Entrada a la Reserva de Paracas','11'],
- ['Extra del vuelo sobre las líneas de Nazca (tasas)','77'],
- ['Boleto Turístico del Colca','70 (¿40 para ti? jiji)'],
- ['Termas de Chivay','unos 15'],
- ['Entradas de la Ruta del Sol (Pucará, Raqchi y Andahuaylillas)','53'],
- ['Boleto Turístico del Cusco integral','130'],
- ['Salineras de Maras','20']
-];
-
 /* ==================== fin de los datos ==================== */
 /* =====================================================================
    A PARTIR DE AQUÍ ES EL CÓDIGO QUE PINTA LA PÁGINA (no hace falta tocarlo)
@@ -996,8 +988,6 @@ progreso();
 
 /* Antes de salir */
 document.getElementById('prep').innerHTML=preparar.map(x=>{const r=norm(x);return casilla(idDe(r.t),r.ok,r.t)}).join('');
-document.getElementById('cash').innerHTML=efectivo.map(([q,v])=>`<tr><td>${q}</td><td>${v}</td></tr>`).join('')
- +`<tr class="tot"><td>Total más o menos</td><td>${efectivo.reduce((s,[,v])=>s+(+(String(v).match(/\d+/)||[0])[0]),0)} soles</td></tr>`;
 
 /* Cuenta atrás */
 (()=>{const hoy=new Date();hoy.setHours(0,0,0,0);const ini=new Date(2027,3,2),fin=new Date(2027,4,2);const el=document.getElementById('count');
