@@ -281,7 +281,7 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
   <ol class="stays2" id="stays2"></ol>
   <div class="gasto">
     <h3>Lo que nos cuesta dormir</h3>
-    <p class="cap2">Precio total de cada sitio, para los dos. La noche en Amantaní va incluida en el tour, el bus nocturno a Arequipa va aparte y Lima aún está por reservar.</p>
+    <p class="cap2">Precio total de cada sitio, para los dos. La noche en Amantaní va incluida en el tour, y el bus nocturno a Arequipa va aparte.</p>
     <table class="cash" id="gasto"></table>
   </div>
 </section>
@@ -781,7 +781,8 @@ const dias4=[
   tr:['Taxi al aeropuerto de Cusco (unos 20 min)',
       'Vuelo Cusco → Lima',
       'Taxi o Uber del aeropuerto a Miraflores (unos 45–60 min)'],
-  st:['Hotel en Miraflores (2 noches: 30 y 1)'],
+  st:['Hotel Límade, Miraflores (noches del 30 y 1): RESERVADO, 150 € con desayuno. A dos cuadras del Parque Kennedy',
+      'Del aeropuerto: Airport Express Lima hasta el Parque Kennedy, o Uber/Cabify desde la app. Nunca taxis que se nos acerquen a la salida'],
   notas:['Mirar si la mochila entra como equipaje de mano (55 x 35 x 25 cm y 12 kg con la tarifa Light)']},
  {t:'Un día en Lima',d:'Sáb 1 may',a:150,
   plan:['Por la mañana, el centro histórico de Lima: Plaza Mayor, la Catedral y el convento de San Francisco',
@@ -790,7 +791,7 @@ const dias4=[
         'Último atardecer en el malecón de Miraflores',
         'Cena de despedida del viaje'],
   tr:['Uber Miraflores → centro histórico, y luego a Barranco'],
-  st:['Mismo hotel de Miraflores (última noche)'],
+  st:['Hotel Límade (última noche)'],
   notas:['En el centro hay free walking tours por la mañana, sin reservar: se paga con propina']},
  {t:'Vuelta a casa',d:'Dom 2 may',a:150,
   plan:['Vamos al aeropuerto con tiempo, que tú vuelas antes',
@@ -823,7 +824,6 @@ const reservar={
  14:[['Tour del Titicaca de 2 días: 120,78 €','ya','hecho']],
  16:[['Inka Express Puno → Cusco: 105 $','ya','hecho'],
      ['Posada San Blas, Cusco (noches del 17 al 19 y del 24 al 29): 495 €','ya','hecho']],
- 17:[['Restaurante para la cena del cumple','antes']],
  19:[['Cuatrimotos Moray y Maras (<a href="https://www.getyourguide.com/es-es/cuzco-l359/desde-cusco-excursion-en-quad-por-moray-y-las-minas-de-sal-t679619/" target="_blank" rel="noopener">GetYourGuide</a>), 25 € por persona. Pedir que nos dejen en el valle','antes'],
      ['Casa Patacalle, Ollantaytambo (noches del 20 al 22): 91 €','ya','hecho']],
  22:[['Entradas de Machu Picchu: vie 23, Circuito 2, 13:00 (salen el sáb 19 de diciembre a las 18:00)','ya'],
@@ -831,7 +831,7 @@ const reservar={
      ['Machupicchu Guest House, Aguas Calientes (noche del 23): 39 €','ya','hecho']],
  25:[['Laguna Humantay (<a href="https://www.getyourguide.com/es-es/cuzco-l359/cusco-lago-humantay-con-desayuno-y-almuerzo-buffet-t306708/" target="_blank" rel="noopener">GetYourGuide</a>), 22 € por persona','antes']],
  29:[['Vuelo Cusco → Lima, vie 30 hacia las 12:00','ya'],
-     ['Hotel en Miraflores (noches del 30 y 1)','ya']]
+     ['Hotel Límade, Miraflores (noches del 30 y 1): 150 €','ya','hecho']]
 };
 
 /* LO PRÓXIMO: fechas clave, en orden. [fecha límite (AAAA-MM-DD), cuándo, qué, detalle] */
@@ -851,7 +851,7 @@ const alojamientos=[
  [19,'Ollantaytambo','20 → 23 abr','3 noches','Casa Patacalle · 30,33 € la noche (91 € en total, con desayuno)','ok'],
  [22,'Aguas Calientes','23 → 24 abr','1 noche','Machupicchu Guest House · 39 € la noche, con desayuno','ok'],
  [23,'Cusco','24 → 30 abr','6 noches','Posada San Blas · 53,33 € la noche (320 € en total)','ok'],
- [29,'Lima','30 abr → 2 may','2 noches','Hotel en Miraflores','bus']
+ [29,'Lima','30 abr → 2 may','2 noches','Hotel Límade, Miraflores · 75 € la noche (150 € en total, con desayuno)','ok']
 ];
 const estados={ok:'Reservado',ele:'Elegido, falta reservar',dec:'Por decidir',bus:'Por buscar',inc:'Va con el tour'};
 
@@ -906,7 +906,8 @@ const gastoNoches=[
  ['Cusco','17 → 20 abr',3,175],
  ['Ollantaytambo','20 → 23 abr',3,91],
  ['Aguas Calientes','23 → 24 abr',1,39],
- ['Cusco','24 → 30 abr',6,320]];
+ ['Cusco','24 → 30 abr',6,320],
+ ['Lima (Miraflores)','30 abr → 2 may',2,150]];
 (function(){
  const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:'always'})+' €';
  const N=gastoNoches.reduce((a,x)=>a+x[2],0), T=gastoNoches.reduce((a,x)=>a+x[3],0);
@@ -976,8 +977,7 @@ document.getElementById('phases').innerHTML=fases.map((f,k)=>{const [num,nom]=pa
 const todas=[];
 Object.keys(reservar).map(Number).sort((a,b)=>a-b).forEach(i=>reservar[i].forEach(x=>{const r=norm(x);todas.push({...r,i,id:idDe(r.t)});}));
 const grupos=[['ya','Esto cuanto antes','Lo que se agota o de lo que depende todo lo demás','--f3'],
-              ['antes','Antes de irnos','Con unas semanas de margen nos vale','--f1'],
-              ['alli','Allí, sobre la marcha','Esto lo compramos allí','--f2']];
+              ['antes','Antes de irnos','Con unas semanas de margen nos vale','--f1']];
 document.getElementById('res').innerHTML=grupos.map(([q,tit,sub,c])=>{const g=todas.filter(r=>r.q===q);return `
  <div class="rgrp" style="--c:var(${c})"><h3>${tit} <span style="color:var(${c})">${g.length}</span></h3><p>${sub}</p>
  ${g.map(r=>casilla(r.id,r.ok,r.t,`<a href="#dia-${r.i}">Día ${r.i} · ${days[r.i-1].d}</a>`)).join('')}</div>`}).join('');
