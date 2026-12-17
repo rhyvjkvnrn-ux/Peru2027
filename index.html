@@ -110,6 +110,11 @@ a{color:var(--f3)}
 .cash td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:16px}
 .cash tr.tot td{border-top:2px solid var(--tinta);font-size:17px}
 .gasto{max-width:980px;margin-top:28px}
+.tours{max-width:980px}
+.tours a{color:inherit;text-decoration:none}
+.tours .d{display:block;font-size:14px;color:var(--suave)}
+.tours .lk{font-size:14px;color:var(--f2,#0f9693);text-decoration:underline}
+.tours td .st{margin-left:6px;vertical-align:1px}
 .gasto h3{margin:0 0 4px}
 .cash tr.med td{border-top:0;padding-top:2px;color:var(--suave);font-size:15px}
 .cash tr.med td:last-child{color:var(--tinta)}
@@ -277,6 +282,13 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
     <p class="cap2">Precio total de cada sitio, para los dos. La noche en Amantaní va incluida en el tour, el bus nocturno a Arequipa va aparte y Lima aún está por reservar.</p>
     <table class="cash" id="gasto"></table>
   </div>
+</section>
+
+<section class="wrap dormir" id="tours">
+  <h2>Tours</h2>
+  <p class="cap2">Todos los tours del viaje por días, con el precio para los dos. Pulsa una fila para abrir ese día.</p>
+  <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st bus">Por reservar</span></span><span><span class="st ele">Por confirmar</span></span><span><span class="st inc">Se paga allí</span></span></div>
+  <table class="cash tours" id="toursT"></table>
 </section>
 
 <nav class="phnav" aria-label="Secciones"><div class="wrap" id="phnav"></div></nav>
@@ -765,17 +777,14 @@ const dias4=[
   st:['Hotel en Miraflores (2 noches: 30 y 1)'],
   notas:['Mirar si la mochila entra como equipaje de mano (55 x 35 x 25 cm y 12 kg con la tarifa Light)']},
  {t:'Un día en Lima',d:'Sáb 1 may',a:150,
-  plan:['Por la mañana, barco a las Islas Palomino y nos bañamos con los lobos marinos',
+  plan:['Por la mañana, el centro histórico de Lima: Plaza Mayor, la Catedral y el convento de San Francisco',
         'Comemos un buen ceviche',
         'Por la tarde, Barranco: el Puente de los Suspiros y sus calles de colores',
         'Último atardecer en el malecón de Miraflores',
         'Cena de despedida del viaje'],
-  tr:['Uber Miraflores → Callao, y luego a Barranco'],
+  tr:['Uber Miraflores → centro histórico, y luego a Barranco'],
   st:['Mismo hotel de Miraflores (última noche)'],
-  notas:['Tour de los lobos marinos: Civitatis (lancha rápida), GuruWalk o Nomades (con recogida en el hotel)',
-         'El impuesto de las islas, 11 soles, se suele pagar aparte',
-         'Pastilla para el mareo antes de subir al barco',
-         'Si preferimos ver el centro histórico, cambiamos los lobos por el free walking tour']},
+  notas:['En el centro hay free walking tours por la mañana, sin reservar: se paga con propina']},
  {t:'Vuelta a casa',d:'Dom 2 may',a:150,
   plan:['Vamos al aeropuerto con tiempo, que tú vuelas antes',
         'Mi vuelo Lima → Barcelona sale a las 21:20 (llegada lun 3 a las 16:35)'],
@@ -790,47 +799,32 @@ const dias4=[
    Cada cosa va así: ['texto', 'cuándo'] y, si ya está hecha, ['texto', 'cuándo', 'hecho'].
    Cuándo: 'ya' = cuanto antes · 'antes' = unas semanas antes de ir · 'alli' = se compra allí. */
 const reservar={
- 1:[['Vuelos comprados (BCN → Santiago, Santiago → Lima y Lima → BCN)','ya','hecho'],
-    ['Hotel en Lima: Sori Apartments, San Isidro (1 noche, del vie 2 al sáb 3), cancelación gratis hasta 3 días antes','ya','hecho'],
-    ['Taxi desde el aeropuerto: preguntado al apartamento, PENDIENTE de respuesta','antes']],
+ 1:[['Vuelos de ida y vuelta','ya','hecho'],
+    ['Sori Apartments, Lima (noche del 2): 35 €','ya','hecho']],
  2:[['Bus Cruz del Sur Lima → Paracas, 10:30','antes'],
-    ['Alojamiento en Paracas: Atenas Backpacker (3 noches: 3, 4 y 5), con cancelación gratis','antes','hecho']],
- 3:[['Tour solo Islas Ballestas, dom 4 por la mañana (GetYourGuide)','antes']],
- 4:[['Scooter para el lun 5 en Playa Roja Tours, unos 30 $','antes']],
- 5:[['Bus Cruz del Sur Paracas → Nazca (revisar horas)','antes'],
-    ['Alojamiento en Nazca: Nasca Travel One Hostel, habitación privada, 19 € (1 noche: 6)','antes','hecho']],
- 6:[['Vuelo sobre las líneas de Nazca, mié 7 a primera hora: lo gestiona el hostel, 80 $ por persona + 77 soles por persona allí','antes'],
-    ['Bus nocturno Cruz del Sur Nasca → Arequipa, mié 7 a las 22:00, asientos 11 y 12 del piso 1: 87 € los dos','antes','hecho']],
- 7:[['Alojamiento en Arequipa: Le Foyer Arequipa, 4 noches (8 al 12), con desayuno y cancelación gratis, 175 €','antes','hecho']],
- 9:[['Tour Ruta del Sillar, sáb 10 por la mañana (GetYourGuide, desde 8 €)','antes'],
-    ['Clase de Pisco Sour en el Sunset Rooftop Bar, sáb 10 de 15:00 a 16:00 (50 soles por persona + IGV)','antes']],
- 10:[['Tour de 2 días del Colca de Arequipa a Puno (GetYourGuide), lun 12 a las 7:40, recogida en Le Foyer: 176,54 € los dos, cancelación gratis hasta el 11 abr','ya','hecho']],
- 11:[['Hotel en Chivay (1 noche, NO va incluido en el tour), dentro del pueblo: Sierra Alta Colca, 34 € con desayuno','antes','hecho'],
-     ['Llevar efectivo: Boleto Turístico del Colca (70 soles extranjeros, 40 latinoamericanos)','antes']],
- 12:[['Utasa Inn Titicaca, noches del 13 y 14: 47 € las dos','antes','hecho'],
-     ['Utasa Inn Titicaca, noche del 16: 24 € con desayuno','antes','hecho'],
-     ['Pedir en el Utasa que nos guarden las mochilas grandes del 15 al 16','alli']],
- 14:[['Tour de 2 días Uros + Amantaní + Taquile con noche en casa de una familia, jue 15 y vie 16 (<a href="https://www.getyourguide.com/es-es/puno-l32157/desde-puno-tour-de-2-dias-a-las-islas-de-los-uros-amantani-y-taquile-t387995/?date_from=2027-04-15" target="_blank" rel="noopener">GetYourGuide</a>): 60,39 € por persona','ya','hecho'],
-     ['Si el día antes no nos han escrito, confirmar con la agencia la hora de recogida en la Plaza de Armas','alli']],
- 16:[['Inka Express Puno → Cusco, sáb 17 a las 6:10 (estar a las 5:40): 105 $ los dos','ya','hecho'],
-     ['Posada San Blas, noches del 17 al 19: 175 €','ya','hecho'],
-     ['Posada San Blas, noches del 24 al 29: 320 €','ya','hecho'],
-     ['Pedir en la Posada San Blas que nos guarden las mochilas grandes del 20 al 24','alli']],
- 17:[['Restaurante especial para la cena de cumpleaños','antes']],
- 18:[['Free walking tour (sin reserva, se paga con propina)','alli'],
-     ['Boleto Turístico del Cusco integral (se compra allí, el mar 20 en Moray)','alli']],
- 19:[['Tour de cuatrimotos Moray + Maras, mar 20 (que nos deje en el Valle)','antes'],
-     ['Casa Patacalle, Ollantaytambo, noches del 20 al 22: 91 €','ya','hecho']],
- 22:[['Entradas Machu Picchu: viernes 23, Circuito 2, Ruta 2-A, a las 13:00 (tuboleto.cultura.pe, salen el sábado 19 de diciembre a las 18:00 hora de España)','ya'],
-     ['Tren Ollantaytambo → Aguas Calientes, solo ida: PeruRail Expedition o Inca Rail, vie 23 entre las 8:00 y las 9:00, unos 75 $ por persona (perurail.com), después de comprar las entradas','ya'],
-     ['Bus de subida y bajada a Machu Picchu','antes'],
-     ['Machupicchu Guest House, Aguas Calientes, noche del 23: 39 €','ya','hecho']],
- 23:[['Furgoneta Hidroeléctrica → Cusco (sáb 24, salida 14:40)','antes'],
-     ['Posada San Blas (noche del 24), donde guardamos las mochilas','ya','hecho']],
- 25:[['Tour Laguna Humantay (unos 20 € por persona, recogida 4:00–5:00)','antes']],
- 29:[['Vuelo Cusco → Lima (vie 30) hacia las 12:00, con LATAM, Sky o JetSMART. Comprarlo en enero o febrero y mirar qué equipaje incluye','ya'],
-     ['Hotel en Miraflores, Lima: 2 noches (30 y 1)','ya']],
- 30:[['Tour Islas Palomino con nado con lobos marinos (sáb 1 por la mañana)','antes']]
+    ['Atenas Backpacker, Paracas (noches del 3 al 5): 58 €','antes','hecho']],
+ 3:[['Islas Ballestas (<a href="https://www.getyourguide.com/paracas-l32470/paracas-ballestas-islands-guided-boat-tour-t479944/" target="_blank" rel="noopener">GetYourGuide</a>), unos 17 $ por persona','antes']],
+ 5:[['Bus Cruz del Sur Paracas → Nazca','antes'],
+    ['Nasca Travel One Hostel (noche del 6): 19 €','antes','hecho']],
+ 6:[['Vuelo sobre las líneas de Nazca: lo gestiona el hostel, 80 $ por persona + 77 soles','antes'],
+    ['Bus nocturno Nasca → Arequipa, 22:00: 87 €','antes','hecho']],
+ 7:[['Le Foyer, Arequipa (noches del 8 al 11): 175 €','antes','hecho']],
+ 9:[['Ruta del Sillar (<a href="https://www.getyourguide.com/es-es/arequipa-l2859/desde-arequipa-caminata-por-la-ruta-del-sillar-t681383/?date_from=2027-04-10" target="_blank" rel="noopener">GetYourGuide</a>), 8 € por persona','antes']],
+ 11:[['Tour del Colca de 2 días: 176,54 €','ya','hecho'],
+     ['Sierra Alta Colca, Chivay (noche del 12): 34 €','antes','hecho']],
+ 12:[['Utasa Inn Titicaca, Puno (noches del 13, 14 y 16): 71 €','antes','hecho']],
+ 14:[['Tour del Titicaca de 2 días: 120,78 €','ya','hecho']],
+ 16:[['Inka Express Puno → Cusco: 105 $','ya','hecho'],
+     ['Posada San Blas, Cusco (noches del 17 al 19 y del 24 al 29): 495 €','ya','hecho']],
+ 17:[['Restaurante para la cena del cumple','antes']],
+ 19:[['Cuatrimotos Moray y Maras (<a href="https://www.getyourguide.com/es-es/cuzco-l359/desde-cusco-excursion-en-quad-por-moray-y-las-minas-de-sal-t679619/" target="_blank" rel="noopener">GetYourGuide</a>), 25 € por persona. Pedir que nos dejen en el valle','antes'],
+     ['Casa Patacalle, Ollantaytambo (noches del 20 al 22): 91 €','ya','hecho']],
+ 22:[['Entradas de Machu Picchu: vie 23, Circuito 2, 13:00 (salen el sáb 19 de diciembre a las 18:00)','ya'],
+     ['Tren Ollantaytambo → Aguas Calientes, vie 23 entre las 8:00 y las 9:00','ya'],
+     ['Machupicchu Guest House, Aguas Calientes (noche del 23): 39 €','ya','hecho']],
+ 25:[['Laguna Humantay (<a href="https://www.getyourguide.com/es-es/cuzco-l359/cusco-lago-humantay-con-desayuno-y-almuerzo-buffet-t306708/" target="_blank" rel="noopener">GetYourGuide</a>), 22 € por persona','antes']],
+ 29:[['Vuelo Cusco → Lima, vie 30 hacia las 12:00','ya'],
+     ['Hotel en Miraflores (noches del 30 y 1)','ya']]
 };
 
 /* LO PRÓXIMO: fechas clave, en orden. [fecha límite (AAAA-MM-DD), cuándo, qué, detalle] */
@@ -892,8 +886,7 @@ const efectivo=[
  ['Termas de Chivay','unos 15'],
  ['Entradas de la Ruta del Sol (Pucará, Raqchi y Andahuaylillas)','53'],
  ['Boleto Turístico del Cusco integral','130'],
- ['Salineras de Maras','20'],
- ['Impuesto de las Islas Palomino','11']
+ ['Salineras de Maras','20']
 ];
 
 /* ==================== fin de los datos ==================== */
@@ -930,8 +923,37 @@ const gastoNoches=[
   +`<tr class="med"><td>Media por noche, los dos</td><td>${eur(Math.round(T/N*100)/100)}</td></tr>`
   +`<tr class="med"><td>Media por noche, cada uno</td><td>${eur(Math.round(T/N/2*100)/100)}</td></tr>`;
 })();
+const tours=[
+ [3,'Dom 4 abr','Islas Ballestas',30,'bus','17 $ por persona','https://www.getyourguide.com/paracas-l32470/paracas-ballestas-islands-guided-boat-tour-t479944/'],
+ [4,'Lun 5 abr','Scooter por la Reserva de Paracas',26,'inc','unos 30 $'],
+ [6,'Mié 7 abr','Vuelo sobre las líneas de Nazca',175,'ele','80 $ por persona + 77 soles, lo gestiona el hostel'],
+ [9,'Sáb 10 abr','Ruta del Sillar',16,'bus','8 € por persona','https://www.getyourguide.com/es-es/arequipa-l2859/desde-arequipa-caminata-por-la-ruta-del-sillar-t681383/?date_from=2027-04-10'],
+ [9,'Sáb 10 abr','Clase de Pisco Sour en Le Foyer',30,'inc','50 soles + IGV por persona'],
+ [11,'Lun 12 y mar 13 abr','Cañón del Colca, 2 días con final en Puno',176.54,'ok'],
+ [13,'Mié 14 abr','Sillustani (si nos apetece)',47,'inc','unos 94 soles por persona'],
+ [14,'Jue 15 y vie 16 abr','Lago Titicaca: Uros, Amantaní y Taquile',120.78,'ok'],
+ [16,'Sáb 17 abr','Inka Express por la Ruta del Sol',90,'ok','105 $'],
+ [19,'Mar 20 abr','Cuatrimotos en Moray y Maras',50,'bus','25 € por persona','https://www.getyourguide.com/es-es/cuzco-l359/desde-cusco-excursion-en-quad-por-moray-y-las-minas-de-sal-t679619/'],
+ [22,'Vie 23 abr','Entradas de Machu Picchu',85,'bus','163 soles por persona, salen el sáb 19 de diciembre a las 18:00'],
+ [22,'Vie 23 abr','Tren Ollantaytambo → Aguas Calientes',130,'bus','unos 75 $ por persona'],
+ [22,'Vie 23 abr','Bus de subida y bajada a Machu Picchu',40,'inc'],
+ [23,'Sáb 24 abr','Furgoneta de Hidroeléctrica a Cusco',30,'inc'],
+ [25,'Lun 26 abr','Laguna Humantay',44,'bus','22 € por persona','https://www.getyourguide.com/es-es/cuzco-l359/cusco-lago-humantay-con-desayuno-y-almuerzo-buffet-t306708/']];
+(function(){
+ const eur=n=>(n%1?'':'')+n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:'always'})+' €';
+ const lab={ok:'Reservado',bus:'Por reservar',ele:'Por confirmar',inc:'Se paga allí'};
+ const sum=f=>Math.round(tours.filter(f).reduce((a,x)=>a+x[3],0)*100)/100;
+ const opc=x=>/si nos apetece/.test(x[2]);
+ const rows=tours.map(([i,d,n,p,e,nota,url])=>`<tr><td><a href="#dia-${i}"><span class="d">${d}</span>${n}<span class="st ${e}">${lab[e]}</span></a>${nota?`<span class="d">${nota}</span>`:''}${url?`<a class="lk" href="${url}" target="_blank" rel="noopener">Ver en GetYourGuide</a>`:''}</td><td>${e==='ok'?'':'~'}${eur(p)}</td></tr>`).join('');
+ const R=sum(x=>x[4]==='ok'), P=sum(x=>x[4]==='bus'||x[4]==='ele'), A=sum(x=>x[4]==='inc'&&!opc(x)), T=Math.round((R+P+A)*100)/100;
+ document.getElementById('toursT').innerHTML=rows
+  +`<tr class="tot"><td>Total (sin Sillustani)</td><td>~${eur(Math.round(T))}</td></tr>`
+  +`<tr class="med"><td>Ya reservado</td><td>${eur(R)}</td></tr>`
+  +`<tr class="med"><td>Falta reservar o confirmar</td><td>~${eur(P)}</td></tr>`
+  +`<tr class="med"><td>Se paga allí</td><td>~${eur(A)}</td></tr>`;
+})();
 document.getElementById('stays2').innerHTML=alojamientos.map(([i,l,f,n,nom,e])=>`<li><a href="#dia-${i}"><b>${l}</b><span class="f">${f} · ${n}</span><span class="nm">${nom}</span><span class="st ${e}">${estados[e]||e}</span></a></li>`).join('');
-document.getElementById('phnav').innerHTML='<a href="#dormir">Dónde dormimos</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
+document.getElementById('phnav').innerHTML='<a href="#dormir">Dónde dormimos</a><a href="#tours">Tours</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
 
 
 
