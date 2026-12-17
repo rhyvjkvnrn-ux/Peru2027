@@ -109,10 +109,16 @@ a{color:var(--f3)}
 .cash td{padding:9px 2px;border-top:1px solid var(--linea);vertical-align:top}
 .cash td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:16px}
 .cash tr.tot td{border-top:2px solid var(--tinta);font-size:17px}
-.gasto{max-width:980px;margin-top:28px}
+.gasto{max-width:980px;margin-top:4px}
 .dinero{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.5}
 .dinero li{margin:6px 0}
 .tours{max-width:980px}
+.tourbox{max-width:980px;margin-top:14px;border:1px solid var(--linea);border-radius:12px;background:#fff;padding:0 16px}
+.tourbox summary{cursor:pointer;font-weight:700;font-size:17px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.tourbox summary::-webkit-details-marker{display:none}
+.tourbox summary::after{content:'Abrir';font-size:14px;font-weight:600;color:var(--suave)}
+.tourbox[open] summary::after{content:'Cerrar'}
+.tourbox[open]{padding-bottom:12px}
 .tours a{color:inherit;text-decoration:none}
 .tours .d{display:block;font-size:14px;color:var(--suave)}
 .tours .lk{font-size:14px;color:var(--f2,#0f9693);text-decoration:underline}
@@ -276,21 +282,26 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
 
 <section class="wrap dormir" id="dormir">
   <h2>Dónde dormimos</h2>
-  <p class="cap2">Todo el viaje de un vistazo. Pulsa una fila para abrir ese día.</p>
+  <p class="cap2">Todo el viaje de un vistazo. Pulsa para abrirlo, y luego una fila para ir a ese día.</p>
+  <details class="tourbox"><summary id="dormirS">Ver todos los alojamientos</summary>
   <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st ele">Elegido, falta reservar</span></span><span><span class="st dec">Por decidir</span></span><span><span class="st bus">Por buscar</span></span><span><span class="st inc">Va con el tour</span></span></div>
   <ol class="stays2" id="stays2"></ol>
+  </details>
+  <details class="tourbox"><summary id="gastoS">Lo que nos cuesta dormir</summary>
   <div class="gasto">
-    <h3>Lo que nos cuesta dormir</h3>
     <p class="cap2">Precio total de cada sitio, para los dos. La noche en Amantaní va incluida en el tour, y el bus nocturno a Arequipa va aparte.</p>
     <table class="cash" id="gasto"></table>
   </div>
+  </details>
 </section>
 
 <section class="wrap dormir" id="tours">
   <h2>Tours</h2>
-  <p class="cap2">Todos los tours del viaje por días, con el precio para los dos. Pulsa una fila para abrir ese día.</p>
+  <p class="cap2">Todos los tours del viaje por días, con el precio para los dos. Pulsa para abrirlo.</p>
   <div class="leyenda"><span><span class="st ok">Reservado</span></span><span><span class="st bus">Por reservar</span></span><span><span class="st ele">Por confirmar</span></span><span><span class="st inc">Se paga allí</span></span></div>
+  <details class="tourbox"><summary id="toursS">Ver todos los tours</summary>
   <table class="cash tours" id="toursT"></table>
+  </details>
 </section>
 
 <nav class="phnav" aria-label="Secciones"><div class="wrap" id="phnav"></div></nav>
@@ -915,6 +926,7 @@ const gastoNoches=[
   +`<tr class="tot"><td>Total: ${N} noches</td><td>${eur(T)}</td></tr>`
   +`<tr class="med"><td>Media por noche, los dos</td><td>${eur(Math.round(T/N*100)/100)}</td></tr>`
   +`<tr class="med"><td>Media por noche, cada uno</td><td>${eur(Math.round(T/N/2*100)/100)}</td></tr>`;
+ document.getElementById('gastoS').innerHTML=`Lo que nos cuesta dormir: ${eur(T).replace(' ','&nbsp;')}`;
 })();
 const tours=[
  [3,'Dom 4 abr','Islas Ballestas',30,'bus','17 $ por persona','https://www.getyourguide.com/paracas-l32470/paracas-ballestas-islands-guided-boat-tour-t479944/'],
@@ -944,7 +956,9 @@ const tours=[
   +`<tr class="med"><td>Ya reservado</td><td>${eur(R)}</td></tr>`
   +`<tr class="med"><td>Falta reservar o confirmar</td><td>~${eur(P)}</td></tr>`
   +`<tr class="med"><td>Se paga allí</td><td>~${eur(A)}</td></tr>`;
+ document.getElementById('toursS').innerHTML=`Ver los ${tours.length} tours: ~${eur(Math.round(T)).replace(' ','&nbsp;')}`;
 })();
+document.getElementById('dormirS').textContent='Ver dónde dormimos cada noche';
 document.getElementById('stays2').innerHTML=alojamientos.map(([i,l,f,n,nom,e])=>`<li><a href="#dia-${i}"><b>${l}</b><span class="f">${f} · ${n}</span><span class="nm">${nom}</span><span class="st ${e}">${estados[e]||e}</span></a></li>`).join('');
 document.getElementById('phnav').innerHTML='<a href="#dormir">Dónde dormimos</a><a href="#tours">Tours</a>'+fases.map((f,k)=>`<a href="#fase-${k+1}"><i style="background:var(${f.c})"></i>${f.nombre}</a>`).join('')+'<a href="#reservar">Qué reservar</a><a href="#antes">Antes de salir</a>';
 
