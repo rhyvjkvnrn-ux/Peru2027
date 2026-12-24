@@ -340,6 +340,9 @@ dialog::backdrop{background:rgb(18 15 46/.72);backdrop-filter:blur(3px)}
   <details class="tourbox"><summary id="toursS">Ver todos los tours</summary>
   <table class="cash tours" id="toursT"></table>
   </details>
+  <details class="tourbox"><summary id="otrosS">Otros gastos</summary>
+  <table class="cash tours" id="otrosT"></table>
+  </details>
 </section>
 
 <nav class="phnav" aria-label="Secciones"><div class="wrap" id="phnav"></div></nav>
@@ -729,7 +732,7 @@ const dias3=[
         'Vamos andando a la estación y cogemos un tren a Aguas Calientes de entre las 8:00 y las 9:00 (tarda 1 hora y media)',
         'Dejamos la mochila en el alojamiento y comemos algo',
         'Subimos en bus a Machu Picchu (unos 25 min)',
-        'Machu Picchu: Circuito 2, Ruta 2-A, con entrada a las 13:00',
+        'Machu Picchu: Circuito 2, Ruta 2-A, con entrada a las 13:00 (ENTRADAS COMPRADAS). Hay 30 minutos de tolerancia y no se puede volver a entrar',
         'Por la tarde hay menos gente y la luz es muy bonita para las fotos',
         'Bajamos en bus y, si nos quedan fuerzas, nos damos un baño en las aguas termales del pueblo',
         'Cena para celebrar que hemos estado en Machu Picchu'],
@@ -739,7 +742,7 @@ const dias3=[
   notas:['Las entradas, en tuboleto.cultura.pe: al final NO salen el 15! Las de abril salen el sábado 19 de diciembre a las 18:00 hora de España (12:00 en Perú)',
          'Ya no se pueden reservar sin pagar: hay 15 minutos para pagar, así que tenemos que tener la cuenta hecha y los datos de los pasaportes a mano',
          'En 2027 cuestan 163 soles cada uno',
-         'Entrada para el viernes 23, Circuito 2, a las 13:00. Si no hay, a las 12:00 o las 14:00',
+         'Llevar los pasaportes: los piden en la entrada. Dentro no hay baños, así que mejor ir antes',
          'Llegamos a Aguas Calientes con unas 2 horas de margen para el bus de subida',
          'Llevamos el pasaporte: lo piden en la entrada',
          'El bus de subida y bajada lo compramos antes o nada más llegar, que suele haber cola',
@@ -883,7 +886,7 @@ const reservar={
      ['Posada San Blas, Cusco (noches del 17 al 19 y del 24 al 29): 495 €','ya','hecho']],
  19:[['Cuatrimotos Moray y Maras (<a href="https://www.getyourguide.com/es-es/cuzco-l359/desde-cusco-excursion-en-quad-por-moray-y-las-minas-de-sal-t679619/" target="_blank" rel="noopener">GetYourGuide</a>), 25 € por persona. Pedir que nos dejen en el valle','antes'],
      ['Casa Patacalle, Ollantaytambo (noches del 20 al 22): 91 €','ya','hecho']],
- 22:[['Entradas de Machu Picchu: vie 23, Circuito 2, 13:00 (salen el sáb 19 de diciembre a las 18:00)','ya'],
+ 22:[['Entradas de Machu Picchu: vie 23, Circuito 2, 13:00: 342,04 soles los dos','ya','hecho'],
      ['Tren Ollantaytambo → Aguas Calientes, vie 23 entre las 8:00 y las 9:00','ya'],
      ['Machupicchu Guest House, Aguas Calientes (noche del 23): 39 €','ya','hecho']],
  25:[['Laguna Humantay (<a href="https://www.getyourguide.com/es-es/cuzco-l359/cusco-lago-humantay-con-desayuno-y-almuerzo-buffet-t306708/" target="_blank" rel="noopener">GetYourGuide</a>), 22 € por persona','antes']],
@@ -976,7 +979,6 @@ const gastoNoches=[
 })();
 const tours=[
  [3,'Dom 4 abr','Islas Ballestas',30,'bus','17 $ por persona','https://www.getyourguide.com/paracas-l32470/paracas-ballestas-islands-guided-boat-tour-t479944/'],
- [4,'Lun 5 abr','Scooter por la Reserva de Paracas',26,'inc','unos 30 $'],
  [6,'Mié 7 abr','Vuelo sobre las líneas de Nazca',175,'inc','80 $ por persona + 77 soles, lo reservamos allí con el hostel'],
  [9,'Sáb 10 abr','Ruta del Sillar',16,'bus','8 € por persona','https://www.getyourguide.com/es-es/arequipa-l2859/desde-arequipa-caminata-por-la-ruta-del-sillar-t681383/?date_from=2027-04-10'],
  [9,'Sáb 10 abr','Clase de Pisco Sour en Le Foyer',30,'inc','50 soles + IGV por persona'],
@@ -985,26 +987,31 @@ const tours=[
  [14,'Jue 15 y vie 16 abr','Lago Titicaca: Uros, Amantaní y Taquile',120.78,'ok'],
  [16,'Sáb 17 abr','Inka Express por la Ruta del Sol',90,'ok','105 $'],
  [19,'Mar 20 abr','Cuatrimotos en Moray y Maras',50,'bus','25 € por persona','https://www.getyourguide.com/es-es/cuzco-l359/desde-cusco-excursion-en-quad-por-moray-y-las-minas-de-sal-t679619/'],
- [22,'Vie 23 abr','Entradas de Machu Picchu',85,'bus','163 soles por persona, salen el sáb 19 de diciembre a las 18:00'],
- [22,'Vie 23 abr','Tren Ollantaytambo → Aguas Calientes',130,'bus','unos 75 $ por persona'],
- [22,'Vie 23 abr','Bus de subida y bajada a Machu Picchu',40,'inc'],
- [23,'Sáb 24 abr','Furgoneta de Hidroeléctrica a Cusco',30,'inc'],
+ [22,'Vie 23 abr','Entradas de Machu Picchu',85.5,'ok','342,04 soles los dos'],
  [25,'Lun 26 abr','Laguna Humantay',44,'bus','22 € por persona','https://www.getyourguide.com/es-es/cuzco-l359/cusco-lago-humantay-con-desayuno-y-almuerzo-buffet-t306708/'],
  [27,'Mié 28 abr','Montaña de colores de Palccoyo (propuesta)',75,'dec','unos 145 soles por persona, más la entrada']];
-(function(){
- const eur=n=>(n%1?'':'')+n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:'always'})+' €';
+const otros=[
+ [4,'Lun 5 abr','Scooter por la Reserva de Paracas',26,'inc','unos 30 $'],
+ [22,'Vie 23 abr','Tren Ollantaytambo → Aguas Calientes',130,'bus','unos 75 $ por persona'],
+ [22,'Vie 23 abr','Bus de subida y bajada a Machu Picchu',40,'inc'],
+ [23,'Sáb 24 abr','Furgoneta de Hidroeléctrica a Cusco',30,'inc']];
+function pintaLista(lista,tid,sid,nombre){
+ const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:'always'})+' €';
  const lab={ok:'Reservado',bus:'Por reservar',ele:'Por confirmar',inc:'Se paga allí',dec:'Por decidir'};
- const sum=f=>Math.round(tours.filter(f).reduce((a,x)=>a+x[3],0)*100)/100;
+ const sum=f=>Math.round(lista.filter(f).reduce((a,x)=>a+x[3],0)*100)/100;
  const opc=x=>/si nos apetece/.test(x[2])||x[4]==='dec';
- const rows=tours.map(([i,d,n,p,e,nota,url])=>`<tr><td><a href="#dia-${i}"><span class="d">${d}</span>${n}<span class="st ${e}">${lab[e]}</span></a>${nota?`<span class="d">${nota}</span>`:''}${url?`<a class="lk" href="${url}" target="_blank" rel="noopener">Ver en GetYourGuide</a>`:''}</td><td>${e==='ok'?'':'~'}${eur(p)}</td></tr>`).join('');
+ const rows=lista.map(([i,d,n,p,e,nota,url])=>`<tr><td><a href="#dia-${i}"><span class="d">${d}</span>${n}<span class="st ${e}">${lab[e]}</span></a>${nota?`<span class="d">${nota}</span>`:''}${url?`<a class="lk" href="${url}" target="_blank" rel="noopener">Ver en GetYourGuide</a>`:''}</td><td>${e==='ok'?'':'~'}${eur(p)}</td></tr>`).join('');
  const R=sum(x=>x[4]==='ok'), P=sum(x=>x[4]==='bus'||x[4]==='ele'), A=sum(x=>x[4]==='inc'&&!opc(x)), T=Math.round((R+P+A)*100)/100;
- document.getElementById('toursT').innerHTML=rows
-  +`<tr class="tot"><td>Total (sin los opcionales)</td><td>~${eur(Math.round(T))}</td></tr>`
-  +`<tr class="med"><td>Ya reservado</td><td>${eur(R)}</td></tr>`
-  +`<tr class="med"><td>Falta reservar o confirmar</td><td>~${eur(P)}</td></tr>`
-  +`<tr class="med"><td>Se paga allí</td><td>~${eur(A)}</td></tr>`;
- document.getElementById('toursS').innerHTML=`Ver los ${tours.length} tours: ~${eur(Math.round(T)).replace(' ','&nbsp;')}`;
-})();
+ const op=lista.some(opc);
+ document.getElementById(tid).innerHTML=rows
+  +`<tr class="tot"><td>Total${op?' (sin los opcionales)':''}</td><td>~${eur(Math.round(T))}</td></tr>`
+  +(R?`<tr class="med"><td>Ya reservado</td><td>${eur(R)}</td></tr>`:'')
+  +(P?`<tr class="med"><td>Falta reservar o confirmar</td><td>~${eur(P)}</td></tr>`:'')
+  +(A?`<tr class="med"><td>Se paga allí</td><td>~${eur(A)}</td></tr>`:'');
+ document.getElementById(sid).innerHTML=`${nombre(lista.length)}: ~${eur(Math.round(T)).replace(' ','&nbsp;')}`;
+}
+pintaLista(tours,'toursT','toursS',n=>`Ver los ${n} tours`);
+pintaLista(otros,'otrosT','otrosS',()=>'Otros gastos (transporte)');
 document.getElementById('dormirS').textContent='Ver dónde dormimos cada noche';
 document.getElementById('stays2').innerHTML=alojamientos.map(([i,l,f,n,nom,e])=>`<li><a href="#dia-${i}"><b>${l}</b><span class="f">${f} · ${n}</span><span class="nm">${nom}</span><span class="st ${e}">${estados[e]||e}</span></a></li>`).join('');
 document.addEventListener('click',e=>{const a=e.target.closest('#phnav a[href^="#"]');if(!a)return;const sec=document.querySelector(a.getAttribute('href'));const d=sec&&sec.querySelector('details');if(d)d.open=true;});
