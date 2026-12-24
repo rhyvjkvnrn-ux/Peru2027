@@ -731,10 +731,10 @@ const dias3=[
   plan:['Hoy no madrugamos: desayuno tranquilo en Ollantaytambo',
         'Vamos andando a la estación y cogemos un tren a Aguas Calientes de entre las 8:00 y las 9:00 (tarda 1 hora y media)',
         'Dejamos la mochila en el alojamiento y comemos algo',
-        'Subimos en bus a Machu Picchu (unos 25 min)',
+        'Subimos en bus a Machu Picchu (unos 25 min). Compramos solo el billete de subida, 12 $ por persona',
         'Machu Picchu: Circuito 2, Ruta 2-A, con entrada a las 13:00 (ENTRADAS COMPRADAS). Hay 30 minutos de tolerancia y no se puede volver a entrar',
         'Por la tarde hay menos gente y la luz es muy bonita para las fotos',
-        'Bajamos en bus y, si nos quedan fuerzas, nos damos un baño en las aguas termales del pueblo',
+        'Bajamos andando por el camino de la selva (unos 45 min – 1 h) y, si nos quedan fuerzas, nos damos un baño en las aguas termales del pueblo',
         'Cena para celebrar que hemos estado en Machu Picchu'],
   tr:[      'Tren Ollantaytambo → Aguas Calientes, solo ida (PeruRail Expedition o Inca Rail Voyager, los más baratos)',
       'Bus Aguas Calientes ↔ Machu Picchu (subida y bajada)'],
@@ -745,7 +745,7 @@ const dias3=[
          'Llevar los pasaportes: los piden en la entrada. Dentro no hay baños, así que mejor ir antes',
          'Llegamos a Aguas Calientes con unas 2 horas de margen para el bus de subida',
          'Llevamos el pasaporte: lo piden en la entrada',
-         'El bus de subida y bajada lo compramos antes o nada más llegar, que suele haber cola',
+         'El billete de bus de subida lo compramos nada más llegar a Aguas Calientes, que suele haber cola',
          'En el tren solo dejan llevar una mochila pequeña: las grandes siguen en Cusco',
          'Tren PeruRail Expedition o Inca Rail de entre las 8:00 y las 9:00, unos 75 $ por persona: comprarlo después de tener las entradas'],
   fotos:[['https://rhyvjkvnrn-ux.github.io/Peru2027/fondo.jpg?v=2','Machu Picchu entre las nubes']]},
@@ -993,14 +993,14 @@ const tours=[
 const otros=[
  [4,'Lun 5 abr','Scooter por la Reserva de Paracas',26,'inc','unos 30 $'],
  [22,'Vie 23 abr','Tren Ollantaytambo → Aguas Calientes',130,'bus','unos 75 $ por persona'],
- [22,'Vie 23 abr','Bus de subida y bajada a Machu Picchu',40,'inc'],
- [23,'Sáb 24 abr','Furgoneta de Hidroeléctrica a Cusco',30,'inc']];
+ [22,'Vie 23 abr','Bus de subida a Machu Picchu (bajamos andando)',21,'inc','12 $ por persona'],
+ [23,'Sáb 24 abr','Furgoneta de Hidroeléctrica a Cusco',null,'inc','el precio lo vemos allí']];
 function pintaLista(lista,tid,sid,nombre){
  const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2,useGrouping:'always'})+' €';
  const lab={ok:'Reservado',bus:'Por reservar',ele:'Por confirmar',inc:'Se paga allí',dec:'Por decidir'};
- const sum=f=>Math.round(lista.filter(f).reduce((a,x)=>a+x[3],0)*100)/100;
+ const sum=f=>Math.round(lista.filter(f).reduce((a,x)=>a+(x[3]||0),0)*100)/100;
  const opc=x=>/si nos apetece/.test(x[2])||x[4]==='dec';
- const rows=lista.map(([i,d,n,p,e,nota,url])=>`<tr><td><a href="#dia-${i}"><span class="d">${d}</span>${n}<span class="st ${e}">${lab[e]}</span></a>${nota?`<span class="d">${nota}</span>`:''}${url?`<a class="lk" href="${url}" target="_blank" rel="noopener">Ver en GetYourGuide</a>`:''}</td><td>${e==='ok'?'':'~'}${eur(p)}</td></tr>`).join('');
+ const rows=lista.map(([i,d,n,p,e,nota,url])=>`<tr><td><a href="#dia-${i}"><span class="d">${d}</span>${n}<span class="st ${e}">${lab[e]}</span></a>${nota?`<span class="d">${nota}</span>`:''}${url?`<a class="lk" href="${url}" target="_blank" rel="noopener">Ver en GetYourGuide</a>`:''}</td><td>${p==null?'Allí':(e==='ok'?'':'~')+eur(p)}</td></tr>`).join('');
  const R=sum(x=>x[4]==='ok'), P=sum(x=>x[4]==='bus'||x[4]==='ele'), A=sum(x=>x[4]==='inc'&&!opc(x)), T=Math.round((R+P+A)*100)/100;
  const op=lista.some(opc);
  document.getElementById(tid).innerHTML=rows
